@@ -1,0 +1,14 @@
+{
+  "name": "shufflejs",
+  "homepage": "https://github.com/Vestride/Shuffle",
+  "version": "5.2.1",
+  "_release": "5.2.1",
+  "_resolution": {
+    "type": "version",
+    "tag": "v5.2.1",
+    "commit": "4ed92ec4756a6d182393dc6463f90db28e647613"
+  },
+  "_source": "https://github.com/Vestride/Shuffle.git",
+  "_target": "^5.2.0",
+  "_originalSource": "shufflejs"
+}

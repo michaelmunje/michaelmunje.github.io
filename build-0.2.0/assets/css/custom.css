@@ -1,0 +1,24 @@
+
+/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *
+ * Project:     cv - Modern CV, Resume and Portfolio website
+ * Description: Modern CV, Resume and Portfolio website template. Easy customizable All-in-One-Page site with configurable builder.
+ * Version:     0.2.0
+ * Homepage:    https://github.com/tbaltrushaitis/cv
+ * License:     MIT
+ * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *
+ */
+/*!  Custom Styles  */body{font-family:"Helvetica Neue",Helvetica,Arial,Roboto,sans-serif}.h4{font-weight:600}.copyright{font-family:Lato,Calibri,Arial,sans-serif;font-weight:400;font-size:12px}.footer-wrapper{background:#1a1e23;padding:16px 0;color:#ccc}.footer-wrapper small{color:#1a1e23}.timeline-content{padding:0}.timeline-content .panel-body p{line-height:24px}.timeline-heading h3{line-height:26px}.timeline-heading span{display:block;font-weight:700;margin-bottom:5px}.skill-icon{width:15%}.skill-title{width:55%}.skill-title i,.skill-title span{float:left;margin-top:-6px;line-height:24px}.skill-title i{margin-right:4px}.skill-title span{font-size:16px;font-weight:400;text-transform:capitalize;margin-top:-4px}.skill-progress .progress{background-image:none}.progress-bar{background-color:#68c3a3}.progress-bar.six-sec-ease-in-out{background-image:linear-gradient(to bottom,#3b8269 0,#68c3a3 100%)}.progress .progress-bar.six-sec-ease-in-out{-webkit-transition:width 4s ease-in-out;-moz-transition:width 4s ease-in-out;-o-transition:width 4s ease-in-out;transition:width 4s ease-in-out}.percent{font-size:28px;font-weight:500}.chart-text span{font-size:18px}.navbar-brand{transform:translate3d(0,0,0);transition:transform .5s ease 0s,-webkit-transform .5s ease 0s}@media(min-width:992px){.grow{transition:all .02s ease-in-out}.grow:hover{transform:scale(1.2)}}ul.list-check li i{color:#68c3a3;margin-right:5px}.scroll-up a{opacity:.4;font-size:26px}
+/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *
+ * Package:  cv@0.1.5
+ * Build:    production-b
+ * Compiled: 2019-02-15T18:17:19
+ * Commit:   f8d9613295cf36f8879e2e58c5c53891619f5ada
+ * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *
+    ______     __    ____   ___  ____ _____ _____ ___  _     ___ ___
+   / ___\ \   / /_  |  _ \ / _ \|  _ \_   _|  ___/ _ \| |   |_ _/ _ \
+  | |    \ \ / /| |_| |_) | | | | |_) || | | |_ | | | | |    | | | | |
+  | |___  \ V /_   _|  __/| |_| |  _ < | | |  _|| |_| | |___ | | |_| |
+   \____|  \_/  |_| |_|    \___/|_| \_\|_| |_|   \___/|_____|___\___/
+
+ * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *
+**/
