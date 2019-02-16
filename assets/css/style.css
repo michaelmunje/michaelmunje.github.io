@@ -966,7 +966,9 @@ Resume Timeline
   .skill-title span
 , .skill-title i {
   float: left;
+  font-size: 22px;
   margin-top: -6px;
+  margin-left: 6px;
   line-height: 24px;
 }
 .skill-title i {
