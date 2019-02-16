@@ -212,9 +212,9 @@ var CanvasRenderer = function(el, options) {
 
 var EasyPieChart = function(el, opts) {
 	var defaultOptions = {
-		barColor: '#ef1e25',
-		trackColor: '#f9f9f9',
-		scaleColor: '#dfe0e0',
+		barColor: '#ff3200',
+		trackColor: '#ff3200',
+		scaleColor: '#ff3200',
 		scaleLength: 5,
 		lineCap: 'round',
 		lineWidth: 3,
