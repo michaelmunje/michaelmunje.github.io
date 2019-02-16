@@ -48,7 +48,7 @@ body, html{
 /* Link style
 ---------------------------------------------------------*/
 a {
-    color: #68c3a3;
+    color: #ff0015;
 }
 a,
 a > * {
@@ -146,7 +146,7 @@ h6 {
 }
 
 .form-control:focus {
-    border-color: #68c3a3;
+    border-color: #f6b900;
     box-shadow: none;
 }
 
@@ -172,7 +172,7 @@ h6 {
 
 /*btn-primary*/
 .btn-primary{
-    background-color:#68c3a3;
+    background-color:#f6b900;
     border-color: rgba(51, 51, 51, 0.15);
 }
 
@@ -183,13 +183,13 @@ h6 {
 .btn-primary.active, 
 .open>.dropdown-toggle.btn-primary {
     color: #fff;
-    background-color: #4eb28f;
-    border-color: #4eb28f;
+    background-color: #f6b900;
+    border-color: #ff0015;
 }
 
 /*btn-info*/
 .btn-info{
-    background-color:#52b3d9;
+    background-color:#ff0015;
     border-color: rgba(51, 51, 51, 0.15);
 }
 
@@ -200,8 +200,8 @@ h6 {
 .btn-info.active, 
 .open>.dropdown-toggle.btn-info {
     color: #fff;
-    background-color: #4aa0c2;
-    border-color: #4aa0c2;
+    background-color: #f6b900;
+    border-color: #f6b900;
 }
 
 /*btn-default*/
@@ -215,7 +215,7 @@ h6 {
 .btn-default.focus, 
 .btn-default:active, 
 .btn-default.active{
-    color: #68c3a3;
+    color: #f6b900;
     background-color: #fff;
     border-color: #fff;
 }
@@ -261,7 +261,7 @@ ul.list-check li{
 ul.list-check li::before {
     content: "\f00c";
     font-family: fontawesome;
-    color: #68c3a3;
+    color: #f6b900;
     margin-right: 10px;
 }
 
@@ -342,10 +342,10 @@ ul.list-check li::before {
 	font-size: 60px;
 	line-height: 80px;
 	margin-bottom: 16px;
-	color: #52b3d9;
+	color: #ff0015;
 }
 .intro h1 span{
-	color: #68c3a3;
+	color: #f6b900;
 }
 .intro p{
 	color: #f7f7f7;
@@ -405,7 +405,7 @@ SOCIAL ICON
 }
 
 .social-icons a i:hover::after{
-    background: #68c3a3;
+    background: #f6b900;
     border: 1px solid transparent;
     z-index: 0;
 }
@@ -456,7 +456,7 @@ SOCIAL ICON
     visibility: hidden;
     opacity:0;
     border: 1px solid #ddd;
-    border-top: 2px solid #68c3a3;
+    border-top: 2px solid #f6b900;
     border-radius: 0;
     border-bottom: 3px double #ddd;
     background-color: #FFFFFF;
@@ -507,7 +507,7 @@ SOCIAL ICON
 .navbar-custom .navbar-nav > li.active > a {
     background: none;
     outline: 0;
-    color: #68c3a3;
+    color: #f6b900;
 }
 
 .navbar-custom .navbar-brand {
@@ -857,7 +857,7 @@ Resume Timeline
 }
 
 .timeline>li .timeline-content:hover {
-    background: #68c3a3;
+    background: #f6b900;
     color: #fff;
 }
 
@@ -878,7 +878,7 @@ Resume Timeline
     transition: all 400ms;
 }
 .timeline>li .timeline-panel:hover::before {
-    border-left: 12px solid #68c3a3;
+    border-left: 12px solid #f6b900;
 }
 
 .timeline>li.timeline-inverted .timeline-panel::before {
@@ -890,7 +890,7 @@ Resume Timeline
     transition: all 400ms;
 }
 .timeline>li.timeline-inverted .timeline-panel:hover::before {
-    border-right: 12px solid #68c3a3;
+    border-right: 12px solid #f6b900;
     border-left: 0;
 }
 
@@ -912,7 +912,7 @@ Resume Timeline
     transition: all 400ms;
 }
 .timeline>li .timeline-panel:hover::after {
-    border-left: 12px solid #68c3a3;
+    border-left: 12px solid #f6b900;
 }
 
 .timeline>li.timeline-inverted .timeline-panel::after {
@@ -925,7 +925,7 @@ Resume Timeline
     transition: all 400ms;
 }
 .timeline>li.timeline-inverted .timeline-panel:hover::after {
-    border-right: 12px solid #68c3a3;
+    border-right: 12px solid #f6b900;
     border-left: 0;
 }
 
@@ -984,7 +984,7 @@ Resume Timeline
 }
 
 .progress-bar {
-    background-color: #68c3a3;
+    background-color: #f6b900;
 }
 .progress-bar span{
     position: absolute;
@@ -1095,7 +1095,7 @@ Resume Timeline
 
 
 #filter li a {
-    color: #68c3a3;
+    color: #f6b900;
     display: block;
     text-transform: uppercase;
     padding: 0 15px;
@@ -1105,7 +1105,7 @@ Resume Timeline
 #filter li a.active,
 #filter li a:hover {
     position: relative;
-    background: #68c3a3;
+    background: #f6b900;
     color: #fff;
     border-bottom: 3px solid rgba(0, 0, 0, 0.15);
 }
@@ -1162,7 +1162,7 @@ Resume Timeline
 
 .links a i{
     position: relative;
-    color: #68c3a3;
+    color: #f6b900;
     font-size: 16px;
     margin: 0 13px;
     z-index: 100;
@@ -1177,7 +1177,7 @@ Resume Timeline
     top: -7px;
     width: 30px;
     height: 30px;
-    border: 1px solid #68c3a3;
+    border: 1px solid #f6b900;
     z-index: -1;
     border-radius: 3px;
     -webkit-transform: rotate(45deg);
@@ -1187,14 +1187,14 @@ Resume Timeline
             transform: rotate(45deg);
 }
 .links a:hover i::after {
-    background-color: #68c3a3;
+    background-color: #f6b900;
 }
 
 .portfolio-info {
     position: absolute;
     bottom: -100%;
     left: 0;
-    background-color: #68c3a3;
+    background-color: #f6b900;
     color: #fff;
     height: 45px;
     width: 100%;
@@ -1304,7 +1304,7 @@ Resume Timeline
     top: -10px;
     width: 40px;
     height: 40px;
-    background-color: #68c3a3;
+    background-color: #f6b900;
     z-index: -1;
     border-radius: 3px;
     -webkit-transform: rotate(45deg);
@@ -1356,7 +1356,7 @@ Resume Timeline
     color: #282828;
 }
 .entry-title a:hover{
-    color: #68c3a3;
+    color: #f6b900;
 }
 .entry-meta {
     color: #afafaf;
@@ -1373,7 +1373,7 @@ Resume Timeline
     font-weight: 400;
 }
 .entry-meta ul li a:hover{
-    color: #68c3a3;
+    color: #f6b900;
 }
 
 .blog-more {
@@ -1515,7 +1515,7 @@ Icon for all respective meta
 }
 
 .scroll-up a {
-	background-color: #68c3a3;
+	background-color: #f6b900;
 	display: block;
 	width: 28px;
 	height: 28px;
@@ -1775,7 +1775,7 @@ Icon for all respective meta
 }
 
 .personal-info h1 span{
-    color:#68c3a3;
+    color:#f6b900;
 }
 .personal-info p {
     margin-bottom: 40px;
