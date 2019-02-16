@@ -142,7 +142,7 @@ jQuery(function ($) {
                 easing: 'easeOut',
                 delay: 3000,
                 barColor:'#ff3200',
-                trackColor:'#f6b900',
+                trackColor:'#161616',
                 scaleColor: false,
                 lineWidth: 8,
                 size: 140,
