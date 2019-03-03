@@ -1,21 +1,519 @@
----
-layout: default
----
+﻿<!DOCTYPE html>
+<html lang="en">
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Responsive Personal Portfolio vCard Template">
+	<meta name="author" content="Ahmed Faruk">
 
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+	<title>Michael Munje - ML Engineer</title>
 
-      <div class="entry">
+  <!-- Web Fonts -->
+  <link href='https://fonts.googleapis.com/css?family=Roboto:400,300,500,700' rel='stylesheet' type='text/css'>
+	<!-- Bootstrap core CSS -->
+	<link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet" media="screen">
+	<!-- Font Awesome CSS -->
+	<link href="assets/css/font-awesome.min.css" rel="stylesheet" media="screen">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+	<!-- Animate css -->
+  <link href="assets/css/animate.css" rel="stylesheet">
+  <!-- Magnific css -->
+	<link href="assets/css/magnific-popup.css" rel="stylesheet">
+	<!-- Custom styles CSS -->
+	<link href="assets/css/style.css" rel="stylesheet" media="screen">
+  <!-- Responsive CSS -->
+  <link href="assets/css/responsive.css" rel="stylesheet">
 
-        {{ post.excerpt }}
-                 {% assign image = post.images[0] %}
-      {% include image.html image=image %}
+  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+  <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+  <![endif]-->
+
+  <link rel="shortcut icon" href="assets/images/ico/favicon.png">
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/images/ico/apple-touch-icon-144-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/images/ico/apple-touch-icon-114-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/images/ico/apple-touch-icon-72-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" href="assets/images/ico/apple-touch-icon-57-precomposed.png">
+
+</head>
+
+<body>
+	<!-- Preloader -->
+	<div id="tt-preloader">
+		<div id="pre-status">
+			<div class="preload-placeholder"></div>
+		</div>
+	</div>
+
+	<!-- Home Section -->
+	<section id="home" class="tt-fullHeight" data-stellar-vertical-offset="50" data-stellar-background-ratio="0.2">
+		<div class="intro">
+			<div class="intro-sub">Michael Munje</div>
+			<h1>Machine Learning<span> Engineer</span></h1>
+			<p>Machine Learning Engineer who has the right mix of algorithms, mathematics, and computer science. </p>
+
+      <div class="social-icons">
+        <ul class="list-inline">
+          <li><a href="https://www.linkedin.com/in/michaelmunje/" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+          <li><a href="https://github.com/michaelmunje" target="_blank"><i class="fab fa-github"></i></a></li>
+          <li><a href="https://twitter.com/michaelmunje" target="_blank"><i class="fab fa-twitter"></i></a></li>
+          <li><a href="https://www.youtube.com/channel/UCtZjNWCegVD2xs2taBd7Llw" target="_blank"><i class="fab fa-youtube"></i></a></li>
+          <li><a href="https://www.kaggle.com/michaelmunje" target="_blank"><i class="fab fa-kaggle"></i></a></li>
+        </ul>
+      </div> <!-- /.social-icons -->
+		</div>
+
+	</section><!-- End Home Section -->
+
+
+
+
+	<!-- Navigation -->
+	<header class="header">
+		<nav class="navbar navbar-custom" role="navigation">
+			<div class="container">
+				<div class="navbar-header">
+					<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#custom-collapse">
+						<span class="sr-only">Toggle navigation</span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+					</button>
+					<a class="navbar-brand" href="index.html"><img src="assets/images/logo.png" alt=""></a>
+				</div>
+
+				<div class="collapse navbar-collapse" id="custom-collapse">
+					<ul class="nav navbar-nav navbar-right">
+						<li><a href="#home">Home</a></li>
+						<li><a href="#about">About</a></li>
+						<li><a href="#resume">Resume</a></li>
+						<li><a href="#skills">Skills</a></li>
+						<li><a href="#works">Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+					</ul>
+				</div>
+			</div><!-- .container -->
+		</nav>
+	</header><!-- End Navigation -->
+
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+      <div class="container">
+        <h2 class="section-title wow fadeInUp">About Me</h2>
+
+        <div class="row">
+
+          <div class="col-md-4 col-md-push-8">
+            <div class="biography">
+              <div class="myphoto">
+                <img src="assets/images/myphoto.jpg" alt="">
+              </div>
+              <ul>
+                <li><strong>Name:</strong> Michael Munje</li>
+                <li><strong>Email:</strong> michaelmunje@gmail.com</li>
+                <li><strong>Residence:</strong> Los Angeles, California</li>
+              </ul>
+            </div>
+          </div> <!-- col-md-4 -->
+
+          <div class="col-md-8 col-md-pull-4">
+            <div class="short-info wow fadeInUp">
+              <h3>Objective</h3>
+              <p>A position where skills in software engineering, mathematics, and algorithms are all vital to the development of intelligent systems built upon machine learning algorithms.</p>
+            </div>
+
+            <div class="short-info wow fadeInUp">
+              <h3>Summary</h3>
+              <p>Experience with software engineering leading to cleanly built systems utilizng various tools and project management. Additional experience with research internships in both mathematics and algorithms.</p>
+
+              <ul class="list-check">
+                <li>Mathematics</li>
+                <li>Algorithms</li>
+                <li>Software Engineering</li>
+                <li>Deep Learning</li>
+                <li>Teamwork</li>
+                <li>Research</li>
+              </ul>
+            </div>
+
+            <div class="download-button">
+              <a class="btn btn-info btn-lg" href="Resume_Michael_Munje.pdf"><i class="fa fa-download"></i>Download my resume</a>
+            </div>
+          </div>
+
+
+        </div> <!-- /.row -->
+      </div> <!-- /.container -->
+    </section><!-- End About Section -->
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume-section section-padding">
+        <div class="container">
+            <h2 class="section-title wow fadeInUp">Resume</h2>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="resume-title">
+                        <h3>Education</h3>
+                    </div>
+                    <div class="resume">
+                        <ul class="timeline">
+                           <li>
+                                <div class="posted-date">
+                                    <span class="month">2019-Present</span>
+                                </div><!-- /posted-date -->
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>M.S. in Computer Science</h3>
+                                            <span>California State University Northridge, USA</span>
+                                        </div><!-- /timeline-heading -->
+
+                                        <div class="timeline-body">
+                                            <p></p>
+                                        </div><!-- /timeline-body -->
+                                    </div> <!-- /timeline-content -->
+                                </div><!-- /timeline-panel -->
+                            </li>
+                            <li class="timeline-inverted">
+                                <div class="posted-date">
+                                    <span class="month">2015-2019</span>
+                                </div><!-- /posted-date -->
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>B.S. in Computer Science</h3>
+                                            <span>California State University Northridge, USA</span>
+                                        </div><!-- /timeline-heading -->
+
+                                        <div class="timeline-body">
+                                            <p>Overall GPA: 3.3 / 4.0
+                                              <br>
+                                            Upper Division GPA: 3.9 / 4.0
+                                            <br>
+                                            2nd place: Accessibility Competition 2018
+                                            <br>
+                                            3rd place: Accessibility Competition 2019
+                                            <br>  
+                                            Southern California Edison Scholarship, Pearl Simmons Scholarship Endowment, Associated Students Scholarship
+                                          </p>
+                                        </div><!-- /timeline-body -->
+                                    </div> <!-- /timeline-content -->
+                                </div><!-- /timeline-panel -->
+                            </li>
+
+<!--                             <li class="timeline-inverted">
+                                <div class="posted-date">
+                                    <span class="month">2004-2006</span>
+                                </div>
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>Higher Secondary certificate</h3>
+                                            <span>Typography Arts, FA College, New York, USA</span>
+                                        </div>
+
+                                        <div class="timeline-body">
+                                            <p>From this college of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div class="posted-date">
+                                  <span class="month">2000-2003</span>
+                                </div>
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>Secondary school certificate</h3>
+                                            <span>Creative Arts, Julius Jr. school, USA</span>
+                                        </div>
+
+                                        <div class="timeline-body">
+                                            <p>I was awesome at arts, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li> -->
+                        </ul>
+                    </div>
+                </div>
+            </div><!-- /row -->
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="resume-title">
+                        <h3>Experience</h3>
+                    </div>
+                    <div class="resume">
+                        <ul class="timeline">
+                          <li>
+                                <div class="posted-date">
+                                  <span class="month">2019-Present</span>
+                                </div><!-- /posted-date -->
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>Software Engineer</h3>
+                                            <span>Northrop Grumman</span>
+                                        </div><!-- /timeline-heading -->
+
+                                        <div class="timeline-body">
+                                            <p></p>
+                                        </div><!-- /timeline-body -->
+                                    </div> <!-- /timeline-content -->
+                                </div> <!-- /timeline-panel -->
+                            </li>
+
+                            <li class="timeline-inverted">
+                                <div class="posted-date">
+                                  <span class="month">2019</span>
+                                </div><!-- /posted-date -->
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>Researcher / Software Engineer</h3>
+                                            <span>California State University Northridge</span>
+                                        </div><!-- /timeline-heading -->
+
+                                        <div class="timeline-body">
+                                            <p>Designed a system based on statistical methods able to make inferences from LiDAR-like data streams. Able to estimate multiple objects trajectories and shapes with high accuracy through the system via statistical techniques and novel algorithms. </p>
+                                        </div><!-- /timeline-body -->
+                                    </div> <!-- /timeline-content -->
+                                </div> <!-- /timeline-panel -->
+                            </li>
+
+                            <li>
+                                <div class="posted-date">
+                                  <span class="month">2018-2019</span>
+                                </div><!-- /posted-date -->
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>Researcher / Software Engineer</h3>
+                                            <span>California State University Northridge</span>
+                                        </div><!-- /timeline-heading -->
+
+                                        <div class="timeline-body">
+                                            <p>Gathered and preprocessed data which included web scraping data and gathering related data via cross-referencing. Perform principal component analysis (PCA) to reduce big-data-like dimensionality problems. Utilized machine learning to create a deep neural network able to classify and predict strong correlations of properties for various chemical structures.</p>
+                                        </div><!-- /timeline-body -->
+                                    </div> <!-- /timeline-content -->
+                                </div> <!-- /timeline-panel -->
+                            </li>
+
+                            <li class="timeline-inverted">
+                                <div class="posted-date">
+                                  <span class="month">2018</span>
+                                </div><!-- /posted-date -->
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>Researcher</h3>
+                                            <span>Tufts University</span>
+                                        </div><!-- /timeline-heading -->
+
+                                        <div class="timeline-body">
+                                            <p>Wrote up a previously unknown NP-Complete proof that consisted of a formal reduction to 3-SAT, along with proof of equivalence and polynomial time certification. In addition, wrote up a previously unknown general algorithm in computational geometry that consisted of an outline, pseudo-code, the details, and the proof of correctness.</p>
+                                        </div><!-- /timeline-body -->
+                                    </div> <!-- /timeline-content -->
+                                </div> <!-- /timeline-panel -->
+                            </li>
+
+                            <li>
+                                <div class="posted-date">
+                                  <span class="month">2018</span>
+                                </div><!-- /posted-date -->
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>Researcher</h3>
+                                            <span>California State University Northridge</span>
+                                        </div><!-- /timeline-heading -->
+
+                                        <div class="timeline-body">
+                                            <p>Utilized various combinatorial, topological graph theory, and probabilistic techniques in order to investigate the roles of crossing numbers in mathematics. </p>
+                                        </div><!-- /timeline-body -->
+                                    </div> <!-- /timeline-content -->
+                                </div> <!-- /timeline-panel -->
+                            </li>
+
+                            <li class="timeline-inverted">
+                                <div class="posted-date">
+                                  <span class="month">2017-2018</span>
+                                </div><!-- /posted-date -->
+
+                                <div class="timeline-panel wow fadeInUp">
+                                    <div class="timeline-content">
+                                        <div class="timeline-heading">
+                                            <h3>Software Engineer</h3>
+                                            <span>Systems Engineering Research Laboratory</span>
+                                        </div><!-- /timeline-heading -->
+
+                                        <div class="timeline-body">
+                                            <p>Led the technical side and collaborated with a multidisciplinary team of 10. Spearheaded the design and implementation of a system to research the effects of increasingly autonomous drones via machine learning. Direct experience with drone environment which included 8 tracking cameras and a server.</p>
+                                        </div><!-- /timeline-body -->
+                                    </div> <!-- /timeline-content -->
+                                </div><!-- /timeline-panel -->
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div><!-- /row -->
+        </div><!-- /.container -->
+    </section><!-- End Resume Section -->
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section section-padding">
+      <div class="container">
+        <h2 class="section-title wow fadeInUp">Skills</h2>
+
+        <div class="row">
+          <div class="col-md-6">
+
+              <div class="skill-title">
+                <i class="fas fa-2x fa-fw fa-cogs"></i>
+                <span>Algorithms</span>
+              </div> 
+
+              <div class="skill-title">
+                <i class="far fa-2x fa-fw fa-chart-bar"></i>
+                <span>Statistics</span>
+              </div>  
+
+              <div class="skill-title">
+                <i class="fas fa-2x fa-fw fa-dice"></i>
+                <span>Probability</span>
+              </div>  
+
+              <div class="skill-title">
+                <i class="fas fa-2x fa-fw fa-brain"></i>
+                <span>Neural Nets</span>
+              </div>  
+
+              <div class="skill-title">
+                <i class="fas fa-2x fa-fw fa-gamepad"></i>
+                <span>Q-Learning</span>
+              </div>  
+
+              <div class="skill-title">
+                <i class="fas fa-2x fa-fw fa-cube"></i>
+                <span>TensorFlow</span>
+              </div> 
+
+              <div class="skill-title">
+                <i class="fab fa-2x fa-fw fa-kickstarter-k"></i>
+                <span>Keras</span>
+              </div> 
+
+              <div class="skill-title">
+                <i class="fab fa-2x fa-fw fa-aws"></i>
+                <span>AWS ML API</span>
+              </div>  
+
+
+          </div><!-- /.col-md-6 -->
+
+            <div class="col-md-6">
+
+
+              <div class="skill-title">
+                <i class="fab fa-2x fa-fw fa-python"></i>
+                <span>Python</span>
+              </div> 
+
+              <div class="skill-title">
+                <i class="fas fa-2x fa-fw fa-copyright"></i>
+                <span>C / C++</span>
+              </div>  
+
+              <div class="skill-title">
+                <i class="fab fa-2x fa-fw fa-java"></i>
+                <span>Java</span>
+              </div>  
+
+              <div class="skill-title">
+                <i class="fas fa-2x fa-fw fa-registered"></i>
+                <span>R</span>
+              </div>  
+
+              <div class="skill-title">
+                <i class="fas fa-2x fa-fw fa-hashtag"></i>
+                <span>Bash</span>
+              </div>  
+
+              <div class="skill-title">
+                <i class="fa fa-2x fa-fw fa-database"></i>
+                <span>SQL</span>
+              </div>  
+
+              <div class="skill-progress">
+              <div class="skill-title">
+                <i class="fab fa-2x fa-fw fa-git"></i>
+                <span>Git</span>
+              </div>  
+              </div>
+
+             <div class="skill-progress">
+              <div class="skill-title">
+                <i class="fab fa-2x fa-fw fa-docker"></i>
+                <span>Docker</span>
+              </div>  
+            </div>
+
+          </div><!-- /.col-md-6 -->
+        </div><!-- /.row -->
+
+      </div><!-- /.container -->
+    </section><!-- End Skills Section -->
+
+
+	<!-- Footer Section -->
+    <footer class="footer-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="copyright text-center">
+              <p>&copy; Michael Munje 2019. All rights reserved.</p>
+            </div>
+          </div>
+        </div>
       </div>
+    </footer><!-- End Footer Section -->
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
+
+	<!-- Scroll-up -->
+	<div class="scroll-up">
+		<a href="#home"><i class="fa fa-angle-up"></i></a>
+	</div>
+
+	<!-- Javascript files -->
+	<script src="assets/js/jquery.js"></script>
+	<script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script src="assets/js/jquery.stellar.min.js"></script>
+	<script src="assets/js/jquery.sticky.js"></script>
+  <script src="assets/js/smoothscroll.js"></script>
+	<script src="assets/js/wow.min.js"></script>
+  <script src="assets/js/jquery.countTo.js"></script>
+  <script src="assets/js/jquery.inview.min.js"></script> 
+  <script src="assets/js/jquery.easypiechart.js"></script>
+  <script src="assets/js/jquery.shuffle.min.js"></script>
+  <script src="assets/js/jquery.magnific-popup.min.js"></script>
+  <script src="assets/js/jquery.fitvids.js"></script>
+  <script src="assets/js/scripts.js"></script>
+</body>
+</html>
