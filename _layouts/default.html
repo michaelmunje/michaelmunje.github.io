@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <link rel="icon" type="image/png" href="/assets/images/ico/apple-touch-icon-57-precomposed.png" sizes="57x57" />
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
 
     {% include meta.html %}
@@ -12,11 +13,15 @@
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
 
+
+{% include analytics.html %}
+
+
+
     <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
   </head>
 
   <body>
-    <div class="head">
     <div class="wrapper-masthead">
       <div class="container">
         <header class="masthead clearfix">
@@ -28,13 +33,13 @@
           </div>
 
           <nav>
-            <a href="{{ site.baseurl }}/tutorials">Tutorials</a>
+            <a href="{{ site.baseurl }}/">Articles</a>
             <a href="{{ site.baseurl }}/projects">Projects</a>
+            <a href="{{ site.baseurl }}/resume" target="_blank">Resume</a>
             <a href="{{ site.baseurl }}/about">About</a>
           </nav>
         </header>
       </div>
-    </div>
     </div>
 
     <div id="main" role="main" class="container">
