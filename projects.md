@@ -3,6 +3,7 @@ layout: page
 permalink: /projects/
 ---
 
+# Projects
 
 Galana
 ------
