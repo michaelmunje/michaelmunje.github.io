@@ -3,10 +3,10 @@ layout: page
 permalink: /projects/
 ---
 
-# Projects
+Projects
 
 Galana
 ------
 ![](/images/galana.jpg) 
 
-- Galana is an open source software aimed at helping astronomers easily utilize data science and machine learning.
+- **Gal**actic **Ana**lyzer is an open source software aimed at helping astronomers easily utilize data science and machine learning.
