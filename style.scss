@@ -13,13 +13,18 @@
 /* BASE RULES */
 /**************/
 
+<!-- EB Garamond Font --> 
+<link href='https://fonts.googleapis.com/css?family=EB+Garamond' rel='stylesheet' type='text/css'>
+<meta charset="UTF-8">
+<link href="https://gmpg.org/xfn/11" rel="profile">
+
 html {
   font-size: 100%;
 }
 
 body {
 	background: $white;
-  font: 18px/1.4 $helvetica;
+  font: 18px/1.4 "EB Garamond"
   color: $darkGray;
 }
 
