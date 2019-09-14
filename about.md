@@ -3,6 +3,7 @@ layout: page
 title: About
 permalink: /about/
 redirect_from: "/index.html"
+redirect_from: "/"
 ---
 
 I'm a first-year Masters student in Computer Science at California State University Northridge. My research interests lie in the algorithmic foundations of Machine Learning. I am a member of the Testing and Validation lab and am advised under [Kyle Dewey](https://kyledewey.github.io/) where we are researching methods to evaluate the robustness of Machine Learning models. I'm also an (incoming) intern at the [Machine Learning group at JPL](https://ml.jpl.nasa.gov/).
