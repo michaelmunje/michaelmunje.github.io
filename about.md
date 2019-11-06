@@ -6,6 +6,8 @@ redirect_from: "/index.html"
 redirect_from: "/"
 ---
 
+[Here's a copy of my CV! (updated Nov. 2019)](https://michaelmunje.com/Michael-Munje-CV.pdf)
+
 I'm a first-year Masters student in Computer Science at California State University Northridge. My research interests lie in the algorithmic foundations of Machine Learning, as well as Multi-agent Systems in Reinforcement Learning. I am a member of the Testing and Validation Lab and am advised under [Kyle Dewey](https://kyledewey.github.io/) where we are researching methods to evaluate the robustness of Machine Learning models. 
 
 
