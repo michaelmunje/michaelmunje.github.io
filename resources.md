@@ -5,9 +5,26 @@ permalink: /resources/
 ---
 
 ## Machine Learning & AI
-[CS229: Machine Learning (Stanford)](https://www.youtube.com/watch?v=UzxYlbK2c7E&list=PLA89DCFA6ADACE599)
+[Machine Learning (Stanford)](https://www.youtube.com/watch?v=UzxYlbK2c7E&list=PLA89DCFA6ADACE599)
 
-[MIT 6.034: Artificial Intelligence (MIT)](https://www.youtube.com/watch?v=TjZBTDzGeGg&list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi)
+[Machine Learning for Decision Making (Cornell CS4780)](https://www.youtube.com/watch?v=MrLPzBxG95I&list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS)
+
+[Neural Networks for Machine Learning (Geoff Hinton)](https://www.youtube.com/watch?v=cbeTc-Urqak&list=PLoRl3Ht4JOcdU872GhiYWf6jwrk_SNhz9)
+
+[CNNs for Visual Recognition (Stanford CS231n)](https://www.youtube.com/watch?v=vT1JzLTH4G4&list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk)
+
+[Artificial Intelligence (MIT 6.034)](https://www.youtube.com/watch?v=TjZBTDzGeGg&list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi)
+
+[Advanced Deep Learning & Reinforcement Learning (Deep Mind)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDNJre23vqCGIVpfZ_K2RZs)
+
+[NLP with Deep Learning (Stanford CS224N)](https://www.youtube.com/watch?v=8rXD5-xhemo&list=PLoROMvodv4rOhcuXMZkNm7j3fVwBBY42z)
+
+[Bayesian Methods in ML (Bayes Group)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDNJre23vqCGIVpfZ_K2RZs)
+
+[Frontiers in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre11ekU7g-Z_qsvjDD8cT-hi9)
+
+[Emerging Challenges in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre10BpafDrv0fg2VNUweWXWVd)
+
 ## PhD
 [How to Have a Bad Career in Research/Academia (David Patterson)](https://www.youtube.com/watch?v=Pbdo-ozuOug&feature=youtu.be)
 
