@@ -4,7 +4,7 @@ title: Resources
 permalink: /resources/
 ---
 
-## Machine Learning & AI
+# Machine Learning & AI
 
 ### Lectures
 - [Machine Learning (Stanford)](https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599)
@@ -23,7 +23,24 @@ permalink: /resources/
 - [Frontiers in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre11ekU7g-Z_qsvjDD8cT-hi9)
 - [Emerging Challenges in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre10BpafDrv0fg2VNUweWXWVd)
 
-## PhD
+
+### Readings
+- [Deep Multi-Task and Meta Learning (Stanford CS330)](http://cs330.stanford.edu/)
+- [Probablistic Graphical Models (Stanford CS228)](https://ermongroup.github.io/cs228-notes/)
+- [Casual inference in statistics (Judea Pearl)](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf)
+
+# Math
+### Lectures
+- [Linear Algebra (Gilbert Strang)](https://www.youtube.com/playlist?list=PL221E2BBF13BECF6C)
+### Readings
+- [Introductory Real Analysis](https://www.amazon.com/Introductory-Analysis-Dover-Books-Mathematics/dp/0486612260/)
+- [Matrix Computations](https://www.amazon.com/Computations-Hopkins-Studies-Mathematical-Sciences/dp/1421407949/)
+
+# Programming
+- [Fluent Python](https://www.amazon.com/Fluent-Python-Concise-Effective-Programming/dp/1491946008)
+- [Elements of Programming Interviews in Python](https://www.amazon.com/Elements-Programming-Interviews-Python-Insiders/dp/1537713949/)
+
+# PhD
 - [How to Have a Bad Career in Research/Academia (David Patterson)](https://www.youtube.com/watch?v=Pbdo-ozuOug&feature=youtu.be)
 - [A Survival Guide to a PhD (Andrej Karpathy)](http://karpathy.github.io/2016/09/07/phd/)
 - [Doing well in your courses (Andrej Karpathy)](https://cs.stanford.edu/people/karpathy/advice.html)
