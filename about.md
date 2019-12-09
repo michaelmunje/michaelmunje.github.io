@@ -1,5 +1,6 @@
 ---
 layout: page
+title: About
 permalink: /about/
 redirect_from: "/index.html"
 redirect_from: "/"
