@@ -1,6 +1,5 @@
 ---
 layout: page
-title: Resources
 permalink: /resources/
 ---
 
@@ -19,7 +18,7 @@ permalink: /resources/
 - [Practical Deep Learning (fast.ai)](https://course.fast.ai/)
 - [Advanced Deep Learning & Reinforcement Learning (Deep Mind)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDNJre23vqCGIVpfZ_K2RZs)
 - [NLP with Deep Learning (Stanford CS224N)](https://www.youtube.com/playlist?list=PLoROMvodv4rOhcuXMZkNm7j3fVwBBY42z)
-- [Bayesian Methods in ML (Bayes Group)](https://www.youtube.com/playlist?list=PLe5rNUydzV9QHe8VDStpU0o8Yp63OecdW)
+- [Bayesian Methods in Machine Learning (Bayes Group)](https://www.youtube.com/playlist?list=PLe5rNUydzV9QHe8VDStpU0o8Yp63OecdW)
 - [Frontiers in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre11ekU7g-Z_qsvjDD8cT-hi9)
 - [Emerging Challenges in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre10BpafDrv0fg2VNUweWXWVd)
 
@@ -32,6 +31,7 @@ permalink: /resources/
 - [Deep Learning (Goodfellow et al.)](http://www.deeplearningbook.org/)
 - [Pattern Recognition and Machine Learning (Bishop)](https://www.microsoft.com/en-us/research/uploads/prod/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)
 - [Elements of Statistical Learning (HTF)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf)
+- [Universal Artificial Intelligence (Hutter)](http://www.hutter1.net/ai/uaibook.htm)
 # Math
 ### Lectures
 - [Linear Algebra (Gilbert Strang)](https://www.youtube.com/playlist?list=PL221E2BBF13BECF6C)
