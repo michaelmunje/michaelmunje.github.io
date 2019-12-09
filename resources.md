@@ -15,6 +15,10 @@ permalink: /resources/
 
 [Artificial Intelligence (MIT 6.034)](https://www.youtube.com/watch?v=TjZBTDzGeGg&list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi)
 
+[Practical Machine Learning (fast.ai)](http://course18.fast.ai/ml)
+
+[Practical Deep Learning (fast.ai)](https://course.fast.ai/)
+
 [Advanced Deep Learning & Reinforcement Learning (Deep Mind)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDNJre23vqCGIVpfZ_K2RZs)
 
 [NLP with Deep Learning (Stanford CS224N)](https://www.youtube.com/watch?v=8rXD5-xhemo&list=PLoROMvodv4rOhcuXMZkNm7j3fVwBBY42z)
