@@ -26,3 +26,5 @@ permalink: /resources/
 [How to Lecture (Patrick Winston)](https://www.youtube.com/playlist?list=PL9F536001A3C605FC)
 
 [How to Give an Academic Talk (Paul Edwards)](https://www.youtube.com/playlist?list=PL9F536001A3C605FC)
+
+[Classic AI Research Guide (CSAIL Alumni)](http://dspace.mit.edu/handle/1721.1/41487#files-area)
