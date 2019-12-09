@@ -27,14 +27,21 @@ permalink: /resources/
 ### Readings
 - [Deep Multi-Task and Meta Learning (Stanford CS330)](http://cs330.stanford.edu/)
 - [Probablistic Graphical Models (Stanford CS228)](https://ermongroup.github.io/cs228-notes/)
-- [Casual inference in statistics (Judea Pearl)](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf)
-
+- [Casual inference in statistics (Pearl)](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf)
+- [Reinforcement Learning (Sutton & Barto)](http://incompleteideas.net/book/the-book-2nd.html)
+- [Deep Learning (Goodfellow et al.)](http://www.deeplearningbook.org/)
+- [Pattern Recognition and Machine Learning (Bishop)](https://www.microsoft.com/en-us/research/uploads/prod/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)
+- [Elements of Statistical Learning (HTF)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf)
 # Math
 ### Lectures
 - [Linear Algebra (Gilbert Strang)](https://www.youtube.com/playlist?list=PL221E2BBF13BECF6C)
 ### Readings
+- [Linear Algebra Done Right](https://www.amazon.com/Linear-Algebra-Right-Undergraduate-Mathematics/dp/3319110799/)
 - [Introductory Real Analysis](https://www.amazon.com/Introductory-Analysis-Dover-Books-Mathematics/dp/0486612260/)
 - [Matrix Computations](https://www.amazon.com/Computations-Hopkins-Studies-Mathematical-Sciences/dp/1421407949/)
+- [Bayesian Data Analysis](https://www.amazon.com/Bayesian-Analysis-Chapman-Statistical-Science/dp/1439840954/)
+- [Convex Optimization](https://www.amazon.com/Convex-Optimization-Corrections-2008-Stephen/dp/0521833787/)
+- [Combinatorial Optimization](https://www.amazon.com/Combinatorial-Optimization-Algorithms-Complexity-Computer/dp/0486402584/)
 
 # Programming
 - [Fluent Python](https://www.amazon.com/Fluent-Python-Concise-Effective-Programming/dp/1491946008)
