@@ -4,6 +4,10 @@ title: Resources
 permalink: /resources/
 ---
 
+## Machine Learning & AI
+[CS229: Machine Learning (Stanford)](https://www.youtube.com/watch?v=UzxYlbK2c7E&list=PLA89DCFA6ADACE599)
+
+[MIT 6.034: Artificial Intelligence (MIT)](https://www.youtube.com/watch?v=TjZBTDzGeGg&list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi)
 ## PhD
 [How to Have a Bad Career in Research/Academia (David Patterson)](https://www.youtube.com/watch?v=Pbdo-ozuOug&feature=youtu.be)
 
