@@ -52,6 +52,8 @@ permalink: /resources/
 ### Lectures
 - [Linear Algebra (Gilbert Strang)](https://www.youtube.com/playlist?list=PL221E2BBF13BECF6C)
 - [Convex Optimization (Stanford EE364A)](https://www.youtube.com/playlist?list=PL3940DD956CDF0622)
+- [Introduction to Algorithms (MIT)](https://www.youtube.com/playlist?list=PLUl4u3cNGP61Oq3tWYp6V_F-5jb5L2iHb)
+- [Advanced Algorithms (Harvard)](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uP4rJgf5ayhHWgw7akUWSf)
 
 ### Books
 - [Introduction to Linear Algebra (Strang)](https://www.amazon.com/exec/obidos/tg/detail/-/0980232716)
@@ -60,16 +62,16 @@ permalink: /resources/
 - [Numerical Linear Algebra](https://www.amazon.com/Numerical-Linear-Algebra-Lloyd-Trefethen/dp/0898713617/)
 - [Matrix Computations](https://www.amazon.com/Computations-Hopkins-Studies-Mathematical-Sciences/dp/1421407949/)
 - [Bayesian Data Analysis](https://www.amazon.com/Bayesian-Analysis-Chapman-Statistical-Science/dp/1439840954/)
+- [Real Analysis and Probability](https://www.amazon.com/exec/obidos/tg/detail/-/0521007542)
+- [Mathematical Foundations of Infinite-Dimensional Statistical Models](https://www.amazon.com/Mathematical-Foundations-Infinite-Dimensional-Statistical-Probabilistic/dp/1107043166/)
+- [Playing for Real: A Text on Game Theory](https://www.amazon.com/Playing-for-Real/dp/0195300572/)
+- [Algorithmic Game Theory](https://www.youtube.com/playlist?list=PLEGCF-WLh2RJBqmxvZ0_ie-mleCFhi2N4)
+- [Mathematics of Machine Learning](https://mml-book.github.io/book/mml-book.pdf)
+- [Information Theory](http://www.inference.org.uk/itila/)
 - [Convex Optimization](https://www.amazon.com/Convex-Optimization-Corrections-2008-Stephen/dp/0521833787/)
 - [Combinatorial Optimization](https://www.amazon.com/Combinatorial-Optimization-Algorithms-Complexity-Computer/dp/0486402584/)
 - [Introduction to Algorithms (CLRS)](https://www.amazon.com/exec/obidos/tg/detail/-/0262033844)
-- [Playing for Real: A Text on Game Theory](https://www.amazon.com/Playing-for-Real/dp/0195300572/)
 - [An Introduction to Kolmogorov Complexity and Its Applications (Li and Vitanyi)](https://homepages.cwi.nl/~paulv/kolmogorov.html)
-- [Real Analysis and Probability](https://www.amazon.com/exec/obidos/tg/detail/-/0521007542)
-- [Mathematical Foundations of Infinite-Dimensional Statistical Models](https://www.amazon.com/Mathematical-Foundations-Infinite-Dimensional-Statistical-Probabilistic/dp/1107043166/)
-- [Mathematics of Machine Learning](https://mml-book.github.io/book/mml-book.pdf)
-- [Algorithmic Game Theory](https://www.youtube.com/playlist?list=PLEGCF-WLh2RJBqmxvZ0_ie-mleCFhi2N4)
-- [Information Theory](http://www.inference.org.uk/itila/)
 
 
 ### Other Books
