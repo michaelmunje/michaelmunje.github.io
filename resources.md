@@ -7,7 +7,7 @@ permalink: /resources/
 # Machine Learning & AI
 
 ### Lectures
-- [Machine Learning (Stanford)](https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599)
+- [Machine Learning (Stanford CS229)](https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599)
 - [Machine Learning for Decision Making (Cornell CS4780)](https://www.youtube.com/playlist?list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS)
 - [Neural Networks for Machine Learning (Geoff Hinton)](https://www.youtube.com/playlist?list=PLoRl3Ht4JOcdU872GhiYWf6jwrk_SNhz9)
 - [Neural Networks (Larochelle)](https://www.youtube.com/playlist?list=PL6Xpj9I5qXYEcOhn7TqghAJ6NAPrNmUBH)
@@ -26,6 +26,9 @@ permalink: /resources/
 - [Emerging Challenges in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre10BpafDrv0fg2VNUweWXWVd)
 
 ### Notes
+- [Machine Learning (Stanford CS229)](http://cs229.stanford.edu/syllabus.html)
+- [Theoretical Foundations of Deep Learning (Arora)](https://www.cs.princeton.edu/courses/archive/fall18/cos597G/)
+- [New Directions in Theoretical Machine Learning (Arora)](https://www.cs.princeton.edu/courses/archive/fall17/cos597A/)
 - [Deep Learning in Neural Networks (Juergen Schmidhuber)](https://arxiv.org/abs/1404.7828)
 - [Deep Multi-Task and Meta Learning (Stanford CS330)](http://cs330.stanford.edu/)
 - [Probablistic Graphical Models (Stanford CS228)](https://ermongroup.github.io/cs228-notes/)
@@ -36,7 +39,7 @@ permalink: /resources/
 ### Books
 - [Artificial Intelligence: A Modern Approach (Russell & Norvig)](http://aima.cs.berkeley.edu/)
 - [Pattern Recognition and Machine Learning (Bishop)](https://www.microsoft.com/en-us/research/uploads/prod/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)
-- [Elements of Statistical Learning (HTF)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf)
+- [The Elements of Statistical Learning (HTF)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf)
 - [Computer Vision: Algorithms and Applications (Szeliski)](http://szeliski.org/Book/)
 - [Reinforcement Learning (Sutton & Barto)](http://incompleteideas.net/book/the-book-2nd.html)
 - [Deep Learning (Goodfellow et al.)](http://www.deeplearningbook.org/)
