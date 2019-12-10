@@ -10,7 +10,7 @@ redirect_from: "/"
 
 [CV](https://michaelmunje.com/Michael-Munje-CV.pdf)
 
-I'm a first-year Masters student in Computer Science at California State University Northridge. My research interests lie in the algorithmic foundations of Machine Learning, as well as Multi-agent Systems in Reinforcement Learning. I am a member of the Testing and Validation Lab and am advised under [Kyle Dewey](https://kyledewey.github.io/) where we are researching methods to evaluate the robustness of Machine Learning models. 
+I'm a first-year Masters student in Computer Science at California State University Northridge. My research interests lie in the algorithmic foundations of Machine Learning, as well as Multi-agent Systems in Reinforcement Learning.
 
 
 I'm currently an intern for the [Machine Learning group at JPL](https://ml.jpl.nasa.gov/), where I am applying machine learning and computer vision methods to analyze orbital imagery of the Martian world. I will be interning for Microsoft during the Summer of 2020. In the past, I have interned for Northrop Grumman where I contributed Machine Learning tools for various software systems.
