@@ -43,9 +43,10 @@ permalink: /resources/
 - [Computer Vision: Algorithms and Applications (Szeliski)](http://szeliski.org/Book/)
 - [Reinforcement Learning (Sutton & Barto)](http://incompleteideas.net/book/the-book-2nd.html)
 - [Deep Learning (Goodfellow et al.)](http://www.deeplearningbook.org/)
-- [Universal Artificial Intelligence (Hutter)](http://www.hutter1.net/ai/uaibook.htm)
-- [Multiagent Systems](https://www.amazon.com/exec/obidos/tg/detail/-/0521899435)
 - [Causality: Models, Reasoning and Inference (Pearl)](https://www.amazon.com/Causality-Reasoning-Inference-Judea-Pearl/dp/052189560X)
+- [Universal Artificial Intelligence (Hutter)](http://www.hutter1.net/ai/uaibook.htm)
+- [Neuro-Dynamic Programming](http://athenasc.com/ndpbook.html)
+- [Multiagent Systems](https://www.amazon.com/exec/obidos/tg/detail/-/0521899435)
 
 # Math & CS
 
@@ -57,6 +58,7 @@ permalink: /resources/
 
 ### Books
 - [Introduction to Linear Algebra (Strang)](https://www.amazon.com/exec/obidos/tg/detail/-/0980232716)
+- [Introduction to Applied Math (Strang)](https://www.amazon.com/Introduction-Applied-Mathematics-Gilbert-Strang/dp/0961408804)
 - [Linear Algebra Done Right](https://www.amazon.com/Linear-Algebra-Right-Undergraduate-Mathematics/dp/3319110799/)
 - [Introductory Real Analysis](https://www.amazon.com/Introductory-Analysis-Dover-Books-Mathematics/dp/0486612260/)
 - [Numerical Linear Algebra](https://www.amazon.com/Numerical-Linear-Algebra-Lloyd-Trefethen/dp/0898713617/)
