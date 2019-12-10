@@ -10,9 +10,11 @@ permalink: /resources/
 - [Machine Learning (Stanford)](https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599)
 - [Machine Learning for Decision Making (Cornell CS4780)](https://www.youtube.com/playlist?list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS)
 - [Neural Networks for Machine Learning (Geoff Hinton)](https://www.youtube.com/playlist?list=PLoRl3Ht4JOcdU872GhiYWf6jwrk_SNhz9)
+- [Neural Networks (Larochelle)](https://www.youtube.com/playlist?list=PL6Xpj9I5qXYEcOhn7TqghAJ6NAPrNmUBH)
 - [CNNs for Visual Recognition (Stanford CS231n)](https://www.youtube.com/playlist?list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk)
 - [Artificial Intelligence (MIT 6.034)](https://www.youtube.com/playlist?list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi)
 - [Deep Learning (Stanford CS230)](https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb)
+- [Deep Learning (Oxford)](https://www.youtube.com/playlist?list=PLE6Wd9FR--EfW8dtjAuPoTuPcqmOV53Fu)
 - [Reinforcement Learning (Stanford CS234)](https://www.youtube.com/playlist?list=PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u)
 - [Reinforcement Learning (Deep Mind)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ)
 - [Practical Machine Learning (fast.ai)](http://course18.fast.ai/ml)
@@ -23,28 +25,51 @@ permalink: /resources/
 - [Frontiers in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre11ekU7g-Z_qsvjDD8cT-hi9)
 - [Emerging Challenges in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre10BpafDrv0fg2VNUweWXWVd)
 
-
-### Readings
+### Notes
+- [Deep Learning in Neural Networks (Juergen Schmidhuber)](https://arxiv.org/abs/1404.7828)
 - [Deep Multi-Task and Meta Learning (Stanford CS330)](http://cs330.stanford.edu/)
 - [Probablistic Graphical Models (Stanford CS228)](https://ermongroup.github.io/cs228-notes/)
-- [Casual inference in statistics (Pearl)](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf)
-- [Reinforcement Learning (Sutton & Barto)](http://incompleteideas.net/book/the-book-2nd.html)
-- [Deep Learning (Goodfellow et al.)](http://www.deeplearningbook.org/)
+- [Causal inference in statistics (Pearl)](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf)
+- [Optimization for Machine Learning (Hazan)](https://drive.google.com/file/d/1GIDnw7T-NT4Do3eC0B5kYJlzwOs6nzIO/view)
+- [Machine Super Intelligence (Legg)](http://www.vetta.org/documents/Machine_Super_Intelligence.pdf)
+
+### Books
+- [Artificial Intelligence: A Modern Approach (Russell & Norvig)](http://aima.cs.berkeley.edu/)
 - [Pattern Recognition and Machine Learning (Bishop)](https://www.microsoft.com/en-us/research/uploads/prod/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)
 - [Elements of Statistical Learning (HTF)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf)
+- [Computer Vision: Algorithms and Applications (Szeliski)](http://szeliski.org/Book/)
+- [Reinforcement Learning (Sutton & Barto)](http://incompleteideas.net/book/the-book-2nd.html)
+- [Deep Learning (Goodfellow et al.)](http://www.deeplearningbook.org/)
 - [Universal Artificial Intelligence (Hutter)](http://www.hutter1.net/ai/uaibook.htm)
-# Math
+- [Multiagent Systems](https://www.amazon.com/exec/obidos/tg/detail/-/0521899435)
+- [Causality: Models, Reasoning and Inference (Pearl)](https://www.amazon.com/Causality-Reasoning-Inference-Judea-Pearl/dp/052189560X)
+
+# Math & CS
+
 ### Lectures
 - [Linear Algebra (Gilbert Strang)](https://www.youtube.com/playlist?list=PL221E2BBF13BECF6C)
-### Readings
+- [Convex Optimization (Stanford EE364A)](https://www.youtube.com/playlist?list=PL3940DD956CDF0622)
+
+### Books
+- [Introduction to Linear Algebra (Strang)](https://www.amazon.com/exec/obidos/tg/detail/-/0980232716)
 - [Linear Algebra Done Right](https://www.amazon.com/Linear-Algebra-Right-Undergraduate-Mathematics/dp/3319110799/)
 - [Introductory Real Analysis](https://www.amazon.com/Introductory-Analysis-Dover-Books-Mathematics/dp/0486612260/)
+- [Numerical Linear Algebra](https://www.amazon.com/Numerical-Linear-Algebra-Lloyd-Trefethen/dp/0898713617/)
 - [Matrix Computations](https://www.amazon.com/Computations-Hopkins-Studies-Mathematical-Sciences/dp/1421407949/)
 - [Bayesian Data Analysis](https://www.amazon.com/Bayesian-Analysis-Chapman-Statistical-Science/dp/1439840954/)
 - [Convex Optimization](https://www.amazon.com/Convex-Optimization-Corrections-2008-Stephen/dp/0521833787/)
 - [Combinatorial Optimization](https://www.amazon.com/Combinatorial-Optimization-Algorithms-Complexity-Computer/dp/0486402584/)
+- [Introduction to Algorithms (CLRS)](https://www.amazon.com/exec/obidos/tg/detail/-/0262033844)
+- [Playing for Real: A Text on Game Theory](https://www.amazon.com/Playing-for-Real/dp/0195300572/)
+- [An Introduction to Kolmogorov Complexity and Its Applications (Li and Vitanyi)](https://homepages.cwi.nl/~paulv/kolmogorov.html)
+- [Real Analysis and Probability](https://www.amazon.com/exec/obidos/tg/detail/-/0521007542)
+- [Mathematical Foundations of Infinite-Dimensional Statistical Models](https://www.amazon.com/Mathematical-Foundations-Infinite-Dimensional-Statistical-Probabilistic/dp/1107043166/)
+- [Mathematics of Machine Learning](https://mml-book.github.io/book/mml-book.pdf)
+- [Algorithmic Game Theory](https://www.youtube.com/playlist?list=PLEGCF-WLh2RJBqmxvZ0_ie-mleCFhi2N4)
+- [Information Theory](http://www.inference.org.uk/itila/)
 
-# Programming
+
+### Other Books
 - [Fluent Python](https://www.amazon.com/Fluent-Python-Concise-Effective-Programming/dp/1491946008)
 - [Elements of Programming Interviews in Python](https://www.amazon.com/Elements-Programming-Interviews-Python-Insiders/dp/1537713949/)
 
