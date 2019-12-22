@@ -69,6 +69,7 @@ permalink: /resources/
 - [Playing for Real: A Text on Game Theory](https://www.amazon.com/Playing-for-Real/dp/0195300572/)
 - [Algorithmic Game Theory](https://www.youtube.com/playlist?list=PLEGCF-WLh2RJBqmxvZ0_ie-mleCFhi2N4)
 - [Mathematics of Machine Learning](https://mml-book.github.io/book/mml-book.pdf)
+- [A Probablistic Theory of Pattern Recognition](https://www.amazon.com/Probabilistic-Recognition-Stochastic-Modelling-Probability/dp/0387946187/ref=sr_1_1?keywords=probability+pattern+recognition&qid=1576912657&sr=8-1)
 - [Information Theory](http://www.inference.org.uk/itila/)
 - [Convex Optimization](https://www.amazon.com/Convex-Optimization-Corrections-2008-Stephen/dp/0521833787/)
 - [Combinatorial Optimization](https://www.amazon.com/Combinatorial-Optimization-Algorithms-Complexity-Computer/dp/0486402584/)
