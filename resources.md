@@ -7,23 +7,23 @@ permalink: /resources/
 # Machine Learning & AI
 
 ### Lectures
-- [Machine Learning (Stanford CS229)](https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599)
-- [Machine Learning for Decision Making (Cornell CS4780)](https://www.youtube.com/playlist?list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS)
-- [Neural Networks for Machine Learning (Geoff Hinton)](https://www.youtube.com/playlist?list=PLoRl3Ht4JOcdU872GhiYWf6jwrk_SNhz9)
-- [Neural Networks (Larochelle)](https://www.youtube.com/playlist?list=PL6Xpj9I5qXYEcOhn7TqghAJ6NAPrNmUBH)
-- [CNNs for Visual Recognition (Stanford CS231n)](https://www.youtube.com/playlist?list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk)
 - [Artificial Intelligence (MIT 6.034)](https://www.youtube.com/playlist?list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi)
-- [Deep Learning (Stanford CS230)](https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb)
-- [Deep Learning (Oxford)](https://www.youtube.com/playlist?list=PLE6Wd9FR--EfW8dtjAuPoTuPcqmOV53Fu)
-- [Reinforcement Learning (Stanford CS234)](https://www.youtube.com/playlist?list=PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u)
+- [Machine Learning for Decision Making (Cornell CS4780)](https://www.youtube.com/playlist?list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS)
+- [Machine Learning (Stanford CS229)](https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599)
 - [Reinforcement Learning (Deep Mind)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ)
+- [Reinforcement Learning (Stanford CS234)](https://www.youtube.com/playlist?list=PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u)
 - [Practical Machine Learning (fast.ai)](http://course18.fast.ai/ml)
 - [Practical Deep Learning (fast.ai)](https://course.fast.ai/)
+- [CNNs for Visual Recognition (Stanford CS231n)](https://www.youtube.com/playlist?list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk)
+- [Neural Networks for Machine Learning (Hinton)](https://www.youtube.com/playlist?list=PLoRl3Ht4JOcdU872GhiYWf6jwrk_SNhz9)
+- [Neural Networks (Larochelle)](https://www.youtube.com/playlist?list=PL6Xpj9I5qXYEcOhn7TqghAJ6NAPrNmUBH)
+- [Deep Learning (Stanford CS230)](https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb)
+- [Deep Learning (Oxford)](https://www.youtube.com/playlist?list=PLE6Wd9FR--EfW8dtjAuPoTuPcqmOV53Fu)
 - [Advanced Deep Learning & Reinforcement Learning (Deep Mind)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDNJre23vqCGIVpfZ_K2RZs)
-- [NLP with Deep Learning (Stanford CS224N)](https://www.youtube.com/playlist?list=PLoROMvodv4rOhcuXMZkNm7j3fVwBBY42z)
-- [Bayesian Methods in Machine Learning (Bayes Group)](https://www.youtube.com/playlist?list=PLe5rNUydzV9QHe8VDStpU0o8Yp63OecdW)
 - [Frontiers in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre11ekU7g-Z_qsvjDD8cT-hi9)
 - [Emerging Challenges in Deep Learning (Simons Institute)](https://www.youtube.com/playlist?list=PLgKuh-lKre10BpafDrv0fg2VNUweWXWVd)
+- [NLP with Deep Learning (Stanford CS224N)](https://www.youtube.com/playlist?list=PLoROMvodv4rOhcuXMZkNm7j3fVwBBY42z)
+- [Bayesian Methods in Machine Learning (Bayes Group)](https://www.youtube.com/playlist?list=PLe5rNUydzV9QHe8VDStpU0o8Yp63OecdW)
 
 ### Notes
 - [Machine Learning (Stanford CS229)](http://cs229.stanford.edu/syllabus.html)
@@ -40,9 +40,9 @@ permalink: /resources/
 - [Artificial Intelligence: A Modern Approach (Russell & Norvig)](http://aima.cs.berkeley.edu/)
 - [Pattern Recognition and Machine Learning (Bishop)](https://www.microsoft.com/en-us/research/uploads/prod/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)
 - [The Elements of Statistical Learning (HTF)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf)
-- [Computer Vision: Algorithms and Applications (Szeliski)](http://szeliski.org/Book/)
 - [Reinforcement Learning (Sutton & Barto)](http://incompleteideas.net/book/the-book-2nd.html)
 - [Deep Learning (Goodfellow et al.)](http://www.deeplearningbook.org/)
+- [Computer Vision: Algorithms and Applications (Szeliski)](http://szeliski.org/Book/)
 - [Causality: Models, Reasoning and Inference (Pearl)](https://www.amazon.com/Causality-Reasoning-Inference-Judea-Pearl/dp/052189560X)
 - [Universal Artificial Intelligence (Hutter)](http://www.hutter1.net/ai/uaibook.htm)
 - [Neuro-Dynamic Programming](http://athenasc.com/ndpbook.html)
@@ -51,7 +51,7 @@ permalink: /resources/
 # Math & CS
 
 ### Lectures
-- [Linear Algebra (Gilbert Strang)](https://www.youtube.com/playlist?list=PL221E2BBF13BECF6C)
+- [Linear Algebra (Strang)](https://www.youtube.com/playlist?list=PL221E2BBF13BECF6C)
 - [Convex Optimization (Stanford EE364A)](https://www.youtube.com/playlist?list=PL3940DD956CDF0622)
 - [Introduction to Algorithms (MIT)](https://www.youtube.com/playlist?list=PLUl4u3cNGP61Oq3tWYp6V_F-5jb5L2iHb)
 - [Advanced Algorithms (Harvard)](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uP4rJgf5ayhHWgw7akUWSf)
@@ -74,7 +74,7 @@ permalink: /resources/
 - [Convex Optimization](https://www.amazon.com/Convex-Optimization-Corrections-2008-Stephen/dp/0521833787/)
 - [Combinatorial Optimization](https://www.amazon.com/Combinatorial-Optimization-Algorithms-Complexity-Computer/dp/0486402584/)
 - [Introduction to Algorithms (CLRS)](https://www.amazon.com/exec/obidos/tg/detail/-/0262033844)
-- [An Introduction to Kolmogorov Complexity and Its Applications (Li and Vitanyi)](https://homepages.cwi.nl/~paulv/kolmogorov.html)
+- [An Introduction to Kolmogorov Complexity and Its Applications](https://homepages.cwi.nl/~paulv/kolmogorov.html)
 
 
 ### Other Books
