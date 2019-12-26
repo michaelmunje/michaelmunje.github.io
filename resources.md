@@ -30,7 +30,6 @@ permalink: /resources/
 - [Machine Learning (Stanford CS229)](http://cs229.stanford.edu/syllabus.html)
 - [Theoretical Foundations of Deep Learning (Arora)](https://www.cs.princeton.edu/courses/archive/fall18/cos597G/)
 - [New Directions in Theoretical Machine Learning (Arora)](https://www.cs.princeton.edu/courses/archive/fall17/cos597A/)
-- [Deep Learning in Neural Networks (Juergen Schmidhuber)](https://arxiv.org/abs/1404.7828)
 - [Deep Multi-Task and Meta Learning (Stanford CS330)](http://cs330.stanford.edu/)
 - [Probablistic Graphical Models (Stanford CS228)](https://ermongroup.github.io/cs228-notes/)
 - [Causal inference in statistics (Pearl)](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf)
