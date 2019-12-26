@@ -82,7 +82,7 @@ permalink: /resources/
 ### Other Books & Notes
 - [Fluent Python](https://www.amazon.com/Fluent-Python-Concise-Effective-Programming/dp/1491946008)
 - [Elements of Programming Interviews in Python](https://www.amazon.com/Elements-Programming-Interviews-Python-Insiders/dp/1537713949/)
-- [R Infero](http://www.burns-stat.com/pages/Tutor/R_inferno.pdf)
+- [R Inferno](http://www.burns-stat.com/pages/Tutor/R_inferno.pdf)
 
 # PhD
 - [How to Have a Bad Career in Research/Academia (David Patterson)](https://www.youtube.com/watch?v=Pbdo-ozuOug&feature=youtu.be)
