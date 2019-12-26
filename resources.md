@@ -12,6 +12,7 @@ permalink: /resources/
 - [Machine Learning (Stanford CS229)](https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599)
 - [Reinforcement Learning (Deep Mind)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ)
 - [Reinforcement Learning (Stanford CS234)](https://www.youtube.com/playlist?list=PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u)
+- [Practical Data Science (CMU)](http://www.datasciencecourse.org/lectures/) [Vids](https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22618ea253-ca45-4b14-9f1d-aab501543bd2%22&sortColumn=1&sortAscending=true)
 - [Practical Machine Learning (fast.ai)](http://course18.fast.ai/ml)
 - [Practical Deep Learning (fast.ai)](https://course.fast.ai/)
 - [CNNs for Visual Recognition (Stanford CS231n)](https://www.youtube.com/playlist?list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk)
@@ -64,6 +65,7 @@ permalink: /resources/
 - [Numerical Linear Algebra](https://www.amazon.com/Numerical-Linear-Algebra-Lloyd-Trefethen/dp/0898713617/)
 - [Matrix Computations](https://www.amazon.com/Computations-Hopkins-Studies-Mathematical-Sciences/dp/1421407949/)
 - [Bayesian Data Analysis](https://www.amazon.com/Bayesian-Analysis-Chapman-Statistical-Science/dp/1439840954/)
+- [Advanced Data Analysis](http://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/)
 - [Real Analysis and Probability](https://www.amazon.com/exec/obidos/tg/detail/-/0521007542)
 - [Mathematical Foundations of Infinite-Dimensional Statistical Models](https://www.amazon.com/Mathematical-Foundations-Infinite-Dimensional-Statistical-Probabilistic/dp/1107043166/)
 - [Playing for Real: A Text on Game Theory](https://www.amazon.com/Playing-for-Real/dp/0195300572/)
@@ -77,9 +79,10 @@ permalink: /resources/
 - [An Introduction to Kolmogorov Complexity and Its Applications](https://homepages.cwi.nl/~paulv/kolmogorov.html)
 
 
-### Other Books
+### Other Books & Notes
 - [Fluent Python](https://www.amazon.com/Fluent-Python-Concise-Effective-Programming/dp/1491946008)
 - [Elements of Programming Interviews in Python](https://www.amazon.com/Elements-Programming-Interviews-Python-Insiders/dp/1537713949/)
+- [R Infero](http://www.burns-stat.com/pages/Tutor/R_inferno.pdf)
 
 # PhD
 - [How to Have a Bad Career in Research/Academia (David Patterson)](https://www.youtube.com/watch?v=Pbdo-ozuOug&feature=youtu.be)
