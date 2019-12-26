@@ -15,7 +15,7 @@ permalink: /resources/
 - [Practical Data Science (CMU)](http://www.datasciencecourse.org/lectures/) [Vids](https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22618ea253-ca45-4b14-9f1d-aab501543bd2%22&sortColumn=1&sortAscending=true)
 - [Practical Machine Learning (fast.ai)](http://course18.fast.ai/ml)
 - [Practical Deep Learning (fast.ai)](https://course.fast.ai/)
-- [CNNs for Visual Recognition (Stanford CS231n)](https://www.youtube.com/playlist?list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk)
+- [CNNs for Visual Recognition (Stanford CS231n)](https://www.youtube.com/playlist?list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk) [2016](https://www.youtube.com/playlist?list=PLlJy-eBtNFt6EuMxFYRiNRS07MCWN5UIA)
 - [Neural Networks for Machine Learning (Hinton)](https://www.youtube.com/playlist?list=PLoRl3Ht4JOcdU872GhiYWf6jwrk_SNhz9)
 - [Neural Networks (Larochelle)](https://www.youtube.com/playlist?list=PL6Xpj9I5qXYEcOhn7TqghAJ6NAPrNmUBH)
 - [Deep Learning (Stanford CS230)](https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb)
