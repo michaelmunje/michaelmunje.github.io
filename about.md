@@ -6,7 +6,7 @@ redirect_from: "/index.html"
 redirect_from: "/"
 ---
 
-I am a Masters student in **Computer Science** at **Georgia Tech** (on-campus), where I am specializing in **Machine Learning**. More specifically, I am interested in Reinforcement Learning and will likely do a thesis on this topic. I am happily supported by a [GEM fellowship](https://www.gemfellowship.org/gem-fellowship-program/).
+I am a Masters student in **Computer Science** at **Georgia Tech** (on-campus), where I am specializing in **Machine Learning**. More specifically, I am interested in Reinforcement Learning and will likely do a thesis on this topic. I am happily supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/).
 
 
 I completed my B.S. in Computer Science at California State University Northridge (CSUN). During this time, I had the fantastic experience of collaborating with the [Theory of Matter And Interfaces group](https://sites.google.com/view/csuntmigroup/home) at CSUN, [Adriano Zambom](http://webpages.math.luc.edu/~azambom/) at CSUN, the [Computational Geometry group  at Tufts University](http://www.cs.tufts.edu/r/geometry/index.php) as a summer REU participant, the [Systems Engineering Research Laboratory](http://serl.systems/). I was also a research assistant for the [TaV lab](https://tavlab.org). I was also a teaching assistant for the Intro to Algorithms and Algorithm Design & Analysis courses, [Data Science Summer Program (2019 & 2020)](https://csun-data-science.weebly.com), and the [AIMS program](https://www.ecs.csun.edu/aims2/).
