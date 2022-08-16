@@ -7,20 +7,9 @@ redirect_from: "/"
 ---
 
 
-<img src="images/20220808_144616.jpg" width="600">
+<img src="images/20220808_144616.jpg" width="300">
 
-- `![](https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png | width=100)`
-![](https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png | width=100)
-
-- `![](https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png =250x250)`
-![](https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png =250x250)
-
-![Me and Sawyer!](images/20220808_144616.jpg)
-[[images/20220808_144616.jpg|width=400px]]
-
-![Me and Sawyer!](images/20220808_144616.jpg | width=400px)
-
-I am a Masters student in **Computer Science** at **Georgia Tech** (on-campus), where I am specializing in **Machine Learning (ML)**. More specifically, I am interested in Reinforcement Learning and will likely do a thesis on this topic. I am happily supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/).
+I am a Masters student in **Computer Science** at **Georgia Tech**, where I am specializing in **Machine Learning (ML)**. I am happily supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/).
 
 I have interned previously for the [Machine Learning group at NASA Jet Propulsion Laboratory](https://ml.jpl.nasa.gov/) where I learned a lot and had a high impact project with computer vision and Martian impact craters, see the wired article [here](https://www.wired.com/story/nasa-is-training-an-ai-to-detect-fresh-craters-on-mars/). I have also interned for Microsoft twice where I optimized and analyzed multiple counterfactual systems using various ML algorithms. I was also a data science intern for both Northrop Grumman and Riverside Research. 
 
