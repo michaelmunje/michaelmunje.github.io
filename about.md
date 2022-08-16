@@ -6,7 +6,7 @@ redirect_from: "/index.html"
 redirect_from: "/"
 ---
 
-![Me and Sawyer!](images/20220808_144616.jpg)
+![Me and Sawyer!](images/20220808_144616.jpg =100x20))
 
 I am a Masters student in **Computer Science** at **Georgia Tech** (on-campus), where I am specializing in **Machine Learning (ML)**. More specifically, I am interested in Reinforcement Learning and will likely do a thesis on this topic. I am happily supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/).
 
