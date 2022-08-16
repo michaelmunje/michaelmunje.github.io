@@ -6,6 +6,9 @@ redirect_from: "/index.html"
 redirect_from: "/"
 ---
 
+
+<img src="images/20220808_144616.jpg" width="600">
+
 - `![](https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png | width=100)`
 ![](https://gyazo.com/eb5c5741b6a9a16c692170a41a49c858.png | width=100)
 
