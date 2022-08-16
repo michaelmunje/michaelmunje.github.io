@@ -7,7 +7,7 @@ redirect_from: "/"
 ---
 
 
-<img src="images/20220808_144616.jpg" width="300">
+<img src="images/WithSawyer.png" width="300">
 
 I am a Masters student in **Computer Science** at **Georgia Tech**, where I am specializing in **Machine Learning (ML)**. I am happily supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/).
 
