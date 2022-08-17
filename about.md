@@ -15,3 +15,4 @@ I have interned previously for the [Machine Learning group at NASA JPL](https://
 
 I completed my B.S. in Computer Science at California State University Northridge (CSUN). During this time, I had the fantastic experience of having multiple research assistantships and collaborated with the [Theory of Matter And Interfaces group](https://sites.google.com/view/csuntmigroup/home) at CSUN, [Adriano Zambom](http://webpages.math.luc.edu/~azambom/) at CSUN, the [Computational Geometry group  at Tufts University](http://www.cs.tufts.edu/r/geometry/index.php) as a summer REU participant, and the [Systems Engineering Research Laboratory](http://serl.systems/), and the [TaV lab](https://tavlab.org).
 
+See my [CV](/MichaelMunjeCV.pdf) for a more detailed version of this.
