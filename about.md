@@ -9,7 +9,7 @@ redirect_from: "/"
 
 <img src='/assets/images/WithSawyer.png' width='250'>
 
-I am a Masters student in **Computer Science** at **Georgia Tech**, where I am specializing in **Machine Learning**. I am happily supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/).
+I am a Masters student in **Computer Science** at **Georgia Tech**, where I am specializing in **Machine Learning**. I am happily supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/). Most recently I have interned for the [Machine Learning group at Riverside Research](https://www.riversideresearch.org/what-we-do/research/machine-learning) twice where I was involved in Robotics and reinforcement learning projects.
 
 I have interned previously for the [Machine Learning group at NASA JPL](https://ml.jpl.nasa.gov/) where I investigated automatic detection of Martian impact craters using computer vision / machine learning that led to a [wired article](https://www.wired.com/story/nasa-is-training-an-ai-to-detect-fresh-craters-on-mars/) and a [publication](https://authors.elsevier.com/a/1fMtN4L-Yf9O~). I have also interned for Microsoft twice where I optimized and analyzed multiple counterfactual systems using various ML algorithms.
 
