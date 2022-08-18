@@ -7,18 +7,18 @@ permalink: /resources/
 # Some great resources I've found. Last updated: 2020
 
 ### Machine Learning & AI
--------------------------
 
 ### Lectures
+------------
 - [Artificial Intelligence (MIT 6.034)](https://www.youtube.com/playlist?list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi)
 - [Practical Data Science (CMU)](http://www.datasciencecourse.org/lectures/) [Vids](https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22618ea253-ca45-4b14-9f1d-aab501543bd2%22&sortColumn=1&sortAscending=true)
-- [Practical Machine Learning (fast.ai)](http://course18.fast.ai/ml)
-- [Practical Deep Learning (fast.ai)](https://course.fast.ai/)
 - [Machine Learning for Decision Making (Cornell CS4780)](https://www.youtube.com/playlist?list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS)
 - [Machine Learning (Stanford CS229)](https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599)
 - [Statistical Methods for Machine Learning (CMU)](http://www.stat.cmu.edu/~larry/=sml/)
 - [Reinforcement Learning (Deep Mind)](https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ)
 - [Reinforcement Learning (Stanford CS234)](https://www.youtube.com/playlist?list=PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u)
+- [Practical Machine Learning (fast.ai)](http://course18.fast.ai/ml)
+- [Practical Deep Learning (fast.ai)](https://course.fast.ai/)
 - [Neural Networks for Machine Learning (Hinton)](https://www.youtube.com/playlist?list=PLoRl3Ht4JOcdU872GhiYWf6jwrk_SNhz9)
 - [Neural Networks (Larochelle)](https://www.youtube.com/playlist?list=PL6Xpj9I5qXYEcOhn7TqghAJ6NAPrNmUBH)
 - [Deep Learning (Stanford CS230)](https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb)
@@ -37,6 +37,7 @@ permalink: /resources/
 - [Bayesian Methods in Machine Learning (Bayes Group)](https://www.youtube.com/playlist?list=PLe5rNUydzV9QHe8VDStpU0o8Yp63OecdW)
 
 ### Notes
+---------
 - [Machine Learning (Stanford CS229)](http://cs229.stanford.edu/syllabus.html)
 - [Theoretical Foundations of Deep Learning (Arora)](https://www.cs.princeton.edu/courses/archive/fall18/cos597G/)
 - [New Directions in Theoretical Machine Learning (Arora)](https://www.cs.princeton.edu/courses/archive/fall17/cos597A/)
@@ -46,6 +47,7 @@ permalink: /resources/
 - [Machine Super Intelligence (Legg)](http://www.vetta.org/documents/Machine_Super_Intelligence.pdf)
 
 ### Books
+---------
 - [Artificial Intelligence: A Modern Approach (Russell & Norvig)](http://aima.cs.berkeley.edu/)
 - [Pattern Recognition and Machine Learning (Bishop)](https://www.microsoft.com/en-us/research/uploads/prod/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)
 - [The Elements of Statistical Learning (HTF)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf)
@@ -57,9 +59,10 @@ permalink: /resources/
 - [Neuro-Dynamic Programming](http://athenasc.com/ndpbook.html)
 - [Multiagent Systems](https://www.amazon.com/exec/obidos/tg/detail/-/0521899435)
 
-# Math & CS
+### Math & CS
 
 ### Lectures
+------------
 - [Linear Algebra (Strang)](https://www.youtube.com/playlist?list=PL221E2BBF13BECF6C)
 - [Computational Linear Algebra](https://www.youtube.com/playlist?list=PLtmWHNX-gukIc92m1K0P6bIOnZb-mg0hY)
 - [Introduction to Algorithms (MIT)](https://www.youtube.com/playlist?list=PLUl4u3cNGP61Oq3tWYp6V_F-5jb5L2iHb)
@@ -70,6 +73,7 @@ permalink: /resources/
 - [Advanced Optimization and Randomized Algorithms](https://www.youtube.com/playlist?list=PLjTcdlvIS6cjdA8WVXNIk56X_SjICxt0d)
 
 ### Books
+---------
 - [Introduction to Linear Algebra (Strang)](https://www.amazon.com/exec/obidos/tg/detail/-/0980232716)
 - [Introduction to Applied Math (Strang)](https://www.amazon.com/Introduction-Applied-Mathematics-Gilbert-Strang/dp/0961408804)
 - [Linear Algebra Done Right](https://www.amazon.com/Linear-Algebra-Right-Undergraduate-Mathematics/dp/3319110799/)
@@ -92,10 +96,12 @@ permalink: /resources/
 
 
 ### Other Books & Notes
+-----------------------
 - [Fluent Python](https://www.amazon.com/Fluent-Python-Concise-Effective-Programming/dp/1491946008)
 - [Elements of Programming Interviews in Python](https://www.amazon.com/Elements-Programming-Interviews-Python-Insiders/dp/1537713949/)
 
 # PhD
+-----
 - [How to Have a Bad Career in Research/Academia (David Patterson)](https://www.youtube.com/watch?v=Pbdo-ozuOug&feature=youtu.be)
 - [A Survival Guide to a PhD (Andrej Karpathy)](http://karpathy.github.io/2016/09/07/phd/)
 - [Doing well in your courses (Andrej Karpathy)](https://cs.stanford.edu/people/karpathy/advice.html)
