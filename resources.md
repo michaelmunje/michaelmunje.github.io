@@ -4,7 +4,7 @@ title: Resources
 permalink: /resources/
 ---
 
-# Some great resources I've found
+# Some great resources I've found. Last updated: 2020
 
 ### Machine Learning & AI
 -------------------------
