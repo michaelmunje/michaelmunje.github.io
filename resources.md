@@ -4,7 +4,10 @@ title: Resources
 permalink: /resources/
 ---
 
-# Machine Learning & AI
+# Some great resources I've found
+
+### Machine Learning & AI
+-------------------------
 
 ### Lectures
 - [Artificial Intelligence (MIT 6.034)](https://www.youtube.com/playlist?list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi)
