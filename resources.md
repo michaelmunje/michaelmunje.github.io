@@ -1,10 +1,8 @@
 ---
 layout: page
-title: Resources
+title: Some great resources I've found. Last updated: 2020
 permalink: /resources/
 ---
-
-# Some great resources I've found. Last updated: 2020
 
 ### Machine Learning & AI
 
