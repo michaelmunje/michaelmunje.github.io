@@ -7,7 +7,7 @@ permalink: /research/
 ### Research Statement
 ----------------------
 
-I am broadly interested in improving the efficiency and effectiveness of learning in the contexts of both machine learning and reinforcement learning. Some examples in machine learning include few-shot learning, meta-learning, and Bayesian inference. In the reinforcement learning context, some examples include imitation learning, curriculum learning, and hierarchical learning.
+I am broadly interested in \textit{practical} deep reinforcement learning algorithms to solve complex tasks, especially applied to robotics. As such, my work draws in elements from machine learning, computer vision, and robotics. Some particular areas of focus include imitation learning and leveraging prior knowledge, and improving collaboration between humans and robots.
 
 ### Publications
 ----------------
