@@ -7,7 +7,7 @@ redirect_from: "/"
 ---
 
 
-<img src='/assets/images/WithSawyer.png' height='330' align="right" >
+<img src='/assets/images/seattle_photo.png' height='330' align="right" >
 
 
 I am a Masters student in **Computer Science** at **Georgia Tech**, where I am specializing in **Machine Learning**. I am happily supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/). Most recently I have interned for the [Machine Learning group at Riverside Research](https://www.riversideresearch.org/what-we-do/research/machine-learning) twice where I was involved in robotics and reinforcement learning projects.
