@@ -9,7 +9,7 @@ redirect_from: "/"
 
 <img src='/assets/images/seattle_photo.png' height='300' align="right" >
 
-Hi there! I will be a PhD student in the fall, and interning for **IBM Research** this upcoming summer. I am broadly interested in practical deep reinforcement learning (RL) algorithms to solve complex tasks, especially applied to robotics. As such, my work draws in elements from machine learning (ML), computer vision, and robotics. Some particular areas of focus include imitation learning and leveraging prior knowledge, and improving collaboration between humans and robots.
+Hi there! I will be a PhD student in the fall, and interning for **IBM Research** this upcoming summer. I am broadly interested in reinforcement learning (RL) algorithms to solve complex tasks, especially applied to robotics. As such, my work draws in elements from machine learning (ML), computer vision, and robotics. Some particular areas of focus include imitation learning and leveraging prior knowledge, and improving collaboration between humans and robots.
 
 I finished my M.S. in **Computer Science** at **Georgia Tech** with a specialization in ML where I had the pleasure of collaborating with [Matthew Gombolay](https://core-robotics.gatech.edu) and was a recipient of the GEM MS fellowship.
 
