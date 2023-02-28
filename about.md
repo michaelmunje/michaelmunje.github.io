@@ -15,7 +15,7 @@ I finished my M.S. in **Computer Science** at **Georgia Tech** with a specializa
 
 I interned previously for the [ML group at NASA JPL](https://ml.jpl.nasa.gov/) where I applied ML for the [automatic detection of Martian impact craters](https://www.wired.com/story/nasa-is-training-an-ai-to-detect-fresh-craters-on-mars/). I also interned for Microsoft twice where I optimized advertisement systems. Lastly, I interned for the [ML group at Riverside Research](https://www.riversideresearch.org/what-we-do/research/machine-learning) twice where I worked on robotics and reinforcement learning projects.
 
-I completed my B.S. in Computer Science at California State University Northridge. During this time, I collaborated with the following groups: [Kah Chun Lau](https://sites.google.com/view/csuntmigroup/home), [Adriano Zambom](http://webpages.math.luc.edu/~azambom/), the [Computational Geometry group  at Tufts University](http://www.cs.tufts.edu/r/geometry/index.php), the [Systems Engineering Research Laboratory](http://serl.systems/), and the [TaV lab](https://tavlab.org).
+I completed my B.S. in Computer Science at California State University Northridge. During this time, I collaborated with the following: [Kah Chun Lau](https://sites.google.com/view/csuntmigroup/home), [Adriano Zambom](http://webpages.math.luc.edu/~azambom/), the [Computational Geometry group  at Tufts University](http://www.cs.tufts.edu/r/geometry/index.php), the [Systems Engineering Research Laboratory](http://serl.systems/), and the [TaV lab](https://tavlab.org).
 
 
 See my [CV](/MichaelMunjeCV.pdf) for more info. See [research](/research.md) for a list of publications.
