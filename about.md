@@ -9,7 +9,7 @@ redirect_from: "/"
 
 <img src='/assets/images/seattle_photo.png' height='300' align="right" >
 
-Hi! I *will be* a PhD student in the fall, and interning for **IBM Research** this upcoming summer.
+Hi! I will be a PhD student in the fall, and interning for **IBM Research** this upcoming summer.
 
 I finished my M.S. in **Computer Science** at **Georgia Tech** with a specialization in **Machine Learning** and was supported by the [GEM fellowship program](https://www.gemfellowship.org/gem-fellowship-program/) throughout the program. During this time, I had the pleasure of collaborating with [Matthew Gombolay](https://core-robotics.gatech.edu).
 
