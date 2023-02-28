@@ -9,9 +9,9 @@ redirect_from: "/"
 
 <img src='/assets/images/seattle_photo.png' height='300' align="right" >
 
-Hi there! I will be a PhD student in the fall, and interning for **IBM Research** this upcoming summer. I am interested in autonomous agents and robots that can solve complex sequential decision-making tasks and collaborate with humans. As such, my work draws in elements from machine learning (ML), reinforcement learning (RL), computer vision, and robotics. Some areas of focus include imitation learning and improving collaboration between humans and robots.
+Hi there! I will be a PhD student in the fall, and interning for IBM Research this upcoming summer. I am interested in autonomous agents and robots that can solve complex sequential decision-making tasks and collaborate with humans. As such, my work draws in elements from machine learning (ML), reinforcement learning (RL), computer vision, and robotics. Some areas of focus include imitation learning and improving collaboration between humans and robots.
 
-I finished my M.S. in **Computer Science** at **Georgia Tech** with a specialization in ML where I had the pleasure of collaborating with [Matthew Gombolay](https://core-robotics.gatech.edu) and was a recipient of the GEM MS fellowship.
+I finished my M.S. in Computer Science at Georgia Tech with a specialization in ML where I had the pleasure of collaborating with [Matthew Gombolay](https://core-robotics.gatech.edu) and was a recipient of the GEM MS fellowship.
 
 I interned previously for the [ML group at NASA JPL](https://ml.jpl.nasa.gov/) where I worked on the [automatic detection of Martian impact craters](https://www.wired.com/story/nasa-is-training-an-ai-to-detect-fresh-craters-on-mars/). I also interned for Microsoft twice where I optimized advertisement systems. Lastly, I interned for the [ML group at Riverside Research](https://www.riversideresearch.org/what-we-do/research/machine-learning) twice where I worked on robot manipulation tasks and RL.
 
