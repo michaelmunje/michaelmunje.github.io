@@ -9,7 +9,7 @@ redirect_from: "/"
 
 <img src='/assets/images/seattle_photo.png' height='300' align="right" >
 
-Hi there! I will be a PhD student in the fall, and interning for IBM Research this upcoming summer. I am broadly interested reinforcement learning and its application to robotics and game-playing scenarios.
+Hi there! I will be a PhD student in the fall, and interning for IBM Research this upcoming summer. I am broadly interested reinforcement learning and its application to robotics and game-playing tasks.
 
 I finished my M.S. in Computer Science at Georgia Tech with a specialization in ML where I had the pleasure of collaborating with [Matthew Gombolay](https://core-robotics.gatech.edu) and was a recipient of the GEM MS fellowship.
 
