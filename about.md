@@ -7,7 +7,7 @@ redirect_from: "/"
 ---
 
 
-<img src='/assets/images/seattle_photo.png' height='300' align="right" >
+<img src='/assets/images/pfp.jpg' height='300' align="right" >
 
 Hi there! I am a PhD student at UT Austin and am a receipient of the GEM PhD fellowship. I am broadly interested reinforcement learning and its applications to robotics.
 
