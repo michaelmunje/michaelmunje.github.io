@@ -1,0 +1,7 @@
+Michael Munje is a PhD student at The University of Texas Austin, where his 
+research interests lie in the human-centric autonomous agents. He received an 
+MS in Computer Science from Georgia Institute of Technology in 2022, where he
+worked with Matthew Gombolay and received his BS in Computer Science from
+California State University Northridge in 2019. He is the receipient of the 
+GEM PhD Fellowship and has interned for the NASA Jet Propulsion Lab, 
+Microsoft, and IBM Research.

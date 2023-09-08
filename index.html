@@ -1,21 +1,275 @@
----
-layout: default
----
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
+    <title>Michael Munje</title>
 
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+    <meta name="author" content="Michael Munje">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-      <div class="entry">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+    <!-- <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>"> -->
+  </head>
 
-        {{ post.excerpt }}
-                 {% assign image = post.images[0] %}
-      {% include image.html image=image %}
-      </div>
+  <body>
+    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+      <tr style="padding:0px">
+        <td style="padding:0px">
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr style="padding:0px">
+              <td style="padding:2.5%;width:63%;vertical-align:middle">
+                <p class="name" style="text-align: center;">
+                  Michael Munje
+                </p>
+                <p>
+                  Hi there! I am a PhD student at UT Austin and am a receipient of the GEM PhD fellowship. I am broadly interested reinforcement learning and its applications to robotics.
+                </p>
+                <p>
+                  I finished my M.S. in Computer Science at Georgia Tech with a specialization in Machine Learning where I had the pleasure of collaborating with <a href="https://core-robotics.gatech.edu">Matthew Gombolay</a> working on Human-AI collaboration and was a recipient of the GEM MS fellowship.
+                </p>
+                  I interned previously for the <a href="https://ml.jpl.nasa.gov/">ML group at NASA JPL</a> where I worked on the <a href="https://www.wired.com/story/nasa-is-training-an-ai-to-detect-fresh-craters-on-mars/">automatic detection of Martian impact craters</a>. I also interned for Microsoft twice where I optimized advertisement systems. I interned for the <a href="https://www.riversideresearch.org/what-we-do/research/machine-learning">ML group at Riverside Research</a> twice where I worked on robot manipulation tasks and RL. I also interned for IBM Research where I worked on quantization for large language models.
+                  <p></p>
+                  I completed my B.S. in Computer Science at California State University Northridge. During this time, I collaborated with the following groups: <a href="https://sites.google.com/view/csuntmigroup/home">Theory of Matter and Interfaces Group</a>, <a href="https://www.linkedin.com/in/adriano-zambom-b3a07844/?locale=en_US">Adriano Zambom</a>, <a href="http://www.cs.tufts.edu/r/geometry/index.php">Computational Geometry group at Tufts University</a>, the <a href="https://csunserl.tech">Systems Engineering Research Laboratory</a>, and the <a href="https://tavlab.org">TaV lab</a>.
+                </p>
+                <p>
+                  See my <a href="/data/MichaelMunjeCV.pdf">CV</a> for more info.
+                </p>
+                <p style="text-align:center">
+                  <a href="mailto:michaelmunje@gmail.com">Email</a> &nbsp;/&nbsp;
+                  <a href="data/MichaelMunjeCV.pdf">CV</a> &nbsp;/&nbsp;
+                  <a href="data/MichaelMunje-bio.txt">Bio</a> &nbsp;/&nbsp;
+                  <a href="https://scholar.google.com/citations?user=qLFyBG8AAAAJ&hl=en">Google Scholar</a> &nbsp;/&nbsp;
+                  <a href="https://twitter.com/michaelmunje">Twitter</a> &nbsp;/&nbsp;
+                  <a href="https://github.com/michaelmunje/">Github</a>
+                </p>
+              </td>
+              <td style="padding:2.5%;width:40%;max-width:40%">
+                <a href="images/MichaelMunje.jpg"><img style="width:100%;max-width:100%" alt="profile photo" src="images/MichaelMunje_circle.jpg" class="hoverZoomLink"></a>
+              </td>
+            </tr>
+          </tbody></table>
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+              <tr>
+              <td style="padding:20px;width:100%;vertical-align:middle">
+                <h2>Research</h2>
+                <p>
+                  I am interested in human-centric autonomous agents and robots that can solve complex sequential decision-making tasks. As such, my work draws in elements from machine learning (ML), reinforcement learning (RL), computer vision, and robotics. Some areas of focus include imitation learning, leveraging prior knowledge, and improving collaboration between humans and robots. My long-term research goal is to enable human-centric robot autonomy in everyday human life.
+                  <!-- Representative papers are <span class="highlight">highlighted</span>. -->
+                </p>
+              </td>
+            </tr>
+          </tbody></table>
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
+            <tr onmouseout="jpl_stop()" onmouseover="jpl_start()">
+              <td style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one">
+                  <div class="two" id='jpl_image'>
+                    <img src='images/JPL_After.png' width="160"></div>
+                  <img src='images/JPL_Before.png' width="160">
+                </div>
+                <script type="text/javascript">
+                  function jpl_start() {
+                    document.getElementById('jpl_image').style.opacity = "1";
+                  }
+      
+                  function jpl_stop() {
+                    document.getElementById('jpl_image').style.opacity = "0";
+                  }
+                  jpl_stop()
+                </script>
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <a href="https://www.sciencedirect.com/science/article/pii/S0019103522002494">
+                  <span class="papertitle">Using machine learning to reduce observational biases when detecting new impacts on Mars</span>
+                </a>
+                <br>
+
+                Kiri L. Wagstaff,
+                Ingrid J. Daubar,
+                Gary Doran,
+                <strong>Michael J. Munje</strong>,
+                Valentin T. Bickel,
+                Annabelle Gao,
+                Joe Pate,
+                Daniel Wexler
+                <br>
+                <em>Icarus</em>, 2022
+                <br>
+                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
+                /
+                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
+                <a href="data/wagstaff2022using.bib">bibtex</a>
+                <p></p>
+                <p>
+                Trained a model for detecting new impact craters and deployed across the nearly the entire surface of Mars. Resulted in the finding of many previously unknown new impact craters.
+                </p>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one">
+                  <img src='images/team3.png' width="160">
+                </div>
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <a href="https://dl.acm.org/doi/abs/10.1145/3568294.3580049">
+                  <span class="papertitle">TEAM3 Challenge: Tasks for Multi-Human and Multi-Robot Collaboration with Voice and Gestures</span>
+                </a>
+                <br>
+
+                <strong>Michael J. Munje</strong>,
+                Lylybell K. Teran,
+                Bradon Thymes,
+                Joseph P. Salisbury
+                <br>
+                <em>HRI Late-Breaking Reports</em>, 2023
+                <br>
+                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
+                /
+                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
+                <a href="data/team3.bib">bibtex</a>
+                <p></p>
+                <p>
+                Proposed new challenge for multi-agent collaboration between humans and robots.
+                </p>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one">
+                  <img src='images/gridworld.png' width="160">
+                </div>
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <a href="https://dl.acm.org/doi/abs/10.1145/3568294.3580049">
+                  <span class="papertitle">Providing predictions of adversary movements in a gridworld environment to a human-machine team improves teaming performance</span>
+                </a>
+                <br>
+                Jeffry A. Coady, 
+                Paul Dysart,
+                Aidan Schumann,
+                Stephan A. Koehler,
+                <strong>Michael J. Munje</strong>,
+                William D. Casebeer,
+                David M. Huberdeau
+                <br>
+                <em>SPIE Defense + Commercial Sensing</em>, 2023
+                <br>
+                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
+                /
+                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
+                <a href="data/gridworld.bib">bibtex</a>
+                <p></p>
+                <p>
+                Theory of mind predictive modeling in an adversary-avoidance game improves human-machine fluency.
+                </p>
+              </td>
+            </tr>
+          
+    
+      <!-- <tr onmouseout="zipnerf_stop()" onmouseover="zipnerf_start()"  bgcolor="#ffffd0">
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div class="one">
+            <div class="two" id='zipnerf_image'><video  width=100% height=100% muted autoplay loop>
+            <source src="images/zipnerf.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+            </video></div>
+            <img src='images/zipnerf.jpg' width="160">
+          </div>
+          <script type="text/javascript">
+            function zipnerf_start() {
+              document.getElementById('zipnerf_image').style.opacity = "1";
+            }
+
+            function zipnerf_stop() {
+              document.getElementById('zipnerf_image').style.opacity = "0";
+            }
+            zipnerf_stop()
+          </script>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <a href="http://jonbarron.info/zipnerf">
+            <span class="papertitle">Zip-NeRF: Anti-Aliased Grid-Based Neural Radiance Fields</span>
+          </a>
+          <br>
+          <strong>Jonathan T. Barron</strong>,
+          <a href="https://bmild.github.io/">Ben Mildenhall</a>,
+          <a href="https://scholar.harvard.edu/dorverbin/home">Dor Verbin</a>,
+          <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
+          <a href="https://phogzone.com/">Peter Hedman</a>
+          <br>
+          <em>ICCV</em>, 2023 &nbsp <font color="red"><strong>(Oral Presentation)</strong></font>
+          <br>
+          <a href="http://jonbarron.info/zipnerf">project page</a>
+          /
+          <a href="https://www.youtube.com/watch?v=xrrhynRzC8k">video</a>
+          /
+          <a href="https://arxiv.org/abs/2304.06706">arXiv</a>
+          <p></p>
+          <p>
+          Combining mip-NeRF 360 and grid-based models like Instant NGP lets us reduce error rates by 8%&ndash;77% and accelerate training by 24x.
+          </p>
+        </td>
+      </tr> -->
+      
+<!--       
+      <tr onmouseout="db3d_stop()" onmouseover="db3d_start()">
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div class="one">
+            <div class="two" id='db3d_image'><video  width=100% height=100% muted autoplay loop>
+            <source src="images/owl.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+            </video></div>
+            <img src='images/owl.png' width="160">
+          </div>
+          <script type="text/javascript">
+            function db3d_start() {
+              document.getElementById('db3d_image').style.opacity = "1";
+            }
+
+            function db3d_stop() {
+              document.getElementById('db3d_image').style.opacity = "0";
+            }
+            db3d_stop()
+          </script>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <a href="https://dreambooth3d.github.io/">
+            <span class="papertitle">DreamBooth3D: Subject-Driven Text-to-3D Generation</span>
+          </a>
+          <br>
+          
+  <a href="https://amitraj93.github.io/">Amit Raj</a>, <a href="https://www.linkedin.com/in/srinivas-kaza-64223b74">Srinivas Kaza</a>, <a href="https://poolio.github.io/">Ben Poole</a>, <a href="https://m-niemeyer.github.io/">Michael Niemeyer</a>, <a href="https://natanielruiz.github.io/">Nataniel Ruiz</a>, 
+  <a href="https://bmild.github.io/">Ben Mildenhall</a>, <a href="https://scholar.google.com/citations?user=I2qheksAAAAJ">Shiran Zada</a>, <a href="https://kfiraberman.github.io/">Kfir Aberman</a>, <a href="http://people.csail.mit.edu/mrub/">Michael Rubinstein</a>, 
+          <strong>Jonathan T. Barron</strong>, <a href="http://people.csail.mit.edu/yzli/">Yuanzhen Li</a>, <a href="https://varunjampani.github.io/">Varun Jampani</a>
+          <br>
+          <em>ICCV</em>, 2023
+          <br>
+          <a href="https://dreambooth3d.github.io/">project page</a> / 
+          <a href="https://arxiv.org/abs/2303.13508">arXiv</a>
+          <p></p>
+          <p>Combining DreamBooth (personalized text-to-image) and DreamFusion (text-to-3D) yields high-quality, subject-specific 3D assets with text-driven modifications</p>
+        </td>
+      </tr> -->
+      
+          <!-- </tbody></table> -->
+          </tbody></table>
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+              <td style="padding:0px">
+                <br>
+                <p style="text-align:right;font-size:small;">
+                  This template was forked from <a href="https://github.com/jonbarron/website">Jon Barron's website</a>.
+                </p>
+              </td>
+            </tr>
+          </tbody></table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
