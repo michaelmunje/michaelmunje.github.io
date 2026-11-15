@@ -1,479 +1,75 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Munje</title>
+<meta name="author" content="Michael Munje">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+img{max-width:100%;height:auto;display:block}
+.swap{position:relative}
+.swap img.after{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .2s}
+.pub:hover .swap img.after{opacity:1}
 
-    <title>Michael Munje</title>
-
-    <meta name="author" content="Michael Munje">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    <!-- <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>"> -->
-  </head>
-
-  <body>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  Michael Munje
-                </p>
-                <p><b>I will be attending CoRL 2026 in Austin, feel free to reach out! michaelmunje [at] utexas.edu</b></p>
-<!--                 <p>
-                <b><FONT COLOR="#0000FF">Research opportunities</FONT></b>: If you are a motivated undergraduate or masters student at UT Austin looking to get involved in research, feel free to reach out via email. I am also happy to answer questions about my research.
-                </p> -->
-                <hr>
-                <p>
-                  Hi there! I am a fourth year PhD student at UT Austin where I'm grateful to be advised by <a href="https://www.cs.utexas.edu/~pstone/index.shtml">Peter Stone</a> within the <a href="https://www.cs.utexas.edu/~pstone/students.shtml">Learning Agent Research Group (LARG)</a>. I'm fortunate to be a receipient of the GEM PhD fellowship. I'm interested in reinforcement learning and its applications to robotics.
-                </p>
-                <p>
-                  I finished my M.S. in Computer Science at Georgia Tech with a specialization in Machine Learning where I had the pleasure of collaborating with <a href="https://core-robotics.gatech.edu">Matthew Gombolay</a> working on Human-AI collaboration and was a recipient of the GEM MS fellowship. I completed my B.S. in Computer Science at California State University Northridge.
-                </p>
-                  I interned previously for the <a href="https://ml.jpl.nasa.gov/">ML group at NASA JPL</a> where I worked on the <a href="https://www.wired.com/story/nasa-is-training-an-ai-to-detect-fresh-craters-on-mars/">automatic detection of Martian impact craters</a>. I also interned for Microsoft three times where I optimized advertisement systems. I interned for the <a href="https://www.riversideresearch.org/what-we-do/research/machine-learning">ML group at Riverside Research</a> twice where I worked on robot manipulation tasks and RL. I also interned for IBM Research where I worked on quantization for large language models.
-                </p>
-                </p>
-                  Outside of research I enjoy playing guitar, running, and playing video games.
-                </p>
-                <p>
-                  See my <a href="/data/MichaelMunjeCV.pdf">CV</a> for more info.
-                </p>
-                <p style="text-align:center">
-                  michaelmunje [at] utexas [dot] edu &nbsp;/&nbsp;
-                  <a href="data/MichaelMunjeCV.pdf">CV</a> &nbsp;/&nbsp;
-                  <a href="data/MichaelMunje-bio.txt">Bio</a> &nbsp;/&nbsp;
-                  <a href="https://scholar.google.com/citations?user=qLFyBG8AAAAJ&hl=en">Google Scholar</a> &nbsp;/&nbsp;
-<!--                   <a href="https://twitter.com/michaelmunje">Twitter</a> &nbsp;/&nbsp; -->
-                  <a href="https://github.com/michaelmunje/">Github</a>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:40%;max-width:40%">
-                <a href="images/munje.png"><img style="width:100%;max-width:100%" alt="profile photo" src="images/munje.png" class="hoverZoomLink"></a>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-              <td style="padding:20px;width:100%;vertical-align:middle">
-                <h2>Research</h2>
-                <p>
-                      My research focuses on developing intelligent agents that learn to make robust decisions in dynamic, human-centered environments. My work spans machine learning, robotics, reinforcement learning, and learning from human feedback, with broader interests in multimodal and representation learning. My long-term goal is to build autonomous systems that learn from people and real-world interactions, adapt to changing contexts, and act effectively alongside humans.
-             <!-- Representative papers are <span class="highlight">highlighted</span>. -->
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one">
-                <img src="images/stars.png" width="160" alt="STARS thumbnail">
-              </div>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://larg.github.io/stars">
-                <span class="papertitle">STARS: From Spatiotemporal Dynamics to Social Representations in Human-Robot Interaction</span>
-              </a>
-              <br>
-              Nathan Tsoi*,
-              <strong>Michael J. Munje</strong>*,
-              Tejas Oberoi,
-              Rishab Maheshwari,
-              Pengen Zheng,
-              Tanush Chauhan,
-              Peter Stone,
-              Joydeep Biswas
-              <br>
-              <em>Conference on Robot Learning (CoRL) 2026</em>, Acceptance Rate: 33%
-              <br>
-              <a href="data/stars.bib">bibtex</a>
-              <p></p>
-              <p>
-                We introduce <em>STARS</em>, a self-supervised graph neural network autoencoder that models short multi-agent interaction scenarios as spatiotemporal graphs and compresses them into compact, event-level relational representations. Linear probes on STARS representations are highly competitive on social perception prediction and pedestrian action classification, with strong data efficiency in low-label settings, and the latent space clusters distinct human action intents without supervision.
-              </p>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one">
-                <!-- Replace the thumbnail path/name if needed -->
-                <img src="images/socialnavsub.png" width="160" alt="SocialNav-SUB thumbnail">
-              </div>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://larg.github.io/socialnav-sub">
-                <span class="papertitle">SocialNav-SUB: Benchmarking VLMs for Scene Understanding in Social Robot Navigation</span>
-              </a>
-              <br>
-              <strong>Michael J. Munje</strong>,
-              Chen Tang,
-              Shuijing Liu,
-              Zichao Hu,
-              Yifeng Zhu,
-              Jiaxun Cui,
-              Garrett Warnell,
-              Joydeep Biswas,
-              Peter Stone
-              <br>
-              <em>Conference on Robot Learning (CoRL) 2025</em>, Acceptance Rate: 36%
-              <br>
-              <a href="data/socialnav_sub.bib">bibtex</a>
-              <p></p>
-              <p>
-                We introduce <em>SocialNav-SUB</em>, a VQA dataset and benchmark for evaluating VLMs’ spatial, spatiotemporal, and social reasoning in real-world robot navigation scenes. Across state-of-the-art models, the best system reaches encouraging agreement with human answers yet still lags simple rule-based and human-consensus baselines—highlighting remaining gaps in social scene understanding.
-              </p>
-            </td>
-          </tr>
-
-            <tr>
-  <td style="padding:20px;width:25%;vertical-align:middle">
-    <div class="one">
-      <!-- Replace the thumbnail filename if needed -->
-      <img src="images/composablenav.png" width="160" alt="ComposableNav thumbnail">
-    </div>
-  </td>
-  <td style="padding:20px;width:75%;vertical-align:middle">
-    <!-- Add a link (project page or arXiv) when available -->
-    <a href="https://amrl.cs.utexas.edu/ComposableNav">
-    <span class="papertitle">ComposableNav: Instruction-Following Navigation in Dynamic Environments via Composable Diffusion</span>
-    </a>
-    <br>
-    Zichao Hu,
-    Chen Tang,
-    <strong>Michael Munje</strong>,
-    Yifeng Zhu,
-    Alex Liu,
-    Shuijing Liu,
-    Garrett Warnell,
-    Peter Stone,
-    Joydeep Biswas
-    <br>
-    <em>Conference on Robot Learning (CoRL) 2025</em>, Acceptance Rate: 36%
-    <br>
-    <a href="data/composablenav.bib">bibtex</a>
-    <p></p>
-    <p>
-      Introduces <em>ComposableNav</em>, a diffusion-policy approach that learns motion primitives separately and composes them at deployment to follow multi-spec instructions (e.g., “overtake while stay right”). A two-stage pipeline—supervised pretraining then RL fine-tuning—enables specification-specific primitives without per-primitive demos, outperforming non-compositional VLM policies and costmap-composing baselines in simulation and real-world tests.
-    </p>
-  </td>
-</tr>
-            
-            <tr>
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <img src='images/offline_pe_ads.png' width="160">
-                </div>
-              </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2410.03697">
-                  <span class="papertitle">Combining Open-box Simulation and Importance Sampling for Tuning Large-Scale Recommenders</span>
-                </a>
-                <br>
-                Kaushal Paneri,
-                <strong>Michael Munje</strong>,
-                Kailash Singh Maurya, 
-                Adith Swaminathan, 
-                Yifan Shi
-                <br>
-                <em>Preprint</em>, 2024
-                <br>
-                <em><a href="https://sites.google.com/view/consequences2024/home">RecSys Workshop: CONSEQUENCES</a></em>
-                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
-                /
-                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
-                <a href="data/team3.bib">bibtex</a>
-                <p></p>
-                <p>
-                Introduced Simulator-Guided Importance Sampling (SGIS), a hybrid method for tuning large-scale ad recommendation systems, improving KPI accuracy and fluency with reduced computational costs compared to traditional methods.
-                </p>
-              </td>
-            </tr>
-            
-            <tr>
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <img src='images/xai_hmt.png' width="160">
-                </div>
-              </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2406.05003">
-                  <span class="papertitle">Designs for Enabling Collaboration in Human-Machine Teaming via Interactive and Explainable Systems</span>
-                </a>
-                <br>
-                Rohan Paleja,
-                <strong>Michael Munje</strong>,
-                Kimberlee Chang, 
-                Reed Jensen, 
-                Matthew Gombolay
-                <br>
-                <em><a href="https://neurips.cc/virtual/2024/poster/94740">NeurIPS 2024</a></em>, Acceptance Rate: 26% 
-                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
-                /
-                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
-                <a href="data/team3.bib">bibtex</a>
-                <p></p>
-                <p>
-                Introduced interactive interpetable platform for AI policy learning in human-AI coordination tasks, resulting in more fluent teamwork compared to blackbox approaches.
-                </p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <img src='images/air_hockey.png' width="160">
-                </div>
-              </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2405.03113">
-                  <span class="papertitle">Robot Air Hockey: A Manipulation Testbed for Robot Learning with Reinforcement Learning</span>
-                </a>
-                <br>
-                Caleb Chuck, 
-                Carl Qi, 
-                <strong>Michael J. Munje</strong>, 
-                Shuozhe Li, 
-                Max Rudolph, 
-                Chang Shi, 
-                Siddhant Agarwal, 
-                Harshit Sikchi, 
-                Abhinav Peri, 
-                Sarthak Dayal, 
-                Evan Kuo, 
-                Kavan Mehta, 
-                Anthony Wang, 
-                Peter Stone, 
-                Amy Zhang, 
-                Scott Niekum
-                <br>
-                <em><a href="https://agile-robotics-workshop.github.io/icra2024/">ICRA Workshop: Agile Robotics: From Perception to Dynamic Action</a></em>, 2024
-                <em><a href="https://icra-manipulation-skill.github.io/">ICRA WOrkshop: A Future Roadmap for Sensorimotor Skill Learning for Robot Manipulation</a></em>, 2024
-                <br>
-                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
-                /
-                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
-                <a href="data/team3.bib">bibtex</a>
-                <p></p>
-                <p>
-                Robot air hockey as a testbed for reinforcement learning for robotics, including multiple simulations of increasing fidelity.
-                </p>
-              </td>
-            </tr>
-
-            <tr onmouseout="jpl_stop()" onmouseover="jpl_start()">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <div class="two" id='jpl_image'>
-                    <img src='images/JPL_After.png' width="160"></div>
-                  <img src='images/JPL_Before.png' width="160">
-                </div>
-                <script type="text/javascript">
-                  function jpl_start() {
-                    document.getElementById('jpl_image').style.opacity = "1";
-                  }
-      
-                  function jpl_stop() {
-                    document.getElementById('jpl_image').style.opacity = "0";
-                  }
-                  jpl_stop()
-                </script>
-              </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="https://www.sciencedirect.com/science/article/pii/S0019103522002494">
-                  <span class="papertitle">Using machine learning to reduce observational biases when detecting new impacts on Mars</span>
-                </a>
-                <br>
-
-                Kiri L. Wagstaff,
-                Ingrid J. Daubar,
-                Gary Doran,
-                <strong>Michael J. Munje</strong>,
-                Valentin T. Bickel,
-                Annabelle Gao,
-                Joe Pate,
-                Daniel Wexler
-                <br>
-                <em>Icarus</em>, 2022
-                <br>
-                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
-                /
-                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
-                <a href="data/wagstaff2022using.bib">bibtex</a>
-                <p></p>
-                <p>
-                Trained a model for detecting new impact craters and deployed across the nearly the entire surface of Mars. Resulted in the finding of many previously unknown new impact craters.
-                </p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <img src='images/team3.png' width="160">
-                </div>
-              </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="https://dl.acm.org/doi/abs/10.1145/3568294.3580049">
-                  <span class="papertitle">TEAM3 Challenge: Tasks for Multi-Human and Multi-Robot Collaboration with Voice and Gestures</span>
-                </a>
-                <br>
-
-                <strong>Michael J. Munje</strong>,
-                Lylybell K. Teran,
-                Bradon Thymes,
-                Joseph P. Salisbury
-                <br>
-                <em>HRI Late-Breaking Reports</em>, 2023
-                <br>
-                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
-                /
-                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
-                <a href="data/team3.bib">bibtex</a>
-                <p></p>
-                <p>
-                Proposed new challenge for multi-agent collaboration between humans and robots.
-                </p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <img src='images/gridworld.png' width="160">
-                </div>
-              </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="https://dl.acm.org/doi/abs/10.1145/3568294.3580049">
-                  <span class="papertitle">Providing predictions of adversary movements in a gridworld environment to a human-machine team improves teaming performance</span>
-                </a>
-                <br>
-                Jeffry A. Coady, 
-                Paul Dysart,
-                Aidan Schumann,
-                Stephan A. Koehler,
-                <strong>Michael J. Munje</strong>,
-                William D. Casebeer,
-                David M. Huberdeau
-                <br>
-                <em>SPIE Defense + Commercial Sensing</em>, 2023
-                <br>
-                <!-- <a href="https://yifanjiang19.github.io/alignerf">project page</a>
-                /
-                <a href="https://arxiv.org/abs/2211.09682">arXiv</a> -->
-                <a href="data/gridworld.bib">bibtex</a>
-                <p></p>
-                <p>
-                Theory of mind predictive modeling in an adversary-avoidance game improves human-machine fluency.
-                </p>
-              </td>
-            </tr>
-          
-    
-      <!-- <tr onmouseout="zipnerf_stop()" onmouseover="zipnerf_start()"  bgcolor="#ffffd0">
-        <td style="padding:20px;width:25%;vertical-align:middle">
-          <div class="one">
-            <div class="two" id='zipnerf_image'><video  width=100% height=100% muted autoplay loop>
-            <source src="images/zipnerf.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-            </video></div>
-            <img src='images/zipnerf.jpg' width="160">
-          </div>
-          <script type="text/javascript">
-            function zipnerf_start() {
-              document.getElementById('zipnerf_image').style.opacity = "1";
-            }
-
-            function zipnerf_stop() {
-              document.getElementById('zipnerf_image').style.opacity = "0";
-            }
-            zipnerf_stop()
-          </script>
-        </td>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-          <a href="http://jonbarron.info/zipnerf">
-            <span class="papertitle">Zip-NeRF: Anti-Aliased Grid-Based Neural Radiance Fields</span>
-          </a>
-          <br>
-          <strong>Jonathan T. Barron</strong>,
-          <a href="https://bmild.github.io/">Ben Mildenhall</a>,
-          <a href="https://scholar.harvard.edu/dorverbin/home">Dor Verbin</a>,
-          <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-          <a href="https://phogzone.com/">Peter Hedman</a>
-          <br>
-          <em>ICCV</em>, 2023 &nbsp <font color="red"><strong>(Oral Presentation)</strong></font>
-          <br>
-          <a href="http://jonbarron.info/zipnerf">project page</a>
-          /
-          <a href="https://www.youtube.com/watch?v=xrrhynRzC8k">video</a>
-          /
-          <a href="https://arxiv.org/abs/2304.06706">arXiv</a>
-          <p></p>
-          <p>
-          Combining mip-NeRF 360 and grid-based models like Instant NGP lets us reduce error rates by 8%&ndash;77% and accelerate training by 24x.
-          </p>
-        </td>
-      </tr> -->
-      
-<!--       
-      <tr onmouseout="db3d_stop()" onmouseover="db3d_start()">
-        <td style="padding:20px;width:25%;vertical-align:middle">
-          <div class="one">
-            <div class="two" id='db3d_image'><video  width=100% height=100% muted autoplay loop>
-            <source src="images/owl.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-            </video></div>
-            <img src='images/owl.png' width="160">
-          </div>
-          <script type="text/javascript">
-            function db3d_start() {
-              document.getElementById('db3d_image').style.opacity = "1";
-            }
-
-            function db3d_stop() {
-              document.getElementById('db3d_image').style.opacity = "0";
-            }
-            db3d_stop()
-          </script>
-        </td>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-          <a href="https://dreambooth3d.github.io/">
-            <span class="papertitle">DreamBooth3D: Subject-Driven Text-to-3D Generation</span>
-          </a>
-          <br>
-          
-  <a href="https://amitraj93.github.io/">Amit Raj</a>, <a href="https://www.linkedin.com/in/srinivas-kaza-64223b74">Srinivas Kaza</a>, <a href="https://poolio.github.io/">Ben Poole</a>, <a href="https://m-niemeyer.github.io/">Michael Niemeyer</a>, <a href="https://natanielruiz.github.io/">Nataniel Ruiz</a>, 
-  <a href="https://bmild.github.io/">Ben Mildenhall</a>, <a href="https://scholar.google.com/citations?user=I2qheksAAAAJ">Shiran Zada</a>, <a href="https://kfiraberman.github.io/">Kfir Aberman</a>, <a href="http://people.csail.mit.edu/mrub/">Michael Rubinstein</a>, 
-          <strong>Jonathan T. Barron</strong>, <a href="http://people.csail.mit.edu/yzli/">Yuanzhen Li</a>, <a href="https://varunjampani.github.io/">Varun Jampani</a>
-          <br>
-          <em>ICCV</em>, 2023
-          <br>
-          <a href="https://dreambooth3d.github.io/">project page</a> / 
-          <a href="https://arxiv.org/abs/2303.13508">arXiv</a>
-          <p></p>
-          <p>Combining DreamBooth (personalized text-to-image) and DreamFusion (text-to-3D) yields high-quality, subject-specific 3D assets with text-driven modifications</p>
-        </td>
-      </tr> -->
-      
-          <!-- </tbody></table> -->
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <br>
-                <p style="text-align:right;font-size:small;">
-                  This template was forked from <a href="https://github.com/jonbarron/website">Jon Barron's website</a>.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-        </td>
-      </tr>
-    </table>
-  </body>
+body{margin:0;background:#fff;color:#1c1c1c;font:16px/1.65 'IBM Plex Sans',Helvetica,sans-serif}
+a{color:#0f62fe;text-decoration:none}a:hover{text-decoration:underline}
+.role,.venue,.plinks,.date,h2,.q,.refs,footer,.announce b{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:960px;margin:0 auto;padding:44px 24px}
+header{display:flex;gap:40px;align-items:flex-start}
+header .intro{flex:1}header .photo{flex:0 0 220px}
+.name{font-size:32px;font-weight:500;margin:0}
+.role{font-size:13px;color:#666;margin:4px 0 18px}
+.contact{font-size:15px}
+.announce{border-left:3px solid #0f62fe;padding:2px 0 2px 14px;margin:22px 0 0}
+.announce b{display:block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#0f62fe}
+h2{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#666;margin:56px 0 18px;border-bottom:1px solid #e0e0e0;padding-bottom:6px}
+.news{list-style:none;padding:0;margin:0}.news li{margin:4px 0}.news .date{font-size:13px;color:#888;display:inline-block;width:52px}
+.questions{padding-left:22px}.questions li{margin-bottom:10px}
+.ptitle{font-weight:600;color:#0f62fe}
+.authors{font-size:14.5px;color:#444}
+.venue{font-size:13px;color:#666;margin-top:2px}
+.plinks{font-size:13px;margin-top:2px}
+.tldr{font-size:15px;color:#333;margin:4px 0 0}
+.feat{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;margin:0 0 44px}
+.feat:nth-of-type(even){grid-template-columns:1fr 1.15fr}.feat:nth-of-type(even) .fig{order:2}
+.feat .fig img{width:100%}
+.feat .q{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.feat .ptitle{font-size:19px;line-height:1.35;display:block}
+.feat .tldr{margin:10px 0 8px}
+.list .pub{padding:14px 0;border-top:1px solid #f0f0f0}
+.resources{padding-left:20px}
+footer{margin-top:60px;font-size:12px;color:#999}
+@media(max-width:760px){header{flex-direction:column-reverse;gap:16px}header .photo{flex:none;width:170px}
+.feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:14px}.feat:nth-of-type(even) .fig{order:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="intro"><h1 class="name">Michael Munje</h1><p class="role">PhD student &middot; UT Austin CS &middot; LARG</p>
+<p>I am a fourth-year PhD student at UT Austin, advised by <a href="https://www.cs.utexas.edu/~pstone/index.shtml">Peter Stone</a> in the <a href="https://www.cs.utexas.edu/~pstone/students.shtml">Learning Agents Research Group (LARG)</a>. I study how robots and other learning agents can understand people, learn from human behavior and feedback, and act effectively alongside them. I am a recipient of the GEM PhD Fellowship.</p><p>Before UT, I completed an M.S. in Computer Science (Machine Learning) at Georgia Tech, where I worked with <a href="https://core-robotics.gatech.edu">Matthew Gombolay</a> on human-AI collaboration as a GEM MS Fellow. I received my B.S. in Computer Science from California State University, Northridge.</p><p>I have interned with the <a href="https://ml.jpl.nasa.gov/">ML group at NASA JPL</a>, where I worked on <a href="https://www.wired.com/story/nasa-is-training-an-ai-to-detect-fresh-craters-on-mars/">detecting fresh impact craters on Mars</a>; Microsoft (three times, optimizing advertising systems); the <a href="https://www.riversideresearch.org/what-we-do/research/machine-learning">ML group at Riverside Research</a> (twice, on robot manipulation and RL); and IBM Research (quantization for large language models). I am a regular reviewer for conferences such as NeurIPS, CVPR, AAMAS, RSS, ICRA, and CoRL.</p><p>Outside of research I enjoy playing guitar, running, and playing video games.</p><p class="contact">michaelmunje [at] utexas [dot] edu &nbsp;&middot;&nbsp; <a href="data/MichaelMunjeCV.pdf">CV</a> &nbsp;&middot;&nbsp; <a href="data/MichaelMunje-bio.txt">Bio</a> &nbsp;&middot;&nbsp; <a href="https://scholar.google.com/citations?user=qLFyBG8AAAAJ&hl=en">Google Scholar</a> &nbsp;&middot;&nbsp; <a href="https://github.com/michaelmunje/">GitHub</a></p>
+<!-- <div class="announce"><b>Upcoming</b>I will be attending CoRL 2026 in Austin, feel free to reach out!</div> --></div>
+<div class="photo"><img src="images/munje.png" alt="Michael Munje"></div></header>
+<h2 id="research">Research</h2><p>My research focuses on intelligent agents that make robust decisions in dynamic, human-centered environments. My work spans robot learning, reinforcement learning, and learning from human feedback, with broader interests in multimodal and representation learning. The long-term goal is autonomous systems that learn from people and real-world interaction, adapt to changing contexts, and act effectively alongside humans.</p><ol class="questions"><li><strong>How can robots represent the social dynamics around them?</strong> Short interactions between people carry a lot of structure: who is yielding, who is approaching, who is walking together. I'm interested in learning compact representations of these dynamics, and in measuring how well current models actually understand social scenes.</li><li><strong>How should agents learn from human behavior and feedback?</strong> People communicate what they want explicitly, through instructions, corrections, and preferences, and implicitly, through how they move and react. I want agents that can make use of both.</li><li><strong>How do humans and agents adapt to one another?</strong> Collaboration runs in both directions. I study interfaces and learning methods that make agent behavior understandable and let people shape it over repeated interaction.</li></ol>
+<div class="announce"><b>Students</b>If you are a UT Austin student interested in research and looking to contribute, please fill out <a href="#">this Google Form</a>.</div>
+<h2>Selected publications</h2><div class="feat pub" id="stars"><div class="fig"><a href="https://larg.github.io/stars"><img src="images/stars.png" alt="STARS figure"></a></div>
+<div><div class="q">How can robots represent the social dynamics around them?</div><a class="ptitle" href="https://larg.github.io/stars">STARS: From Spatiotemporal Dynamics to Social Representations in Human-Robot Interaction</a>
+<p class="tldr">A self-supervised graph autoencoder that compresses short multi-agent interactions into compact social representations, which are strong and label-efficient for social perception and pedestrian action prediction.</p><div class="authors">Nathan Tsoi*, <strong>Michael J. Munje</strong>*, Tejas Oberoi, Rishab Maheshwari, Pengen Zheng, Tanush Chauhan, Peter Stone, Joydeep Biswas</div><div class="venue">CoRL 2026 &middot; Acceptance rate 32.8%</div><div class="plinks">[<a href="https://larg.github.io/stars">project page</a>] [<a href="data/stars.bib">bibtex</a>]</div></div></div><div class="feat pub" id="socialnavsub"><div class="fig"><a href="https://larg.github.io/socialnav-sub"><img src="images/socialnavsub.png" alt="SocialNav-SUB figure"></a></div>
+<div><div class="q">How can robots represent the social dynamics around them?</div><a class="ptitle" href="https://larg.github.io/socialnav-sub">SocialNav-SUB: Benchmarking VLMs for Scene Understanding in Social Robot Navigation</a>
+<p class="tldr">A VQA benchmark showing that today's best VLMs still trail simple rule-based and human baselines at spatial, spatiotemporal, and social reasoning in real robot navigation scenes.</p><div class="authors"><strong>Michael J. Munje</strong>, Chen Tang, Shuijing Liu, Zichao Hu, Yifeng Zhu, Jiaxun Cui, Garrett Warnell, Joydeep Biswas, Peter Stone</div><div class="venue">CoRL 2025 &middot; Acceptance rate 35.8%</div><div class="plinks">[<a href="https://larg.github.io/socialnav-sub">project page</a>] [<a href="data/socialnav_sub.bib">bibtex</a>]</div></div></div><div class="feat pub" id="xai"><div class="fig"><a href="https://arxiv.org/abs/2406.05003"><img src="images/xai_hmt.png" alt="Explainable HMT figure"></a></div>
+<div><div class="q">How do humans and agents adapt to one another?</div><a class="ptitle" href="https://arxiv.org/abs/2406.05003">Designs for Enabling Collaboration in Human-Machine Teaming via Interactive and Explainable Systems</a>
+<p class="tldr">An interactive, interpretable policy-learning platform that lets people shape their AI teammates, leading to more fluent human-AI teamwork than black-box approaches.</p><div class="authors">Rohan Paleja, <strong>Michael J. Munje</strong>, Kimberlee Chang, Reed Jensen, Matthew Gombolay</div><div class="venue">NeurIPS 2024 &middot; Acceptance rate 25.8%</div><div class="plinks">[<a href="https://arxiv.org/abs/2406.05003">paper</a>] [<a href="data/team3.bib">bibtex</a>]</div></div></div>
+<h2 id="publications">All publications</h2><div class="list"><div class="pub"><a class="ptitle" href="https://larg.github.io/stars">STARS: From Spatiotemporal Dynamics to Social Representations in Human-Robot Interaction</a>
+<p class="tldr">A self-supervised graph autoencoder that compresses short multi-agent interactions into compact social representations, which are strong and label-efficient for social perception and pedestrian action prediction.</p><div class="authors">Nathan Tsoi*, <strong>Michael J. Munje</strong>*, Tejas Oberoi, Rishab Maheshwari, Pengen Zheng, Tanush Chauhan, Peter Stone, Joydeep Biswas</div><div class="venue">CoRL 2026 &middot; Acceptance rate 32.8%</div><div class="plinks">[<a href="https://larg.github.io/stars">project page</a>] [<a href="data/stars.bib">bibtex</a>]</div></div><div class="pub"><a class="ptitle" href="https://larg.github.io/socialnav-sub">SocialNav-SUB: Benchmarking VLMs for Scene Understanding in Social Robot Navigation</a>
+<p class="tldr">A VQA benchmark showing that today's best VLMs still trail simple rule-based and human baselines at spatial, spatiotemporal, and social reasoning in real robot navigation scenes.</p><div class="authors"><strong>Michael J. Munje</strong>, Chen Tang, Shuijing Liu, Zichao Hu, Yifeng Zhu, Jiaxun Cui, Garrett Warnell, Joydeep Biswas, Peter Stone</div><div class="venue">CoRL 2025 &middot; Acceptance rate 35.8%</div><div class="plinks">[<a href="https://larg.github.io/socialnav-sub">project page</a>] [<a href="data/socialnav_sub.bib">bibtex</a>]</div></div><div class="pub"><a class="ptitle" href="https://amrl.cs.utexas.edu/ComposableNav">ComposableNav: Instruction-Following Navigation in Dynamic Environments via Composable Diffusion</a>
+<p class="tldr">A diffusion policy that learns navigation motion primitives separately and composes them at deployment to follow multi-part instructions like “overtake while staying right.”</p><div class="authors">Zichao Hu, Chen Tang, <strong>Michael J. Munje</strong>, Yifeng Zhu, Alex Liu, Shuijing Liu, Garrett Warnell, Peter Stone, Joydeep Biswas</div><div class="venue">CoRL 2025 &middot; Acceptance rate 35.8%</div><div class="plinks">[<a href="https://amrl.cs.utexas.edu/ComposableNav">project page</a>] [<a href="data/composablenav.bib">bibtex</a>]</div></div><div class="pub"><a class="ptitle" href="https://arxiv.org/abs/2410.03697">Combining Open-box Simulation and Importance Sampling for Tuning Large-Scale Recommenders</a>
+<p class="tldr">Simulator-Guided Importance Sampling combines open-box simulation with importance sampling to tune large-scale ad recommenders more accurately and at lower cost.</p><div class="authors">Kaushal Paneri, <strong>Michael J. Munje</strong>, Kailash Singh Maurya, Adith Swaminathan, Yifan Shi</div><div class="venue">RecSys Workshop 2024</div><div class="plinks">[<a href="https://arxiv.org/abs/2410.03697">paper</a>] [<a href="data/team3.bib">bibtex</a>]</div></div><div class="pub"><a class="ptitle" href="https://arxiv.org/abs/2406.05003">Designs for Enabling Collaboration in Human-Machine Teaming via Interactive and Explainable Systems</a>
+<p class="tldr">An interactive, interpretable policy-learning platform that lets people shape their AI teammates, leading to more fluent human-AI teamwork than black-box approaches.</p><div class="authors">Rohan Paleja, <strong>Michael J. Munje</strong>, Kimberlee Chang, Reed Jensen, Matthew Gombolay</div><div class="venue">NeurIPS 2024 &middot; Acceptance rate 25.8%</div><div class="plinks">[<a href="https://arxiv.org/abs/2406.05003">paper</a>] [<a href="data/team3.bib">bibtex</a>]</div></div><div class="pub"><a class="ptitle" href="https://arxiv.org/abs/2405.03113">Robot Air Hockey: A Manipulation Testbed for Robot Learning with Reinforcement Learning</a>
+<p class="tldr">Robot air hockey as a reinforcement learning testbed for dynamic manipulation, with multiple simulators of increasing fidelity.</p><div class="authors">Caleb Chuck, Carl Qi, <strong>Michael J. Munje</strong>, Shuozhe Li, Max Rudolph, Chang Shi, Siddhant Agarwal, Harshit Sikchi, Abhinav Peri, Sarthak Dayal, Evan Kuo, Kavan Mehta, Anthony Wang, Peter Stone, Amy Zhang, Scott Niekum</div><div class="venue">ICRA Workshop 2024</div><div class="plinks">[<a href="https://arxiv.org/abs/2405.03113">paper</a>] [<a href="data/team3.bib">bibtex</a>]</div></div><div class="pub"><a class="ptitle" href="https://www.sciencedirect.com/science/article/pii/S0019103522002494">Using Machine Learning to Reduce Observational Biases When Detecting New Impacts on Mars</a>
+<p class="tldr">A crater-detection model deployed across nearly the entire surface of Mars that reduces observational bias and found many previously unknown new impacts.</p><div class="authors">Kiri L. Wagstaff, Ingrid J. Daubar, Gary Doran, <strong>Michael J. Munje</strong>, Valentin T. Bickel, Annabelle Gao, Joe Pate, Daniel Wexler</div><div class="venue">Icarus 2022</div><div class="plinks">[<a href="https://www.sciencedirect.com/science/article/pii/S0019103522002494">paper</a>] [<a href="data/wagstaff2022using.bib">bibtex</a>]</div></div><div class="pub"><a class="ptitle" href="https://dl.acm.org/doi/abs/10.1145/3568294.3580049">TEAM3 Challenge: Tasks for Multi-Human and Multi-Robot Collaboration with Voice and Gestures</a>
+<p class="tldr">A challenge suite of tasks for collaboration among multiple humans and multiple robots using voice and gestures.</p><div class="authors"><strong>Michael J. Munje</strong>, Lylybell K. Teran, Bradon Thymes, Joseph P. Salisbury</div><div class="venue">HRI LBR 2023</div><div class="plinks">[<a href="https://dl.acm.org/doi/abs/10.1145/3568294.3580049">paper</a>] [<a href="data/team3.bib">bibtex</a>]</div></div><div class="pub"><a class="ptitle" href="https://dl.acm.org/doi/abs/10.1145/3568294.3580049">Providing Predictions of Adversary Movements in a Gridworld Environment to a Human-Machine Team Improves Teaming Performance</a>
+<p class="tldr">Giving a human-machine team theory-of-mind predictions of an adversary's movements improves their teaming performance.</p><div class="authors">Jeffry A. Coady, Paul Dysart, Aidan Schumann, Stephan A. Koehler, <strong>Michael J. Munje</strong>, William D. Casebeer, David M. Huberdeau</div><div class="venue">SPIE DCS 2023</div><div class="plinks">[<a href="https://dl.acm.org/doi/abs/10.1145/3568294.3580049">paper</a>] [<a href="data/gridworld.bib">bibtex</a>]</div></div></div>
+</div>
+</body>
 </html>
-
