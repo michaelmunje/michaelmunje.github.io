@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanji / Vocab Resource for N5 and N4 Tests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* v09 "Search-centric": a dictionary app. The home page is one big search over every kanji and word;
+     browsing by level sits underneath. A compact search with instant results lives in the header everywhere. */
+  :root {
+    --bg: #fafbfa;
+    --surface: #ffffff;
+    --sunk: #f1f4f3;
+    --ink: #16201d;
+    --muted: #5d6965;
+    --faint: #8c9793;
+    --line: #e3e8e6;
+    --line-strong: #cfd7d4;
+    --accent: #0b7a69;
+    --accent-ink: #075e51;
+    --accent-soft: #e2f3ee;
+    --on-accent: #ffffff;
+    --mark: #ffe58f;
+    --mark-ink: #2e2400;
+    --n5: #0b7a69; --n5-bg: #e2f3ee;
+    --n4: #3d5fc2; --n4-bg: #e6ecfb;
+    --gk: #9a5b13; --gk-bg: #f8eedf;
+    --shadow: 0 1px 2px rgba(16, 32, 28, .05), 0 10px 30px rgba(16, 40, 34, .07);
+    --shadow-lg: 0 2px 4px rgba(16, 32, 28, .06), 0 24px 60px rgba(16, 40, 34, .14);
+    --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    --font-head: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --hh: 60px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1312; --surface: #151c1a; --sunk: #1b2321; --ink: #e5ecea; --muted: #9ba8a4; --faint: #6e7b77;
+      --line: #25302d; --line-strong: #34413d; --accent: #4fd1b8; --accent-ink: #86e3d1; --accent-soft: #15302b;
+      --on-accent: #062019; --mark: #5c4a0e; --mark-ink: #ffeaa6;
+      --n5: #6fdcc6; --n5-bg: #15302b; --n4: #9fb5f5; --n4-bg: #1d2742; --gk: #e9b877; --gk-bg: #3a2b16;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25);
+      --shadow-lg: 0 2px 4px rgba(0,0,0,.35), 0 24px 60px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1312; --surface: #151c1a; --sunk: #1b2321; --ink: #e5ecea; --muted: #9ba8a4; --faint: #6e7b77;
+    --line: #25302d; --line-strong: #34413d; --accent: #4fd1b8; --accent-ink: #86e3d1; --accent-soft: #15302b;
+    --on-accent: #062019; --mark: #5c4a0e; --mark-ink: #ffeaa6;
+    --n5: #6fdcc6; --n5-bg: #15302b; --n4: #9fb5f5; --n4-bg: #1d2742; --gk: #e9b877; --gk-bg: #3a2b16;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25);
+    --shadow-lg: 0 2px 4px rgba(0,0,0,.35), 0 24px 60px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-ui); font-size: 16px; line-height: 1.5;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible, a:focus-visible, li:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padding: 0 1px; }
+  ruby { ruby-position: over; }
+  rt { font-family: var(--font-jp); font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  [hidden] { display: none !important; }
+
+  /* ---------- header ---------- */
+  .hdr {
+    position: sticky; top: 0; z-index: 30; height: var(--hh);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hdr .wrap { height: 100%; display: flex; align-items: center; gap: 14px; max-width: 1160px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--accent); color: var(--on-accent); font-family: var(--font-head); font-weight: 600; font-size: 1.2rem;
+  }
+  .brand b { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+  .qs { position: relative; flex: 1; min-width: 0; max-width: 520px; }
+  body[data-page="home"] .qs { visibility: hidden; }
+  .qs input {
+    width: 100%; height: 40px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--ink); font: inherit; font-size: 0.95rem;
+    padding: 0 14px 0 38px; outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .qs input::placeholder { color: var(--faint); }
+  .qs input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); outline: none; }
+  .qs .ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+  .hnav { display: flex; gap: 2px; margin-left: auto; flex: none; }
+  .hnav a {
+    text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.86rem;
+    padding: 7px 10px; border-radius: 8px;
+  }
+  .hnav a:hover { color: var(--ink); background: var(--sunk); }
+  .hnav a[aria-current="true"] { color: var(--accent-ink); background: var(--accent-soft); }
+  .theme {
+    flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--muted); cursor: pointer; display: grid; place-items: center;
+  }
+  .theme:hover { color: var(--ink); border-color: var(--line-strong); }
+  .theme svg { width: 18px; height: 18px; }
+  .theme .moon { display: none; }
+  :root[data-dark] .theme .sun { display: none; }
+  :root[data-dark] .theme .moon { display: block; }
+
+  /* header dropdown */
+  .drop {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 40;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg);
+    padding: 8px; max-height: min(70vh, 560px); overflow-y: auto;
+  }
+  .drop h4 { margin: 6px 8px 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .drop .dk { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 6px 6px; }
+  .drop .dk a {
+    display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px 4px 6px; min-width: 0; max-width: 100%;
+  }
+  .drop .dk a:hover, .drop .dk a:focus { border-color: var(--accent); }
+  .drop .dk .c { font-family: var(--font-head); font-size: 1.5rem; line-height: 1.2; font-weight: 600; }
+  .drop .dk .m { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drop .dw a {
+    display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 2px 12px; align-items: baseline;
+    text-decoration: none; color: var(--ink); padding: 7px 10px; border-radius: 10px;
+  }
+  .drop .dw a:hover, .drop .dw a:focus { background: var(--sunk); outline: none; }
+  .drop .dw .j { font-family: var(--font-jp); font-size: 1.08rem; font-weight: 500; }
+  .drop .dw .j small { font-size: 0.78rem; color: var(--muted); margin-left: 6px; font-weight: 400; }
+  .drop .dw .e { font-size: 0.86rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .drop .all {
+    display: block; margin: 6px 2px 2px; padding: 9px 10px; border-radius: 10px; text-decoration: none;
+    font-weight: 600; font-size: 0.88rem; color: var(--accent-ink); background: var(--accent-soft);
+  }
+  .drop .none { padding: 12px 10px; color: var(--muted); font-size: 0.9rem; }
+
+  /* ---------- pages ---------- */
+  .page { display: none; }
+  body[data-page="home"] #home, body[data-page="level"] #levelpage, body[data-page="set"] #setpage,
+  body[data-page="word"] #wordpage, body[data-page="recall"] #recallpage { display: block; }
+
+  /* home: hero search */
+  .hero { padding: 72px 0 26px; text-align: center; transition: padding .2s; }
+  body.hasq .hero { padding: 28px 0 14px; }
+  .hero h1 {
+    margin: 0 auto; max-width: 720px; font-family: var(--font-ui); font-weight: 700;
+    font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance;
+  }
+  .hero h1 .jp { display: block; font-family: var(--font-head); font-weight: 600; font-size: 0.52em; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 12px; }
+  .hero p.lede { margin: 12px auto 0; max-width: 560px; color: var(--muted); font-size: 1.02rem; text-wrap: balance; }
+  body.hasq .hero h1, body.hasq .hero p.lede { display: none; }
+  .bigsearch { position: relative; max-width: 720px; margin: 30px auto 0; }
+  body.hasq .bigsearch { margin-top: 0; }
+  .bigsearch input {
+    width: 100%; height: 66px; border-radius: 20px; border: 1.5px solid var(--line-strong);
+    background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+    font: inherit; font-size: 1.3rem; padding: 0 56px 0 60px; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .bigsearch input::placeholder { color: var(--faint); font-size: 1.08rem; }
+  .bigsearch input:focus { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 5px color-mix(in srgb, var(--accent) 15%, transparent); outline: none; }
+  .bigsearch .ico { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--accent); pointer-events: none; }
+  input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+  .bigsearch .clear {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--sunk); color: var(--muted);
+    cursor: pointer; font-size: 1.1rem; line-height: 1; display: grid; place-items: center;
+  }
+  .tries { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px auto 0; max-width: 720px; align-items: center; }
+  .tries span { color: var(--faint); font-size: 0.85rem; }
+  .tries a {
+    text-decoration: none; font-size: 0.9rem; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px;
+  }
+  .tries a:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .tries a[lang] { font-family: var(--font-jp); }
+  body.hasq .tries { display: none; }
+
+  /* search results */
+  .results { max-width: 900px; margin: 0 auto; padding-bottom: 20px; }
+  .rsum { color: var(--muted); font-size: 0.9rem; margin: 6px 0 4px; text-align: center; }
+  .rsum b { color: var(--ink); font-weight: 600; }
+  .rgroup { margin-top: 22px; }
+  .rgroup > h2 {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 12px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .rgroup > h2 .ct { font-size: 0.75rem; letter-spacing: 0; background: var(--sunk); color: var(--muted); border-radius: 999px; padding: 1px 8px; }
+  .rgroup > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .kres { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .kr {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center;
+    text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 12px 14px 12px 12px; transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .kr:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .kr .c {
+    width: 64px; height: 64px; display: grid; place-items: center; border-radius: 12px; background: var(--sunk);
+    font-family: var(--font-head); font-size: 2.4rem; font-weight: 600; line-height: 1;
+  }
+  .kr .c.hit { background: var(--mark); color: var(--mark-ink); }
+  .kr.feat { grid-column: 1 / -1; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 18px; padding: 16px 18px 16px 16px; align-items: center; }
+  .kr.feat .c { width: 104px; height: 104px; font-size: 4rem; border-radius: 16px; }
+  .kr.feat .m { font-size: 1.35rem; letter-spacing: -0.01em; }
+  .kr.feat .r { font-size: 1.05rem; margin-top: 4px; }
+  .kr.feat .lv { font-size: 0.8rem; margin-top: 6px; }
+  .kr.feat .wl { font-family: var(--font-jp); font-size: 0.92rem; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+  .kr .open { font-size: 0.86rem; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+  .kr .m { font-weight: 600; font-size: 0.95rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .kr .r { font-family: var(--font-jp); font-size: 0.86rem; color: var(--muted); line-height: 1.45; margin-top: 2px; overflow-wrap: anywhere; }
+  .kr .lv { font-size: 0.72rem; color: var(--faint); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .wres { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .wres li + li { border-top: 1px solid var(--line); }
+  .wr {
+    display: grid; grid-template-columns: 250px minmax(0, 1fr) 150px; gap: 4px 18px; align-items: center;
+    padding: 12px 16px; text-decoration: none; color: var(--ink);
+  }
+  .wr:hover { background: var(--sunk); }
+  .wr .jp { min-width: 0; }
+  .wr .w { display: block; font-family: var(--font-jp); font-size: 1.35rem; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+  .wr .kn { display: block; font-family: var(--font-jp); font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+  .wr .g { min-width: 0; color: var(--ink); font-size: 0.95rem; overflow-wrap: anywhere; }
+  .wr .meta { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+  .wr .ks { font-family: var(--font-jp); color: var(--faint); font-size: 0.9rem; letter-spacing: 0.1em; }
+  .wr .go { color: var(--faint); font-size: 1.2rem; }
+  .tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: .03em; border-radius: 6px; padding: 2px 6px;
+    font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.3;
+  }
+  .tag.n5 { color: var(--n5); background: var(--n5-bg); }
+  .tag.n4 { color: var(--n4); background: var(--n4-bg); }
+  .tag.gk { color: var(--gk); background: var(--gk-bg); }
+  .more {
+    display: block; margin: 12px auto 0; border: 1px solid var(--line-strong); background: var(--surface);
+    border-radius: 999px; padding: 9px 20px; font-weight: 600; font-size: 0.9rem; color: var(--accent-ink); cursor: pointer;
+  }
+  .more:hover { border-color: var(--accent); }
+  .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+  .empty b { color: var(--ink); }
+
+  /* browse */
+  .browse { margin: 46px 0 10px; }
+  body.hasq .browse { display: none; }
+  .sec-title {
+    display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
+  .levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .lvcard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; min-width: 0; }
+  .lvcard .lh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .lvcard .lh a { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+  .lvcard .lh a:hover { color: var(--accent); }
+  .lvcard .lh span { color: var(--muted); font-size: 0.85rem; }
+  .lvcard .sample { font-family: var(--font-head); font-size: 1.25rem; color: var(--muted); letter-spacing: 0.12em; margin: 6px 0 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rchips a {
+    text-decoration: none; font-size: 0.82rem; font-weight: 500; color: var(--accent-ink); background: var(--accent-soft);
+    border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums;
+  }
+  .rchips a:hover { background: var(--accent); color: var(--on-accent); }
+
+  /* crumbs / titles */
+  .crumbs { font-size: 0.86rem; color: var(--muted); padding: 22px 0 0; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); text-decoration: underline; }
+  .crumbs .sep { margin: 0 6px; color: var(--faint); }
+  .ptitle { margin: 6px 0 4px; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; }
+  .psub { margin: 0 0 18px; color: var(--muted); }
+
+  /* level page */
+  .rangegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 10px 0 30px; }
+  .rcard {
+    display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px 16px; transition: border-color .15s, box-shadow .15s;
+  }
+  .rcard:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  .rcard .t { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .rcard .t small { font-weight: 500; color: var(--faint); font-size: 0.8rem; }
+  .rcard .ks { font-family: var(--font-head); font-size: 1.3rem; letter-spacing: 0.12em; line-height: 1.6; margin-top: 6px; color: var(--ink); }
+  .ktiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin: 0 0 30px; }
+  .ktiles a {
+    display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px 6px; min-width: 0;
+  }
+  .ktiles a:hover { border-color: var(--accent); }
+  .ktiles .c { font-family: var(--font-head); font-size: 1.8rem; font-weight: 600; line-height: 1.2; }
+  .ktiles .m { font-size: 0.68rem; color: var(--muted); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+
+  /* range page */
+  .tbar {
+    position: sticky; top: var(--hh); z-index: 20; background: var(--bg);
+    border-bottom: 1px solid var(--line); padding: 10px 0; margin: 0 0 4px;
+  }
+  .tbar .wrap { display: flex; align-items: center; gap: 10px; }
+  .seg { display: grid; grid-template-columns: repeat(4, auto); background: var(--sunk); border-radius: 12px; padding: 3px; gap: 2px; min-width: 0; }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted); font-size: 0.86rem; font-weight: 600;
+    border-radius: 9px; padding: 7px 12px; cursor: pointer; white-space: nowrap;
+  }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .seg .lab { display: none; }
+  .btn {
+    flex: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+    border-radius: 10px; padding: 7px 13px; font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { color: var(--on-accent); filter: brightness(1.06); }
+  .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .tbar .sp { flex: 1; }
+  .hint { color: var(--muted); font-size: 0.86rem; margin: 12px 0 0; }
+  .linkish { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: inherit; }
+
+  #main section { padding-top: 22px; scroll-margin-top: calc(var(--hh) + 70px); }
+  #main h2 {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 10px; font-size: 1.05rem; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  #main h2 .count { font-family: var(--font-head); color: var(--muted); font-weight: 500; font-size: 1.05rem; letter-spacing: 0.08em; }
+  #main h2 .btn { margin-left: auto; }
+  ol.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  ol.list > li {
+    display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; align-items: start;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 12px 16px;
+    scroll-margin-top: calc(var(--hh) + 74px); transition: background .2s, border-color .2s;
+  }
+  .ktile { display: flex; flex-direction: column; align-items: center; gap: 4px; grid-row: 1 / span 2; }
+  ol.list > li .words { grid-column: 2; }
+  .ktile .k {
+    width: 88px; height: 88px; display: grid; place-items: center; border-radius: 16px; background: var(--sunk);
+    font-family: var(--font-head); font-size: 3.3rem; font-weight: 600; line-height: 1;
+  }
+  .ktile .n { font-size: 0.75rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .ebody { min-width: 0; }
+  .ehead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .mean { font-weight: 700; font-size: 1.12rem; letter-spacing: -0.01em; }
+  .acts { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .mini {
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--accent-ink); border-radius: 999px;
+    font-size: 0.78rem; font-weight: 600; padding: 3px 11px; cursor: pointer; white-space: nowrap;
+  }
+  .mini:hover { border-color: var(--accent); }
+  .ext { font-size: 0.78rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .ext:hover { color: var(--accent); text-decoration: underline; }
+  .read { display: flex; flex-wrap: wrap; gap: 2px 16px; font-family: var(--font-jp); font-size: 0.98rem; color: var(--ink); margin-top: 4px; overflow-wrap: anywhere; }
+  .read > span { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .read .rl {
+    font-family: var(--font-head); font-size: 0.72rem; color: var(--accent-ink); background: var(--accent-soft);
+    border-radius: 5px; padding: 0 5px; line-height: 1.5; flex: none;
+  }
+  .words { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 4px; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 26px; }
+  @media (min-width: 900px) { .words { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .wd {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.2rem 0.8rem; column-gap: 10px; align-items: center;
+    width: 100%; margin: 0; padding: 0 4px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  }
+  .wd:hover { background: var(--sunk); }
+  .wd .w { font-family: var(--font-jp); font-size: 1.2rem; line-height: 1.95; overflow-wrap: anywhere; }
+  .wd .g { color: var(--muted); font-size: 0.88rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .wd .tg { text-align: right; }
+  .wd .go { color: var(--faint); font-size: 1.05rem; }
+  ol.list > li.flash { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+  body[data-mode="kanji"] ol.list > li, body[data-mode="reading"] ol.list > li, body[data-mode="english"] ol.list > li { cursor: pointer; }
+  body[data-mode="english"] ol.list > li:not(.reveal) :is(.k, .read, .w, .ext),
+  body[data-mode="kanji"] ol.list > li:not(.reveal) :is(.read, .mean, .g, rt),
+  body[data-mode="reading"] ol.list > li:not(.reveal) :is(.mean, .g) { visibility: hidden; }
+  body[data-mode="english"] #main h2 .count { visibility: hidden; }
+  body:not([data-mode="all"]) ol.list > li:not(.reveal) .ktile .k { background: repeating-linear-gradient(135deg, var(--sunk) 0 8px, color-mix(in srgb, var(--sunk) 60%, var(--bg)) 8px 16px); }
+  body[data-mode="english"] ol.list > li:not(.reveal) .ktile .k { visibility: visible; color: transparent; }
+  ol.list > li.reveal { background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  body[data-mode="all"] ol.list > li.reveal { background: var(--surface); border-color: var(--line); }
+
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin: 26px 0 10px; }
+
+  /* word page */
+  .backrow { display: flex; align-items: center; gap: 12px; padding: 18px 0 0; min-width: 0; }
+  .backrow .crumbs { padding: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #wordpage .wrap, #recallpage .wrap { max-width: 1100px; }
+  .wlayout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: start; padding-top: 16px; }
+  .wside {
+    position: sticky; top: calc(var(--hh) + 16px); max-height: calc(100vh - var(--hh) - 32px); overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; scrollbar-width: thin;
+  }
+  .wsk { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .wsbig {
+    width: 60px; height: 60px; flex: none; display: grid; place-items: center; border-radius: 14px; background: var(--sunk);
+    font-family: var(--font-head); font-size: 2.3rem; font-weight: 600; line-height: 1;
+  }
+  .wsk .t { min-width: 0; }
+  .wsk .t b { display: block; font-size: 0.98rem; }
+  .wsk .t a { font-size: 0.8rem; color: var(--muted); }
+  .wslabel { margin: 14px 0 6px; font-size: 0.7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .wswords { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+  .wswords a { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); padding: 6px 10px; border-radius: 10px; }
+  .wswords a span { font-family: var(--font-jp); font-size: 1.05rem; font-weight: 500; }
+  .wswords a small { color: var(--muted); font-size: 0.78rem; line-height: 1.3; }
+  .wswords a:hover { background: var(--sunk); }
+  .wswords a[aria-current="true"] { background: var(--accent); }
+  .wswords a[aria-current="true"] span, .wswords a[aria-current="true"] small { color: var(--on-accent); }
+  .wskanji { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .wskanji a {
+    display: grid; place-items: center; text-decoration: none; color: var(--ink); font-family: var(--font-head); font-weight: 600;
+    font-size: 1.35rem; padding: 6px 0; border-radius: 10px; background: var(--sunk); border: 1px solid transparent;
+  }
+  .wskanji a:hover { border-color: var(--accent); }
+  .wskanji a[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+
+  .whead { display: flex; align-items: flex-start; gap: 16px; }
+  .vword { margin: 0; font-family: var(--font-jp); font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 700; line-height: 1.75; overflow-wrap: anywhere; }
+  .vword rt { font-size: 0.4em; font-weight: 500; }
+  .vgloss { margin: 0; font-size: 1.15rem; font-weight: 600; }
+  .vsub { margin: 6px 0 0; color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .vsub a.kc { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; text-decoration: none; color: var(--ink); background: var(--sunk); border-radius: 7px; padding: 0 7px; }
+  .vsub a.kc:hover { color: var(--accent); }
+  .vtools { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0 4px; }
+  .status { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .status:empty { display: none; }
+  .status .btn { margin-left: 8px; }
+  .note { margin: 8px 0 0; color: var(--muted); font-size: 0.82rem; }
+  .note:empty { display: none; }
+  .play {
+    flex: none; width: 2.3rem; height: 2.3rem; border: 0; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent-ink); font-size: 0.8rem; line-height: 1; cursor: pointer; display: inline-grid; place-items: center;
+  }
+  .play[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .wordpage:not(.has-tts) .audio { display: none !important; }
+  .wordpage.no-voice .voice { display: none !important; }
+  ol.slist { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: s; }
+  ol.slist:empty { display: none; }
+  ol.slist > li {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: start;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px 10px 12px;
+  }
+  ol.slist > li.now { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface)); }
+  ol.slist > li.open { border-color: var(--line-strong); }
+  ol.slist .play { margin-top: 0.8rem; }
+  .wordpage:not(.has-tts) ol.slist > li { grid-template-columns: minmax(0, 1fr); }
+  .sbtn { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  .sjp { display: block; font-family: var(--font-jp); font-size: 1.3rem; line-height: 2.15; overflow-wrap: anywhere; }
+  .sjp .sn { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; margin-right: 10px; }
+  .sen, .sgr { display: none; color: var(--muted); font-size: 0.94rem; padding-bottom: 2px; }
+  .sen { color: var(--ink); }
+  .sgr { font-size: 0.86rem; padding: 6px 0 4px; margin-top: 4px; border-top: 1px dashed var(--line); }
+  .sgr b { font-weight: 700; color: var(--accent-ink); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
+  li.open .sen, .wordpage.show-en .sen, li.open .sgr, .wordpage.show-en .sgr { display: block; }
+  .wordpage.no-furi .slist rt { visibility: hidden; }
+
+  /* recall page */
+  .rhead { padding: 16px 0 0; }
+  .rhead .vword { line-height: 1.3; font-family: var(--font-head); }
+  h3.rround { margin: 30px 0 2px; font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  h3.rround .num { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 0.8rem; }
+  .rhelp { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
+  .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .cells.wide { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .cell {
+    display: flex; flex-direction: column; justify-content: flex-start; margin: 0; padding: 10px 12px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+    text-align: left; cursor: pointer; min-width: 0; transition: border-color .15s;
+  }
+  .cell:hover { border-color: var(--line-strong); }
+  .cell.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .cell .q { display: block; font-family: var(--font-jp); font-size: 1.45rem; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+  .cell .q.en { font-family: var(--font-ui); font-size: 1rem; font-weight: 500; line-height: 1.4; padding: 5px 0 6px; }
+  .cell .a { display: block; visibility: hidden; font-size: 0.86rem; color: var(--muted); overflow-wrap: anywhere; }
+  .cell .a .aj { font-family: var(--font-jp); font-size: 1.15rem; line-height: 2; color: var(--ink); margin-right: 6px; }
+  .cell.on .a { visibility: visible; }
+  .vend { height: 40px; }
+
+  footer { margin-top: 40px; border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--muted); font-size: 0.84rem; }
+  footer .wrap { max-width: 960px; }
+  footer p { margin: 0 0 10px; max-width: 760px; }
+  footer #credit { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .levels { grid-template-columns: minmax(0, 1fr); }
+    .wlayout { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 12px; }
+    .wside { position: static; max-height: none; overflow: visible; padding: 14px; }
+    .wswords { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: none; }
+    .wswords::-webkit-scrollbar, .wskanji::-webkit-scrollbar { display: none; }
+    .wswords li { flex: none; }
+    .wswords a { background: var(--sunk); border-radius: 999px; padding: 5px 13px; }
+    .wswords a small { display: none; }
+    .wskanji { display: flex; overflow-x: auto; scrollbar-width: none; gap: 5px; }
+    .wskanji a { flex: none; width: 44px; }
+    .wslabel { margin-top: 10px; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 16px; }
+    .brand b, .hnav { display: none; }
+    .hdr .wrap { gap: 10px; }
+    .qs { max-width: none; }
+    .hero { padding: 40px 0 18px; }
+    .hero p.lede { font-size: 0.95rem; }
+    .bigsearch { margin-top: 22px; }
+    .bigsearch input { height: 58px; font-size: 1.12rem; padding: 0 50px 0 50px; border-radius: 16px; }
+    .bigsearch input::placeholder { font-size: 0.92rem; }
+    .bigsearch .ico { left: 17px; }
+    .wr { grid-template-columns: minmax(0, 1fr) auto; padding: 11px 12px 11px 14px; gap: 2px 10px; }
+    .wr .jp { grid-column: 1; }
+    .wr .g { grid-column: 1; grid-row: 2; font-size: 0.9rem; color: var(--muted); }
+    .wr .meta { grid-column: 2; grid-row: 1 / span 2; gap: 6px; }
+    .wr .ks { display: none; }
+    .kr.feat { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 14px; }
+    .kr.feat .c { width: 76px; height: 76px; font-size: 3rem; }
+    .kr.feat .m { font-size: 1.12rem; }
+    .kr.feat .r { font-size: 0.95rem; }
+    .kr.feat .open { display: none; }
+    body[data-page="home"] .brand b { display: inline; }
+    .drop { position: fixed; left: 8px; right: 8px; top: calc(var(--hh) + 4px); max-height: calc(100vh - var(--hh) - 16px); }
+    .drop .dw a { grid-template-columns: minmax(0, 1fr); }
+    .wr .w { font-size: 1.22rem; display: inline; margin-right: 8px; }
+    .wr .kn { display: inline; }
+    .kres { grid-template-columns: minmax(0, 1fr); }
+    .tbar .wrap { gap: 8px; }
+    .tbar .sp { display: none; }
+    .seg { flex: 1 1 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #shuffle { padding: 0; width: 42px; height: 40px; justify-content: center; font-size: 0; gap: 0; }
+    #shuffle svg { width: 17px; height: 17px; }
+    #main h2 { gap: 4px 10px; }
+    #main h2 .count { order: 3; width: 100%; font-size: 0.95rem; }
+    .seg button { padding: 7px 2px; font-size: 0.78rem; }
+    .hint { margin-top: 8px; }
+    ol.list > li { grid-template-columns: 60px minmax(0, 1fr); column-gap: 12px; padding: 12px 12px 8px 12px; border-radius: 16px; }
+    .ktile .k { width: 60px; height: 60px; font-size: 2.4rem; border-radius: 12px; }
+    .acts { margin-left: 0; width: 100%; }
+    .ehead { gap: 2px 10px; }
+    .wd { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 1.9rem 0.6rem; column-gap: 8px; padding: 0 2px; }
+    .wd .w { font-size: 1.12rem; }
+    .wd .g { font-size: 0.84rem; }
+    ol.list > li .ktile { grid-row: 1; }
+    ol.list > li .words { grid-column: 1 / -1; }
+    .rangegrid { grid-template-columns: minmax(0, 1fr); }
+    .ktiles { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+    .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cells.wide { grid-template-columns: minmax(0, 1fr); }
+    .sjp { font-size: 1.18rem; }
+    ol.slist > li { padding: 6px 10px 8px 8px; column-gap: 8px; }
+    .whead { gap: 10px; }
+  }
+</style>
+</head>
+<body data-mode="all" data-page="home">
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Home: search">
+      <span class="logo" lang="ja">字</span><b>Kanji / Vocab</b>
+    </a>
+    <div class="qs" id="qs">
+      <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="qsin" type="search" autocomplete="off" spellcheck="false" placeholder="Search kanji or words" aria-label="Search kanji and words" enterkeyhint="search">
+      <div class="drop" id="drop" hidden></div>
+    </div>
+    <nav class="hnav" id="hnav" aria-label="Levels"></nav>
+    <button type="button" class="theme" id="theme" aria-label="Switch light or dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="page" id="home">
+  <div class="wrap">
+    <div class="hero">
+      <h1><span class="jp" lang="ja">漢字・語彙</span>Kanji / Vocab Resource for N5 and N4 Tests</h1>
+      <p class="lede">Search every kanji and word by kanji, kana, romaji or English. Each word opens ten example sentences with audio.</p>
+      <div class="bigsearch">
+        <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="bigq" type="search" autocomplete="off" spellcheck="false" placeholder="食, たべる, taberu or eat" aria-label="Search kanji and words" enterkeyhint="search">
+        <button type="button" class="clear" id="clearq" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="tries" id="tries"></div>
+    </div>
+    <div class="results" id="results" aria-live="polite"></div>
+    <div class="browse" id="browse">
+      <h2 class="sec-title">Browse by level</h2>
+      <div class="levels" id="levelcards"></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="levelpage">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Search</a><span class="sep">›</span><span id="lvcrumb"></span></nav>
+    <h1 class="ptitle" id="levelname"></h1>
+    <p class="psub" id="levelsub"></p>
+    <h2 class="sec-title">Ranges of twenty</h2>
+    <div class="rangegrid" id="rangecards"></div>
+    <h2 class="sec-title">Every kanji</h2>
+    <div class="ktiles" id="ktiles"></div>
+  </div>
+</div>
+
+<div class="page" id="setpage">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" id="setcrumbs"></nav>
+    <h1 class="ptitle" id="setname"></h1>
+  </div>
+  <nav class="tbar" aria-label="List controls">
+    <div class="wrap">
+      <div class="seg" role="group" aria-label="What each entry shows">
+        <button type="button" data-mode="english" aria-pressed="false">English</button>
+        <button type="button" data-mode="kanji" aria-pressed="false">Kanji</button>
+        <button type="button" data-mode="reading" aria-pressed="false">+ Reading</button>
+        <button type="button" data-mode="all" aria-pressed="true">All</button>
+      </div>
+      <span class="sp"></span>
+      <button type="button" class="btn" id="shuffle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button>
+    </div>
+  </nav>
+  <div class="wrap">
+    <p class="hint"><span id="hint"></span> <span id="order-note" hidden>Shuffled within each set. <button type="button" class="linkish" id="unshuffle">Back to original order</button></span></p>
+    <main id="main"></main>
+    <nav class="pager" id="pager" aria-label="Other ranges"></nav>
+  </div>
+</div>
+
+<div class="page" id="wordpage">
+  <div class="wrap">
+    <div class="backrow"><button type="button" class="btn back" data-back>← Back</button><nav class="crumbs" id="wcrumbs" aria-label="Breadcrumb"></nav></div>
+    <div id="wbody" class="wordpage"></div>
+  </div>
+</div>
+
+<div class="page" id="recallpage">
+  <div class="wrap">
+    <div class="backrow"><button type="button" class="btn back" data-back>← Back</button><nav class="crumbs" id="rcrumbs" aria-label="Breadcrumb"></nav></div>
+    <div id="rbody"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Search matches kanji, words, readings (type kana or romaji such as <i>taberu</i>) and English meanings. Tap a word for ten example sentences, each with its English and a short grammar note. Recall builds a fresh drill from a kanji's words, or from a whole set.</p>
+    <p>Words: every word that contains the kanji in the JLPT N5 and N4 vocabulary lists (tagged N5, N4), plus every such word in the Genki I and II chapter vocabulary (tagged G and the chapter when it is not on those lists). Words Genki writes in kana, such as たくさん, are left out, and so are the long phrasebook sentences.</p>
+    <p>Order: N5 follows the kanji list's order. N4 starts with 86 kanji in a study order (事, 会, 自, 手 …), then the rest in the list's order. The N3 sets are 17 kanji the list tags as N3.</p>
+    <p>Readings: katakana is the on reading, hiragana is the kun reading, with the okurigana in brackets. Only the readings and words worth knowing at this level are shown.</p>
+    <p id="credit"></p>
+  </div>
+</footer>
+
+<script>
+// Each row: kanji|on|kun|meaning|words. Words are "word=English" joined by "; ".
+// A reading in [brackets] sits over the kanji just before it.
+const GROUPS = [
+{
+"level": "N5",
+"start": 1,
+"rows": [
+"一|イチ、イツ|ひと(つ)|one|一[いち]=one=N5; 一[ひと]つ=one (thing)=N5; 一人[ひとり]=one person=N5; 一日[ついたち]=the 1st=N5; 一番[いちばん]=best, most=N5; 一月[ひとつき]=one month=N5; 一昨日[おととい]=the day before yesterday=N5; 一緒[いっしょ]に=together=N5; 一日[いちにち]=one day=N5; 一度[いちど]=once=N4; 一杯[いっぱい]=full, a cup of=N4; 一生懸命[いっしょうけんめい]=with all one's effort=N4; 一時[いちじ]=one o'clock=G1; 一人[ひとり]で=alone=G4; 一昨年[おととし]=the year before last=G4; 一時間[いちじかん]=one hour=G4; 一[ひと]つ目[め]の信号[しんごう]=the first traffic light=G6; 一泊[いっぱく]=one night=G15; 一日中[いちにちじゅう]=all day long=G15; 一日目[いちにちめ]=the first day=G15; もう一度[いちど]=one more time=G15; 一泊二食付[いっぱくにしょくつ]き=one night with two meals=G15; 一階[いっかい]=first floor=G20; 一人暮[ひとりぐ]らし=living alone=G22; 一万[いちまん]=10,000=; 一万円[いちまんえん]=10,000 yen=",
+"中|チュウ、ジュウ|なか|middle; inside|中[なか]=inside=N5; 〜中[じゅう]=during, while=N5; 〜中[ちゅう]=during, while ...ing=N5; 途中[とちゅう]=on the way, midway=N4; 中学校[ちゅうがっこう]=junior high school=N4; 真[ま]ん中[なか]=the very middle=N4; 背中[せなか]=back=N4; 中国[ちゅうごく]=China=G1; 一日中[いちにちじゅう]=all day long=G15; 今日中[きょうじゅう]に=by the end of today=G16; 授業中[じゅぎょうちゅう]に=during class=G16; 中学生[ちゅうがくせい]=junior high school student=G19; 午前中[ごぜんちゅう]=in the morning=G21; 中止[ちゅうし]=cancellation=; 田中[たなか]=Tanaka (surname)=",
+"二|ニ|ふた(つ)|two|二[に]=two=N5; 二[ふた]つ=two (things)=N5; 二人[ふたり]=two people=N5; 二日[ふつか]=the 2nd=N5; 二十歳[はたち]=20 years old=N5; 二十日[はつか]=the 20th=N5; 二時半[にじはん]=half past two=G1; 二[に]か月前[げつまえ]=two months ago=G4; 二十四日[にじゅうよっか]=the 24th=G4; 二週間前[にしゅうかんまえ]=two weeks ago=G4; 二[ふた]つ目[め]の角[かど]=the second corner=G6; 二[に]、三日[さんにち]=two or three days=G12; 二日酔[ふつかよ]い=hangover=G12; 二泊[にはく]=two nights=G15; 一泊二食付[いっぱくにしょくつ]き=one night with two meals=G15",
+"人|ジン、ニン|ひと|person|人[ひと]=person=N5; 大人[おとな]=adult=N5; 〜人[じん]=person from ...=N5; 〜人[にん]=counter for people=N5; 一人[ひとり]=one person=N5; 二人[ふたり]=two people=N5; 外国人[がいこくじん]=foreigner=N5; 人口[じんこう]=population=N4; 人形[にんぎょう]=doll, figure=N4; ご主人[しゅじん]=(someone's) husband=N4; 一人[ひとり]で=alone=G4; 女[おんな]の人[ひと]=woman=G7; 男[おとこ]の人[ひと]=man=G7; 人参[にんじん]=carrot=G8; 人気[にんき]がある=to be popular=G9; 有名人[ゆうめいじん]=celebrity=G10; 産婦人科医[さんふじんかい]=obstetrician-gynecologist=G12; 宇宙人[うちゅうじん]=space alien=G20; 犯人[はんにん]=criminal, culprit=G21; 一人暮[ひとりぐ]らし=living alone=G22; 日本人[にほんじん]=Japanese person=; 三人[さんにん]=three people=",
+"今|コン|いま|now|今[いま]=now=N5; 今日[きょう]=today=N5; 今週[こんしゅう]=this week=N5; 今晩[こんばん]=tonight=N5; 今年[ことし]=this year=N5; 今月[こんげつ]=this month=N5; 今朝[けさ]=this morning=N5; 今度[こんど]=next time=N4; 今夜[こんや]=tonight=N4; 今学期[こんがっき]=this semester=G11; 今日中[きょうじゅう]に=by the end of today=G16; 今[いま]すぐ=right away=G18",
+"何|カ|なに、なん|what|何[なに]=what=N5; 何[なん]〜=what ..., how many ...=N5; 何[なに]か=something=G8; 何度[なんど]も=many times=G22; 何[なに]も=not anything (with negative)=G7; 何泊[なんぱく]=how many nights=G15; 何時[なんじ]=what time=; 何曜日[なんようび]=what day of the week=",
+"先|セン|さき|ahead; previous|先生[せんせい]=teacher=N5; 先週[せんしゅう]=last week=N5; 先月[せんげつ]=last month=N5; 先[さき]=ahead, the future=N5; 先輩[せんぱい]=senior member (of a group)=N4; 先発[せんぱつ]=first departure=G10; 先[さき]に=ahead, first=",
+"前|ゼン|まえ|before; in front|前[まえ]=in front, before=N5; 名前[なまえ]=name=N5; 午前[ごぜん]=A.M.=N5; 二[に]か月前[げつまえ]=two months ago=G4; 二週間前[にしゅうかんまえ]=two weeks ago=G4; 午前中[ごぜんちゅう]=in the morning=G21",
+"午|ゴ|—|noon|午前[ごぜん]=A.M.=N5; 午後[ごご]=P.M.=N5; 午前中[ごぜんちゅう]=in the morning=G21",
+"半|ハン|なか(ば)|half|半[はん]=half=N5; 半分[はんぶん]=half (of something)=N5; 二時半[にじはん]=half past two=G1"
+]
+},
+{
+"level": "N5",
+"start": 11,
+"rows": [
+"友|ユウ|とも|friend|友達[ともだち]=friend=N5",
+"名|メイ、ミョウ|な|name|名前[なまえ]=name=N5; 有名[ゆうめい]=famous=N5; 〜名[めい]=... people (polite)=G15; 有名人[ゆうめいじん]=celebrity=G10; 〜名様[めいさま]=party of ... people (polite)=G19",
+"国|コク|くに|country|国[くに]=country=N5; 外国[がいこく]=foreign country=N5; 外国人[がいこくじん]=foreigner=N5; 国際[こくさい]=international=N4; 中国[ちゅうごく]=China=G1; 韓国[かんこく]=Korea=G1; 外国語[がいこくご]=foreign language=G13; 国民[こくみん]=the people (of a nation)=",
+"大|ダイ、タイ|おお(きい)|big|大[おお]きい=big=N5; 大学[だいがく]=university=N5; 大好[だいす]き=to love=N5; 大切[たいせつ]=important=N5; 大変[たいへん]=tough=N5; 大勢[おおぜい]=great number of people=N5; 大[おお]きな=big=N5; 大使館[たいしかん]=embassy=N5; 大丈夫[だいじょうぶ]=okay, all right=N5; 大人[おとな]=adult=N5; 大事[だいじ]=important, valuable=N4; 大体[だいたい]=roughly, mostly=N4; 大学生[だいがくせい]=college student=N4; 大学院生[だいがくいんせい]=graduate student=G1; 大嫌[だいきら]い=to hate=G5; 大統領[だいとうりょう]=president (of a country)=G11; お大事[だいじ]に=Get well soon.=G12; 大家[おおや]さん=landlord=G14; 大浴場[だいよくじょう]=large communal bath=G15; 大[おお]きさ=size=G16; 大学院[だいがくいん]=graduate school=G16; 大雨[おおあめ]=heavy rain=",
+"学|ガク|まな(ぶ)|study; learning|学生[がくせい]=student=N5; 学校[がっこう]=school=N5; 大学[だいがく]=university=N5; 留学生[りゅうがくせい]=international student=N5; 入学[にゅうがく]=entry to school or university=N4; 医学[いがく]=medical science=N4; 数学[すうがく]=mathematics=N4; 科学[かがく]=science=N4; 〜学部[がくぶ]=department, faculty (of a university)=N4; 中学校[ちゅうがっこう]=junior high school=N4; 高等学校[こうとうがっこう]=high school, senior high school=N4; 文学[ぶんがく]=literature=N4; 大学生[だいがくせい]=college student=N4; 小学校[しょうがっこう]=elementary school=N4; 留学[りゅうがく]=study abroad=G11; 工学[こうがく]=engineering=G1; 大学院生[だいがくいんせい]=graduate student=G1; 学割[がくわり]=student discount=G10; 今学期[こんがっき]=this semester=G11; 来学期[らいがっき]=next semester=G11; 大学院[だいがくいん]=graduate school=G16; 奨学金[しょうがくきん]=scholarship=G16; 中学生[ちゅうがくせい]=junior high school student=G19",
+"年|ネン|とし|year|今年[ことし]=this year=N5; 来年[らいねん]=next year=N5; 去年[きょねん]=last year=N5; 年[とし]=year, age=N5; 毎年[まいねん／まいとし]=every year, yearly, annually=N5; 万年筆[まんねんひつ]=fountain pen=N5; 再来年[さらいねん]=the year after next=N5; 〜年[ねん]=... years=N5; 年上[としうえ]=someone older=G10; 〜年生[ねんせい]=...-year student=G1; 一昨年[おととし]=the year before last=G4; 謹賀新年[きんがしんねん]=Happy New Year (written, formal)=G19",
+"後|ゴ、コウ|あと、うし(ろ)|after; behind|後[うし]ろ=behind=N5; 午後[ごご]=P.M.=N5; 明後日[あさって]=the day after tomorrow=N5; 後[あと]=the rest=N5; 最後[さいご]=last=N4; 後[あと]で=later=G6; 〜後[ご]=in ..., after=G10; 〜の後[あと]=after ...=G11; 後輩[こうはい]=junior member (of a group)=G22; 最後[さいご]に=finally, lastly=G23",
+"日|ニチ、ジツ|ひ、か|day; sun|毎日[まいにち]=every day=N5; 日曜日[にちようび]=Sunday=N5; 誕生日[たんじょうび]=birthday=N5; 〜日[にち]=day of the month, ... days=N5; 今日[きょう]=today=N5; 明日[あした]=tomorrow=N5; 土曜日[どようび]=Saturday=N5; 一日[ついたち]=the 1st=N5; 七日[なのか]=the 7th=N5; 三日[みっか]=the 3rd=N5; 九日[ここのか]=the 9th=N5; 二日[ふつか]=the 2nd=N5; 五日[いつか]=the 5th=N5; 八日[ようか]=the 8th=N5; 六日[むいか]=the 6th=N5; 十日[とおか]=the 10th=N5; 四日[よっか]=the 4th=N5; 昨日[きのう]=yesterday=N5; 一昨日[おととい]=the day before yesterday=N5; 二十日[はつか]=the 20th=N5; 明後日[あさって]=the day after tomorrow=N5; 月曜日[げつようび]=Monday=N5; 木曜日[もくようび]=Thursday=N5; 水曜日[すいようび]=Wednesday=N5; 火曜日[かようび]=Tuesday=N5; 金曜日[きんようび]=Friday=N5; 一日[いちにち]=one day=N5; 日[ひ]=day=N4; 明日[あす]=tomorrow=N4; 日記[にっき]=diary=N4; 日本[にほん]=Japan=G1; 十四日[じゅうよっか]=the 14th=G4; 二十四日[にじゅうよっか]=the 24th=G4; 二[に]、三日[さんにち]=two or three days=G12; 二日酔[ふつかよ]い=hangover=G12; 子[こ]どもの日[ひ]=Children's Day=G14; 一日中[いちにちじゅう]=all day long=G15; 一日目[いちにちめ]=the first day=G15; 今日中[きょうじゅう]に=by the end of today=G16; 誕生日[たんじょうび]おめでとう=Happy birthday!=G19; 何曜日[なんようび]=what day of the week=; 日本人[にほんじん]=Japanese person=; 日本的[にほんてき]=Japanese-style=; 日本語[にほんご]=Japanese language=",
+"時|ジ|とき|time; hour|時[とき]=when, time=N5; 時間[じかん]=time=N5; 時計[とけい]=clock, watch=N5; 時々[ときどき]=sometimes=N5; 〜時[じ]=o'clock=N5; 時代[じだい]=era=N4; 一時[いちじ]=one o'clock=G1; 二時半[にじはん]=half past two=G1; 一時間[いちじかん]=one hour=G4; 何時[なんじ]=what time=",
+"本|ホン|もと|book; origin|本[ほん]=book=N5; 本当[ほんとう]=true, real=N5; 本棚[ほんだな]=bookshelf=N5; 日本[にほん]=Japan=G1; 本屋[ほんや]=bookstore=G4; 本当[ほんとう]に=really, truly=G18; 本当[ほんとう]は=actually, the truth is=G19; 日本人[にほんじん]=Japanese person=; 日本的[にほんてき]=Japanese-style=; 日本語[にほんご]=Japanese language="
+]
+},
+{
+"level": "N5",
+"start": 21,
+"rows": [
+"校|コウ|—|school|学校[がっこう]=school=N5; 高校[こうこう]=high school=N4; 小学校[しょうがっこう]=elementary school=N4; 校長[こうちょう]=principal, headmaster=N4; 中学校[ちゅうがっこう]=junior high school=N4; 高等学校[こうとうがっこう]=high school, senior high school=N4; 高校生[こうこうせい]=high school student=N4",
+"生|セイ、ショウ|う(まれる)、い(きる)|life; birth|学生[がくせい]=student=N5; 先生[せんせい]=teacher=N5; 生[う]まれる=to be born=N5; 誕生日[たんじょうび]=birthday=N5; 生徒[せいと]=student, pupil=N5; 留学生[りゅうがくせい]=international student=N5; 生活[せいかつ]=life, living=N4; 生産[せいさん]=production=N4; 生[い]きる=to live=N4; 一生懸命[いっしょうけんめい]=with all one's effort=N4; 大学生[だいがくせい]=college student=N4; 高校生[こうこうせい]=high school student=N4; 〜年生[ねんせい]=...-year student=G1; 大学院生[だいがくいんせい]=graduate student=G1; 生[い]け花[ばな]=flower arrangement=G9; 抗生物質[こうせいぶっしつ]=antibiotic=G12; 中学生[ちゅうがくせい]=junior high school student=G19; 誕生日[たんじょうび]おめでとう=Happy birthday!=G19",
+"話|ワ|はな(す)、はなし|talk|話[はな]す=to speak=N5; 話[はなし]=talk, story=N5; 電話[でんわ]=telephone=N5; 会話[かいわ]=conversation=N4; 世話[せわ]=care, looking after=N4; 携帯電話[けいたいでんわ]=cell phone (full form)=G18; 英会話[えいかいわ]=English conversation=G22; お世話[せわ]になる=to be in someone's care=G23",
+"語|ゴ|かた(る)|language; word|英語[えいご]=English=N5; 〜語[ご]=language=N5; 単語[たんご]=word, vocabulary=G9; 敬語[けいご]=honorific language=G19; 落語[らくご]=comic storytelling=G9; 外国語[がいこくご]=foreign language=G13; 日本語[にほんご]=Japanese language=",
+"電|デン|—|electricity|電気[でんき]=electricity, light=N5; 電車[でんしゃ]=train=N5; 電話[でんわ]=telephone=N5; 電報[でんぽう]=telegram=N4; 電灯[でんとう]=electric light=N4; 電池[でんち]=battery=G15; 終電[しゅうでん]=last train=G10; 電子[でんし]レンジ=microwave oven=G17; 携帯電話[けいたいでんわ]=cell phone (full form)=G18; 電気代[でんきだい]=electricity bill=",
+"高|コウ|たか(い)|high; expensive|高[たか]い=expensive, high=N5; 高校[こうこう]=high school=N4; 高校生[こうこうせい]=high school student=N4; 高等学校[こうとうがっこう]=high school, senior high school=N4; 背[せ]が高[たか]い=tall=G7; 残高照会[ざんだかしょうかい]=balance inquiry=G13",
+"円|エン|まる(い)|yen; circle|円[えん]=yen=N5; 円[まる]い=round=N5; 百円[ひゃくえん]=100 yen=; 千円[せんえん]=1,000 yen=; 一万円[いちまんえん]=10,000 yen=",
+"子|シ、ス|こ|child|子供[こども]=child=N5; 女[おんな]の子[こ]=girl=N5; お菓子[かし]=snack, sweets=N5; 男[おとこ]の子[こ]=boy=N5; 帽子[ぼうし]=hat, cap=N5; 子[こ]=child=N4; 息子[むすこ]=son=N4; お子[こ]さん=(someone's) child (polite)=N4; 電子[でんし]レンジ=microwave oven=G17; 餃子[ぎょうざ]=dumplings=G8; いい子[こ]=good child=G9; 子[こ]どもの日[ひ]=Children's Day=G14; 扇子[せんす]=folding fan=G20",
+"書|ショ|か(く)|write|書[か]く=to write=N5; 辞書[じしょ]=dictionary=N5; 図書館[としょかん]=library=N5; 葉書[はがき]=postcard=N5; 教科書[きょうかしょ]=textbook=G6; 書道[しょどう]=calligraphy=G9; 履歴書[りれきしょ]=résumé=G14; 書類[しょるい]=document=G22",
+"聞|ブン、モン|き(く)|hear; ask|聞[き]く=to listen, to ask=N5; 新聞[しんぶん]=newspaper=N5; 聞[き]こえる=to be audible=N4; 新聞社[しんぶんしゃ]=newspaper company=N4"
+]
+},
+{
+"level": "N5",
+"start": 31,
+"rows": [
+"行|コウ、ギョウ|い(く)、おこな(う)|go; carry out|行[い]く=to go=N5; 銀行[ぎんこう]=bank=N5; 旅行[りょこう]=travel=N5; 飛行機[ひこうき]=airplane=N5; 行[おこな]う=to carry out=N4; 飛行場[ひこうじょう]=airport=N4; 急行[きゅうこう]=express train=N4; まっすぐ行[い]く=to go straight=G6; 〜行[い]き=bound for ...=G10; 宇宙飛行士[うちゅうひこうし]=astronaut=G11; 迎[むか]えに行[い]く=to go to pick someone up=G16; 旅行会社[りょこうがいしゃ]=travel agency=G17; 海外旅行[かいがいりょこう]=overseas trip=G23",
+"車|シャ|くるま|car; vehicle|車[くるま]=car=N5; 電車[でんしゃ]=train=N5; 自転車[じてんしゃ]=bicycle=N5; 自動車[じどうしゃ]=automobile=N5; 汽車[きしゃ]=train (steam)=N4; 駐車場[ちゅうしゃじょう]=parking lot=N4; 1[いち]号車[ごうしゃ]=car No. 1=G10; 乗車券[じょうしゃけん]=basic-fare ticket=G10",
+"土|ド、ト|つち|soil; earth|土曜日[どようび]=Saturday=N5; お土産[みやげ]=souvenir=N4; 土[つち]=soil=",
+"来|ライ|く(る)|come|来[く]る=to come=N5; 来週[らいしゅう]=next week=N5; 来月[らいげつ]=next month=N5; 来年[らいねん]=next year=N5; 再来年[さらいねん]=the year after next=N5; 再来月[さらいげつ]=the month after next=N4; 再来週[さらいしゅう]=the week after next=N4; 将来[しょうらい]=future=N4; 来学期[らいがっき]=next semester=G11; 迎[むか]えに来[く]る=to come to pick someone up=G16",
+"毎|マイ|—|every|毎日[まいにち]=every day=N5; 毎週[まいしゅう]=every week=N5; 毎朝[まいあさ]=every morning=N5; 毎晩[まいばん]=every night=N5; 毎年[まいねん／まいとし]=every year, yearly, annually=N5; 毎月[まいげつ／まいつき]=every month, monthly=N5",
+"水|スイ|みず|water|水[みず]=water=N5; 水曜日[すいようび]=Wednesday=N5; 水泳[すいえい]=swimming=N4; 水道[すいどう]=water supply=N4; 水色[みずいろ]=light blue=G9; 鼻水[はなみず]=runny nose=",
+"見|ケン|み(る)|see|見[み]る=to see, to watch=N5; 見[み]せる=to show=N5; 見[み]つける=to find=N4; 見[み]える=to be visible=N4; 意見[いけん]=opinion=N4; 拝見[はいけん]=seeing, looking at (humble)=N4; 花見[はなみ]=flower viewing=N4; 見物[けんぶつ]=sightseeing=N4; お見舞[みま]い=visiting someone who is ill=N4; 見[み]つかる=to be found=N4",
+"読|ドク|よ(む)|read|読[よ]む=to read=N5; 読[よ]み方[かた]=way of reading=",
+"食|ショク|た(べる)|eat; food|食[た]べる=to eat=N5; 食[た]べ物[もの]=food=N5; 食堂[しょくどう]=cafeteria=N5; 食事[しょくじ]=meal=N4; 食料品[しょくりょうひん]=groceries=N4; 夕食[ゆうしょく]=dinner=G23; 朝食付[ちょうしょくつ]き=with breakfast=G15; 一泊二食付[いっぱくにしょくつ]き=one night with two meals=G15",
+"七|シチ|なな(つ)|seven|七[しち／なな]=seven=N5; 七[なな]つ=seven (things)=N5; 七日[なのか]=the 7th=N5; 七月[しちがつ]=July=G4; 七夕[たなばた]=Tanabata=G14"
+]
+},
+{
+"level": "N5",
+"start": 41,
+"rows": [
+"三|サン|みっ(つ)|three|三[さん]=three=N5; 三[みっ]つ=three (things)=N5; 三日[みっか]=the 3rd=N5; 三味線[しゃみせん]=shamisen=G9; 二[に]、三日[さんにち]=two or three days=G12; 三泊[さんぱく]=three nights=G15; 三人[さんにん]=three people=; 三千[さんぜん]=3,000=; 三百[さんびゃく]=300=",
+"上|ジョウ|うえ、あ(がる)|up; above|上[うえ]=on, above=N5; 上手[じょうず]=skillful=N5; 上着[うわぎ]=jacket=N5; 上[あ]げる=to raise, to lift=N5; 以上[いじょう]=more than=N4; 屋上[おくじょう]=rooftop=N4; 上[あ]がる=to rise, to go up=N4; 申[もう]し上[あ]げる=to say, to tell (humble)=N4; 召[め]し上[あ]がる=to eat, to drink (honorific)=N4; 差[さ]し上[あ]げる=to give (humble)=N4; 年上[としうえ]=someone older=G10",
+"下|カ、ゲ|した、さ(がる)、くだ(さる)|down; below|下[した]=under, below=N5; 下手[へた]=poor at=N5; 地下鉄[ちかてつ]=subway=N5; 靴下[くつした]=socks=N5; 廊下[ろうか]=corridor=N5; 下宿[げしゅく]=lodging, boarding house=N4; 下着[したぎ]=underwear=N4; 以下[いか]=less than=N4; 下[さ]がる=to descend, to drop, to fall=N4; 下[さ]げる=to lower, to hang=N4; 下[お]りる=to go down, to get off=N4; 下[くだ]さる=to give me (honorific)=G19; 下[お]ろす=to withdraw (money)=G15; 部下[ぶか]=subordinate=G22",
+"九|キュウ、ク|ここの(つ)|nine|九[きゅう／く]=nine=N5; 九[ここの]つ=nine (things)=N5; 九日[ここのか]=the 9th=N5; 九月[くがつ]=September=G4",
+"五|ゴ|いつ(つ)|five|五[ご]=five=N5; 五[いつ]つ=five (things)=N5; 五日[いつか]=the 5th=N5; 五分[ごふん]=five minutes=",
+"八|ハチ|やっ(つ)|eight|八[はち]=eight=N5; 八[やっ]つ=eight (things)=N5; 八日[ようか]=the 8th=N5; 八百屋[やおや]=greengrocer=N5",
+"六|ロク|むっ(つ)|six|六[ろく]=six=N5; 六[むっ]つ=six (things)=N5; 六日[むいか]=the 6th=N5; 六百[ろっぴゃく]=600=",
+"分|ブン、フン、ブ|わ(かる)|minute; part; understand|分[わ]かる=to understand=N5; 自分[じぶん]=oneself=N5; 半分[はんぶん]=half (of something)=N5; 多分[たぶん]=probably=N5; 〜分[ふん]=... minutes=N5; 十分[じゅうぶん]=enough=N4; 気分[きぶん]=feeling=N4; 気分[きぶん]が悪[わる]い=to feel sick=G13; 節分[せつぶん]=Setsubun (bean-throwing festival)=G14; 自分[じぶん]で=by oneself=G16; 五分[ごふん]=five minutes=",
+"十|ジュウ|とお|ten|十[じゅう]=ten=N5; 十[とお]=ten (things)=N5; 十日[とおか]=the 10th=N5; 二十日[はつか]=the 20th=N5; 二十歳[はたち]=20 years old=N5; 十分[じゅうぶん]=enough=N4; 十四日[じゅうよっか]=the 14th=G4; 二十四日[にじゅうよっか]=the 24th=G4",
+"右|ウ、ユウ|みぎ|right|右[みぎ]=right=N5; 道[みち]の右側[みぎがわ]=right side of the street=G6; 右[みぎ]に曲[ま]がる=to turn right=G6"
+]
+},
+{
+"level": "N5",
+"start": 51,
+"rows": [
+"四|シ|よん、よっ(つ)|four|四[よん／し]=four=N5; 四[よっ]つ=four (things)=N5; 四日[よっか]=the 4th=N5; 四月[しがつ]=April=G4; 十四日[じゅうよっか]=the 14th=G4; 二十四日[にじゅうよっか]=the 24th=G4; 四泊[よんはく]=four nights=G15",
+"天|テン|—|heaven; sky|天気[てんき]=weather=N5; 天気予報[てんきよほう]=weather forecast=N4; 天[てん]ぷら=tempura=G10",
+"山|サン|やま|mountain|山[やま]=mountain=N5; 富士山[ふじさん]=Mt. Fuji=",
+"左|サ|ひだり|left|左[ひだり]=left=N5; 道[みち]の左側[ひだりがわ]=left side of the street=G6; 左[ひだり]に曲[ま]がる=to turn left=G6",
+"月|ゲツ、ガツ|つき|month; moon|月曜日[げつようび]=Monday=N5; 今月[こんげつ]=this month=N5; 〜月[がつ]=month of year=N5; 一月[ひとつき]=one month=N5; 毎月[まいげつ／まいつき]=every month, monthly=N5; 先月[せんげつ]=last month=N5; 来月[らいげつ]=next month=N5; 〜か月[げつ]=... months=N5; 月[つき]=moon=N4; 再来月[さらいげつ]=the month after next=N4; お正月[しょうがつ]=New Year's=N4; 七月[しちがつ]=July=G4; 九月[くがつ]=September=G4; 四月[しがつ]=April=G4; 二[に]か月前[げつまえ]=two months ago=G4",
+"木|モク、ボク|き|tree; wood|木[き]=tree=N5; 木曜日[もくようび]=Thursday=N5; 木綿[もめん]=cotton=N4",
+"火|カ|ひ|fire|火曜日[かようび]=Tuesday=N5; 火[ひ]=fire=N4; 火事[かじ]=a fire=N4",
+"金|キン|かね|gold; money|お金[かね]=money=N5; 金曜日[きんようび]=Friday=N5; お金持[かねも]ち=rich person=N4; 税金[ぜいきん]=tax=G15; 金色[きんいろ]=gold=G9; 現金[げんきん]=cash=G13; 金額[きんがく]=amount of money=G13; 預金[よきん]=savings, deposits=G13; 奨学金[しょうがくきん]=scholarship=G16",
+"間|カン|あいだ、ま|interval; between|時間[じかん]=time=N5; 〜週間[しゅうかん]=... weeks=N5; 間[あいだ]=between=N4; 間[ま]に合[あ]う=to be in time=N4; 間違[まちが]える=to make a mistake=N4; 昼間[ひるま]=daytime, during the day=N4; この間[あいだ]=the other day=N4; 一時間[いちじかん]=one hour=G4; 二週間前[にしゅうかんまえ]=two weeks ago=G4; 間違[まちが]い=mistake=G19",
+"休|キュウ|やす(む)|rest|休[やす]む=to rest, to be absent=N5; 休[やす]み=holiday, day off=N5; 夏休[なつやす]み=summer vacation=N5; 昼休[ひるやす]み=lunch break=N4; お休[やす]みになる=to sleep (honorific)=G19; 休講[きゅうこう]=class cancellation=G23; 冬休[ふゆやす]み=winter break=; 春休[はるやす]み=spring break="
+]
+},
+{
+"level": "N5",
+"start": 61,
+"rows": [
+"出|シュツ|で(る)、だ(す)|go out; put out|出[で]る=to leave, to attend=N5; 出[だ]す=to take out, to hand in=N5; 出[で]かける=to go out=N5; 出口[でぐち]=exit=N5; 出席[しゅっせき]=attendance=N4; 出発[しゅっぱつ]=departure=N4; 輸出[ゆしゅつ]=export=N4; 引[ひ]き出[だ]し=drawer=N4; 思[おも]い出[だ]す=to recall=N4; 出身[しゅっしん]=hometown, coming from=G11; 咳[せき]が出[で]る=to cough=G12; お引[ひ]き出[だ]し=withdrawal=G13; 出張[しゅっちょう]=business trip=G19; 思[おも]い出[で]=memory=G23",
+"小|ショウ|ちい(さい)、こ|small|小[ちい]さい=small=N5; 小[ちい]さな=small, little=N5; 小学校[しょうがっこう]=elementary school=N4; 小説[しょうせつ]=novel=N4; 小鳥[ことり]=small bird=N4",
+"気|キ|—|spirit; air|元気[げんき]=healthy, energetic=N5; 天気[てんき]=weather=N5; 病気[びょうき]=illness=N5; 電気[でんき]=electricity, light=N5; 気分[きぶん]=feeling=N4; 気[き]=spirit, mood, mind=N4; 空気[くうき]=air=N4; 気持[きも]ち=feeling=N4; 天気予報[てんきよほう]=weather forecast=N4; 気[き]をつける=to be careful=G15; 気温[きおん]=temperature (weather)=G8; 人気[にんき]がある=to be popular=G9; 元気[げんき]がない=to not look well=G12; 気分[きぶん]が悪[わる]い=to feel sick=G13; 気[き]が付[つ]く=to notice=G21; 元気[げんき]でね=Take care.=G23; 気[き]に入[い]る=to like, to find agreeable=G23; 電気代[でんきだい]=electricity bill=",
+"白|ハク|しろ(い)|white|白[しろ]い=white=N5; 白[しろ]=white (noun)=N5; 面白[おもしろ]い=interesting, funny=N5",
+"入|ニュウ|はい(る)、い(れる)|enter|入[はい]る=to enter=N5; 入[い]れる=to put in=N5; 入口[いりぐち]=entrance=N5; 入院[にゅういん]=hospitalization=N4; 入学[にゅうがく]=entry to school or university=N4; 輸入[ゆにゅう]=import=N4; 押[お]し入[い]れ=closet=N4; お風呂[ふろ]に入[はい]る=to take a bath=G6; 通帳記入[つうちょうきにゅう]=passbook update=G13; お預[あず]け入[い]れ=deposit=G13; 保険[ほけん]に入[はい]る=to buy insurance=G15; 気[き]に入[い]る=to like, to find agreeable=G23",
+"北|ホク|きた|north|北[きた]=north=N5; 北海道[ほっかいどう]=Hokkaido=",
+"南|ナン|みなみ|south|南[みなみ]=south=N5",
+"東|トウ|ひがし|east|東[ひがし]=east=N5; 東京[とうきょう]=Tokyo=; 東京都[とうきょうと]=Tokyo Metropolis=",
+"西|セイ、サイ|にし|west|西[にし]=west=N5; 西洋[せいよう]=the West=N4",
+"女|ジョ|おんな|woman|女[おんな]の子[こ]=girl=N5; 女[おんな]=woman, female=N5; 彼女[かのじょ]=she, girlfriend=N4; 女性[じょせい]=woman, female=N4; 女[おんな]の人[ひと]=woman=G7"
+]
+},
+{
+"level": "N5",
+"start": 71,
+"rows": [
+"母|ボ|はは|mother|母[はは]=my mother=N5; お母[かあ]さん=mother=N5; 祖母[そぼ]=grandmother=N4",
+"父|フ|ちち|father|父[ちち]=my father=N5; お父[とう]さん=father=N5; 祖父[そふ]=grandfather=N4",
+"男|ダン|おとこ|man|男[おとこ]の子[こ]=boy=N5; 男[おとこ]=man, male=N5; 男性[だんせい]=man, male=N4; 男[おとこ]の人[ひと]=man=G7",
+"長|チョウ|なが(い)|long; leader|長[なが]い=long=N5; 社長[しゃちょう]=company president=N4; 部長[ぶちょう]=department manager=N4; 校長[こうちょう]=principal, headmaster=N4; 課長[かちょう]=section manager=N4",
+"雨|ウ|あめ|rain|雨[あめ]=rain=N5; 雨[あめ]がやむ=the rain stops=G23; 大雨[おおあめ]=heavy rain=",
+"外|ガイ、ゲ|そと、ほか|outside|外[そと]=outside=N5; 外国[がいこく]=foreign country=N5; 外国人[がいこくじん]=foreigner=N5; 外[ほか]=other, the rest=N5; 以外[いがい]=other than=N4; 郊外[こうがい]=suburb, outskirts=N4; 外科医[げかい]=surgeon=G12; 整形外科医[せいけいげかい]=orthopedic surgeon=G12; 外国語[がいこくご]=foreign language=G13; 海外旅行[かいがいりょこう]=overseas trip=G23",
+"川|セン|かわ|river|川[かわ]=river=N5",
+"万|マン|—|ten thousand|万[まん]=ten thousand=N5; 万年筆[まんねんひつ]=fountain pen=N5; 一万[いちまん]=10,000=; 一万円[いちまんえん]=10,000 yen=; 百万[ひゃくまん]=one million=",
+"千|セン|ち|thousand|千[せん]=1,000=N5; 三千[さんぜん]=3,000=; 千円[せんえん]=1,000 yen=",
+"百|ヒャク|—|hundred|百[ひゃく]=100=N5; 八百屋[やおや]=greengrocer=N5; 三百[さんびゃく]=300=; 六百[ろっぴゃく]=600=; 百万[ひゃくまん]=one million=; 百円[ひゃくえん]=100 yen="
+]
+},
+{
+"level": "N4",
+"start": 1,
+"rows": [
+"事|ジ|こと|thing; matter|仕事[しごと]=job=N5; 事[こと]=thing, matter=N4; 食事[しょくじ]=meal=N4; 返事[へんじ]=reply=N4; 用事[ようじ]=errand=N4; 火事[かじ]=a fire=N4; 事故[じこ]=accident=N4; 大事[だいじ]=important, valuable=N4; 事務所[じむしょ]=office=N4; お大事[だいじ]に=Get well soon.=G12; 家事[かじ]=housework=G22",
+"会|カイ|あ(う)|meet; society|会[あ]う=to meet=N5; 会社[かいしゃ]=company=N5; 会議[かいぎ]=meeting=N4; 会話[かいわ]=conversation=N4; 〜会[かい]=... meeting=N4; 会場[かいじょう]=venue=N4; 教会[きょうかい]=church=N4; 機会[きかい]=chance, opportunity=N4; 会議室[かいぎしつ]=meeting room=N4; 展覧会[てんらんかい]=exhibition=N4; 社会[しゃかい]=society=N4; 会社員[かいしゃいん]=office worker=G1; 残高照会[ざんだかしょうかい]=balance inquiry=G13; 旅行会社[りょこうがいしゃ]=travel agency=G17; 英会話[えいかいわ]=English conversation=G22",
+"自|ジ、シ|みずか(ら)|oneself|自分[じぶん]=oneself=N5; 自転車[じてんしゃ]=bicycle=N5; 自動車[じどうしゃ]=automobile=N5; 自由[じゆう]=freedom=N4; 自由席[じゆうせき]=unreserved seat=G10; 自分[じぶん]で=by oneself=G16; 自由[じゆう]に=freely=G22",
+"手|シュ|て|hand|手[て]=hand=N5; 手紙[てがみ]=letter=N5; 上手[じょうず]=skillful=N5; 下手[へた]=poor at=N5; 切手[きって]=stamp=N5; お手洗[てあら]い=restroom=N5; 手伝[てつだ]う=to help=N4; 運転手[うんてんしゅ]=driver=N4; 手袋[てぶくろ]=gloves=N4; 歌手[かしゅ]=singer=G11; スポーツ選手[せんしゅ]=athlete=G11; 手術[しゅじゅつ]=surgery=G12; 空手[からて]=karate=G13; 手数料[てすうりょう]=service fee=G13; 手巻[てま]き寿司[ずし]=hand-rolled sushi=G18; 相手[あいて]=partner, the other person=G22",
+"言|ゲン、ゴン|い(う)、こと|say|言[い]う=to say=N5; 言葉[ことば]=word, language=N5; 方言[ほうげん]=dialect=G11; 狂言[きょうげん]=comic theater=G9; 文句[もんく]を言[い]う=to complain=G21; 悪口[わるぐち]を言[い]う=to speak ill of someone=G23",
+"者|シャ|もの|person|医者[いしゃ]=doctor=N5; 歯医者[はいしゃ]=dentist=N4; 研究者[けんきゅうしゃ]=researcher=G11; 怠[なま]け者[もの]=lazy person=G19; 係[かかり]の者[もの]=our person in charge=G20",
+"同|ドウ|おな(じ)|same|同[おな]じ=same=N5; 同僚[どうりょう]=colleague=G21; 同情[どうじょう]する=to sympathize=G23",
+"方|ホウ|かた|direction; way; person|夕方[ゆうがた]=evening=N5; 方[かた]=person (polite)=N5; 仕方[しかた]=way of doing=N4; 両方[りょうほう]=both sides, both parties=N4; 〜方面[ほうめん]=in the direction of ...=G10; 方言[ほうげん]=dialect=G11; 方[ほう]=direction, side=; 読[よ]み方[かた]=way of reading=; あの方[かた]=that person (polite)=",
+"目|モク|め|eye|目[め]=eye=N5; 真面目[まじめ]=serious, diligent=N4; 二[ふた]つ目[め]の角[かど]=the second corner=G6; 一[ひと]つ目[め]の信号[しんごう]=the first traffic light=G6; 一日目[いちにちめ]=the first day=G15; 目的[もくてき]=purpose=",
+"理|リ|—|reason; logic|料理[りょうり]=cooking=N5; 無理[むり]=impossible=N4; 理由[りゆう]=reason=N4; 地理[ちり]=geography=N4; 理想[りそう]=ideal=G23"
+]
+},
+{
+"level": "N4",
+"start": 11,
+"rows": [
+"力|リョク、リキ|ちから|power|力[ちから]=power, strength=N4",
+"場|ジョウ|ば|place|場所[ばしょ]=place=N4; 場合[ばあい]=case, situation=N4; 工場[こうじょう]=factory=N4; 売[う]り場[ば]=sales counter=N4; 会場[かいじょう]=venue=N4; 飛行場[ひこうじょう]=airport=N4; 駐車場[ちゅうしゃじょう]=parking lot=N4; きっぷ売[う]り場[ば]=ticket sales area=G10; 大浴場[だいよくじょう]=large communal bath=G15",
+"思|シ|おも(う)|think|思[おも]う=to think=N4; 思[おも]い出[だ]す=to recall=N4; 思[おも]い出[で]=memory=G23; 不思議[ふしぎ]=mysterious=G20",
+"家|カ、ケ|いえ、や|house; family|家[いえ]=house=N5; 家族[かぞく]=family=N5; 家庭[かてい]=home, family=N5; 家内[かない]=my wife=N4; 〜家[か]=person who is specialized in ...=N4; 家賃[やちん]=rent=G18; 家具[かぐ]=furniture=G15; 作家[さっか]=writer=G11; 漫画家[まんがか]=manga artist=G11; 大家[おおや]さん=landlord=G14; 家事[かじ]=housework=G22",
+"動|ドウ|うご(く)|move|動物[どうぶつ]=animal=N5; 自動車[じどうしゃ]=automobile=N5; 動[うご]く=to move=N4; 運動[うんどう]=exercise=N4; 動物園[どうぶつえん]=zoo=N4; 感動[かんどう]する=to be moved=G13; 活動[かつどう]=activity=G15",
+"地|チ、ジ|—|ground; land|地図[ちず]=map=N5; 地下鉄[ちかてつ]=subway=N5; 地震[じしん]=earthquake=N4; 地理[ちり]=geography=N4; 意地悪[いじわる]=mean-spirited=G9",
+"体|タイ|からだ|body|体[からだ]=body=N5; 大体[だいたい]=roughly, mostly=N4; 体温計[たいおんけい]=thermometer=G12",
+"作|サク、サ|つく(る)|make|作[つく]る=to make=N5; 作文[さくぶん]=essay=N5; 作家[さっか]=writer=G11",
+"持|ジ|も(つ)|hold|持[も]つ=to hold, to carry=N5; 気持[きも]ち=feeling=N4; お金持[かねも]ち=rich person=N4; 持[も]ってくる=to bring (a thing)=G6; 持[も]っていく=to take something along=G8",
+"明|メイ|あか(るい)、あ(ける)|bright|明[あか]るい=bright=N5; 明日[あした]=tomorrow=N5; 明後日[あさって]=the day after tomorrow=N5; 説明[せつめい]=explanation=N4; 明日[あす]=tomorrow=N4"
+]
+},
+{
+"level": "N4",
+"start": 21,
+"rows": [
+"私|シ|わたし、わたくし|I; private|私[わたし]=I=N5; 私[わたくし]=I (formal)=N5; 私[わたし]たち=we=G14",
+"発|ハツ|—|depart; emit|発音[はつおん]=pronunciation=N4; 出発[しゅっぱつ]=departure=N4; 発表[はっぴょう]=presentation=G15; 先発[せんぱつ]=first departure=G10; 次発[じはつ]=next departure=G10",
+"心|シン|こころ|heart; mind|心[こころ]=heart, mind=N4; 心配[しんぱい]=worry=N4; 安心[あんしん]=relief=N4; 熱心[ねっしん]=enthusiastic=N4",
+"意|イ|—|mind; meaning|意味[いみ]=meaning=N5; 意見[いけん]=opinion=N4; 注意[ちゅうい]=caution=N4; 用意[ようい]=preparation=N4; 意地悪[いじわる]=mean-spirited=G9",
+"度|ド|たび|degree; times|〜度[ど]=degrees, times=N5; 今度[こんど]=next time=N4; 一度[いちど]=once=N4; 支度[したく]=preparation=N4; 何度[なんど]も=many times=G22; もう一度[いちど]=one more time=G15",
+"知|チ|し(る)|know|知[し]る=to get to know=N5; 知[し]らせる=to notify=N4; 承知[しょうち]=consent, acceptance=N4; 知[し]り合[あ]う=to get acquainted=G19",
+"立|リツ|た(つ)|stand|立[た]つ=to stand up=N5; 立[た]てる=to set up, to make (a plan)=N4; 役[やく]に立[た]つ=to be useful=N4; 計画[けいかく]を立[た]てる=to make a plan=G22; 立派[りっぱ]=splendid=",
+"通|ツウ|とお(る)、かよ(う)|pass through; commute|通[とお]る=to pass through=N4; 通[かよ]う=to commute=N4; 交通[こうつう]=traffic=N4; 普通[ふつう]=ordinary=N4; 通[とお]り=street, avenue=N4; 交通系[こうつうけい]IC[アイシー]カード=transit IC card=G10; 通帳[つうちょう]=passbook=G13; 通帳記入[つうちょうきにゅう]=passbook update=G13",
+"不|フ、ブ|—|not; un-|不便[ふべん]=inconvenient=N4; 不安[ふあん]=anxious=G18; 不思議[ふしぎ]=mysterious=G20",
+"員|イン|—|member; staff|店員[てんいん]=shop clerk=N4; 公務員[こうむいん]=civil servant=N4; 〜員[いん]=member of ...=N4; 会社員[かいしゃいん]=office worker=G1; 駅員[えきいん]さん=station attendant=G16"
+]
+},
+{
+"level": "N4",
+"start": 31,
+"rows": [
+"物|ブツ、モツ|もの|thing|物[もの]=thing=N5; 食[た]べ物[もの]=food=N5; 買[か]い物[もの]=shopping=N5; 動物[どうぶつ]=animal=N5; 荷物[にもつ]=luggage=N5; 果物[くだもの]=fruit=N5; 飲[の]み物[もの]=a drink=N5; 建物[たてもの]=building=N5; 品物[しなもの]=goods=N4; 見物[けんぶつ]=sightseeing=N4; 乗[の]り物[もの]=vehicle=N4; 忘[わす]れ物[もの]=lost article, something forgotten=N4; 贈[おく]り物[もの]=a gift, a present=N4; 動物園[どうぶつえん]=zoo=N4; 着物[きもの]=kimono=N4; 抗生物質[こうせいぶっしつ]=antibiotic=G12; 物価[ぶっか]=cost of living, prices=G13",
+"的|テキ|まと|-like; target|目的[もくてき]=purpose=; 日本的[にほんてき]=Japanese-style=",
+"問|モン|と(う)|question|問題[もんだい]=problem, question=N5; 質問[しつもん]=question=N5",
+"用|ヨウ|もち(いる)|use; business|用事[ようじ]=errand=N4; 用意[ようい]=preparation=N4; 利用[りよう]=use=N4; 用[よう]=errand, task=N4",
+"新|シン|あたら(しい)|new|新[あたら]しい=new=N5; 新聞[しんぶん]=newspaper=N5; 新聞社[しんぶんしゃ]=newspaper company=N4; 新幹線[しんかんせん]=bullet train=G10; 謹賀新年[きんがしんねん]=Happy New Year (written, formal)=G19",
+"田|デン|た|rice field|田舎[いなか]=countryside=N4; 田[た]んぼ=rice paddy=; 田中[たなか]=Tanaka (surname)=",
+"代|ダイ、タイ|か(わる)|generation; fee; replace|時代[じだい]=era=N4; 〜代[だい]=charge, fee=N4; 代[か]わり=substitute, replacement=N4; 代[か]わりに=instead=; 電気代[でんきだい]=electricity bill=",
+"世|セ、セイ|よ|world; generation|世界[せかい]=world=N4; 世話[せわ]=care, looking after=N4; お世話[せわ]になる=to be in someone's care=G23",
+"死|シ|し(ぬ)|death|死[し]ぬ=to die=N5",
+"開|カイ|あ(ける)、ひら(く)|open|開[あ]ける=to open (something)=N5; 開[あ]く=(something) opens=N5; 開[ひら]く=to open, to hold (an event)=N4"
+]
+},
+{
+"level": "N4",
+"start": 41,
+"rows": [
+"社|シャ|やしろ|company; shrine|会社[かいしゃ]=company=N5; 社長[しゃちょう]=company president=N4; 社会[しゃかい]=society=N4; 神社[じんじゃ]=Shinto shrine=N4; 新聞社[しんぶんしゃ]=newspaper company=N4; 会社員[かいしゃいん]=office worker=G1; 旅行会社[りょこうがいしゃ]=travel agency=G17",
+"無|ム、ブ|な(い)|nothing; without|無[な]くす=to lose something=N5; 無理[むり]=impossible=N4; 無[な]くなる=to disappear, to get lost=N4; 無駄遣[むだづか]い=wasting money=G22; 無[な]い=there is not=",
+"強|キョウ|つよ(い)|strong|強[つよ]い=strong=N5; 勉強[べんきょう]=study=N5",
+"教|キョウ|おし(える)|teach|教[おし]える=to teach, to tell=N5; 教室[きょうしつ]=classroom=N5; 教育[きょういく]=education=N4; 教会[きょうかい]=church=N4; 教科書[きょうかしょ]=textbook=G6; 教師[きょうし]=schoolteacher=G11",
+"野|ヤ|の|field|野菜[やさい]=vegetable=N5; 野球[やきゅう]=baseball=G10",
+"正|セイ、ショウ|ただ(しい)|correct|正[ただ]しい=correct=N4; お正月[しょうがつ]=New Year's=N4",
+"業|ギョウ|—|business; work|授業[じゅぎょう]=class=N5; 卒業[そつぎょう]=graduation=N4; 工業[こうぎょう]=industry=N4; 産業[さんぎょう]=industry=N4; 残業[ざんぎょう]=overtime work=G17; 卒業式[そつぎょうしき]=graduation ceremony=G15; 授業中[じゅぎょうちゅう]に=during class=G16; 授業料[じゅぎょうりょう]=tuition=G21",
+"題|ダイ|—|topic; title|宿題[しゅくだい]=homework=N5; 問題[もんだい]=problem, question=N5",
+"使|シ|つか(う)|use|使[つか]う=to use=N5; 大使館[たいしかん]=embassy=N5",
+"考|コウ|かんが(える)|think; consider|考[かんが]える=to think about=N4"
+]
+},
+{
+"level": "N4",
+"start": 51,
+"rows": [
+"界|カイ|—|world; boundary|世界[せかい]=world=N4",
+"別|ベツ|わか(れる)|separate; different|別[わか]れる=to break up, to part=N4; 特別[とくべつ]=special=N4; 別[べつ]=different, separate=N4; 別[べつ]に=not particularly=G7",
+"元|ゲン、ガン|もと|origin|元気[げんき]=healthy, energetic=N5; 元気[げんき]がない=to not look well=G12; 元気[げんき]でね=Take care.=G23",
+"以|イ|—|by means of; from|以外[いがい]=other than=N4; 以上[いじょう]=more than=N4; 以下[いか]=less than=N4; 以内[いない]=within=N4",
+"待|タイ|ま(つ)|wait|待[ま]つ=to wait=N5; 招待[しょうたい]=invitation=N4; 待[ま]たせる=to keep (someone) waiting=G20",
+"安|アン|やす(い)|cheap; peaceful|安[やす]い=cheap=N5; 安全[あんぜん]=safe=N4; 安心[あんしん]=relief=N4; 不安[ふあん]=anxious=G18",
+"近|キン|ちか(い)|near|近[ちか]い=close, near=N5; 近[ちか]く=nearby=N5; 最近[さいきん]=recently=N4; 近所[きんじょ]=neighborhood=N4",
+"真|シン|ま|true|写真[しゃしん]=photograph=N5; 真面目[まじめ]=serious, diligent=N4; 真[ま]ん中[なか]=the very middle=N4",
+"少|ショウ|すく(ない)、すこ(し)|few; a little|少[すこ]し=a little=N5; 少[すく]ない=few=N5; 少々[しょうしょう]=a little, a moment=G19; もう少[すこ]し=a little more=G22",
+"切|セツ|き(る)|cut|切[き]る=to cut=N5; 大切[たいせつ]=important=N5; 切符[きっぷ]=ticket=N5; 切手[きって]=stamp=N5; 親切[しんせつ]=kind=N4; 締[し]め切[き]り=deadline=G15"
+]
+},
+{
+"level": "N4",
+"start": 61,
+"rows": [
+"主|シュ|おも、ぬし|main; master|ご主人[しゅじん]=(someone's) husband=N4; 主婦[しゅふ]=housewife=G1",
+"終|シュウ|お(わる)|end|終[お]わる=(something) ends=N5; 終[お]わり=the end=N4; 終電[しゅうでん]=last train=G10",
+"楽|ガク、ラク|たの(しい)|music; fun; ease|楽[たの]しい=fun=N5; 音楽[おんがく]=music=N5; 楽[たの]しみ=something to look forward to=N4; 楽[たの]しむ=to enjoy=N4; 楽[らく]=easy, comfortable=G22; 文楽[ぶんらく]=puppet theater=G9; 楽器[がっき]=musical instrument=G13",
+"音|オン|おと|sound|音楽[おんがく]=music=N5; 音[おと]=sound=N4; 発音[はつおん]=pronunciation=N4",
+"道|ドウ|みち|road; way|道[みち]=road, way=N5; 水道[すいどう]=water supply=N4; 柔道[じゅうどう]=judo=N4; 道具[どうぐ]=tool=N4; 道[みち]の右側[みぎがわ]=right side of the street=G6; 道[みち]の左側[ひだりがわ]=left side of the street=G6; 道[みち]を渡[わた]る=to cross the street=G6; 剣道[けんどう]=kendo=G9; 書道[しょどう]=calligraphy=G9; 茶道[さどう]=tea ceremony=G9; 片道[かたみち]=one way=G10; 道[みち]に迷[まよ]う=to get lost=G16; 北海道[ほっかいどう]=Hokkaido=",
+"着|チャク|き(る)、つ(く)|wear; arrive|着[き]る=to put on=N5; 着[つ]く=to arrive=N5; 上着[うわぎ]=jacket=N5; 着物[きもの]=kimono=N4; 下着[したぎ]=underwear=N4; 着替[きが]える=to change clothes=G21",
+"親|シン|おや、した(しい)|parent; intimate|両親[りょうしん]=parents=N5; 親[おや]=parent=N4; 親切[しんせつ]=kind=N4; 親戚[しんせき]=relatives=G16",
+"始|シ|はじ(める)|begin|始[はじ]まる=(something) begins=N5; 始[はじ]め=beginning, start=N5; 始[はじ]める=to begin (something)=N4",
+"多|タ|おお(い)|many|多[おお]い=many=N5; 多分[たぶん]=probably=N5; 多[おお]くの〜=many ...=G22",
+"早|ソウ|はや(い)|early|早[はや]い=early=N5; 早[はや]く=early, quickly=G10"
+]
+},
+{
+"level": "N4",
+"start": 71,
+"rows": [
+"仕|シ|つか(える)|serve; do|仕事[しごと]=job=N5; 仕方[しかた]=way of doing=N4",
+"海|カイ|うみ|sea|海[うみ]=sea=N5; 海岸[かいがん]=coast=N4; 海外旅行[かいがいりょこう]=overseas trip=G23; 北海道[ほっかいどう]=Hokkaido=",
+"悪|アク|わる(い)|bad|悪[わる]い=bad=N5; 意地悪[いじわる]=mean-spirited=G9; 最悪[さいあく]=the worst=G17; 気分[きぶん]が悪[わる]い=to feel sick=G13; 都合[つごう]が悪[わる]い=inconvenient, bad timing=G17; 悪口[わるぐち]を言[い]う=to speak ill of someone=G23",
+"止|シ|と(まる)、や(める)|stop|止[と]まる=to stop=N5; 止[と]める=to stop (something)=N4; 止[や]める=to quit=N4; 止[や]む=to cease, to stop=N4; 中止[ちゅうし]=cancellation=",
+"重|ジュウ、チョウ|おも(い)|heavy|重[おも]い=heavy=N5",
+"画|ガ、カク|—|picture; plan|映画[えいが]=movie=N5; 映画館[えいがかん]=movie theater=N5; 漫画[まんが]=manga=N4; 計画[けいかく]=plan=N4; 漫画家[まんがか]=manga artist=G11; 計画[けいかく]を立[た]てる=to make a plan=G22",
+"口|コウ|くち|mouth|口[くち]=mouth=N5; 入口[いりぐち]=entrance=N5; 出口[でぐち]=exit=N5; 人口[じんこう]=population=N4; 口座[こうざ]=account=G13; 悪口[わるぐち]を言[い]う=to speak ill of someone=G23",
+"味|ミ|あじ|taste|意味[いみ]=meaning=N5; 味[あじ]=taste=N4; 趣味[しゅみ]=hobby=N4; 興味[きょうみ]=interest=N4; 味噌[みそ]=miso, bean paste=N4; 味噌汁[みそしる]=miso soup=G8; 三味線[しゃみせん]=shamisen=G9; 興味[きょうみ]がある=to be interested in=G12",
+"空|クウ|そら、あ(く)、す(く)、から|sky; empty|空[そら]=sky=N5; 空港[くうこう]=airport=N4; 空気[くうき]=air=N4; 空[あ]く=to become vacant=N4; 空[す]く=to become empty, to be less crowded=N4; お腹[なか]が空[す]く=to become hungry=G11; 空手[からて]=karate=G13",
+"身|シン|み|body; self|出身[しゅっしん]=hometown, coming from=G11; 刺身[さしみ]=sliced raw fish=G8"
+]
+},
+{
+"level": "N4",
+"start": 81,
+"rows": [
+"運|ウン|はこ(ぶ)|carry; luck|運[はこ]ぶ=to carry=N4; 運転[うんてん]=driving=N4; 運動[うんどう]=exercise=N4; 運転手[うんてんしゅ]=driver=N4",
+"帰|キ|かえ(る)|return|帰[かえ]る=to return, to go home=N5; 帰[かえ]り=the way back=N4",
+"集|シュウ|あつ(める)|gather|集[あつ]める=to collect=N4; 集[あつ]まる=to gather=N4; 募集[ぼしゅう]=recruitment=G13",
+"急|キュウ|いそ(ぐ)|hurry; sudden|急[いそ]ぐ=to hurry=N4; 急行[きゅうこう]=express train=N4; 特急[とっきゅう]=limited express=N4; 急[きゅう]=urgent, sudden, steep=N4; 急[きゅう]に=suddenly=G14",
+"足|ソク|あし、た(りる)|foot; suffice|足[あし]=foot, leg=N5; 足[た]りる=to be enough=N4; 足[た]す=to add=N4",
+"売|バイ|う(る)|sell|売[う]る=to sell=N5; 売[う]り場[ば]=sales counter=N4; 売店[ばいてん]=shop, kiosk=G10; 券売機[けんばいき]=ticket vending machine=G10; きっぷ売[う]り場[ば]=ticket sales area=G10",
+"医|イ|—|medicine; doctor|医者[いしゃ]=doctor=N5; 歯医者[はいしゃ]=dentist=N4; 医学[いがく]=medical science=N4; 内科医[ないかい]=internal medicine doctor=G12; 外科医[げかい]=surgeon=G12; 眼科医[がんかい]=eye doctor=G12; 皮膚科医[ひふかい]=dermatologist=G12; 整形外科医[せいけいげかい]=orthopedic surgeon=G12; 産婦人科医[さんふじんかい]=obstetrician-gynecologist=G12; 耳鼻咽喉科医[じびいんこうかい]=ENT doctor=G12",
+"工|コウ、ク|—|craft; construction|工場[こうじょう]=factory=N4; 工業[こうぎょう]=industry=N4; 工学[こうがく]=engineering=G1",
+"文|ブン、モン|—|sentence; writing|作文[さくぶん]=essay=N5; 文章[ぶんしょう]=sentence, text=N5; 文法[ぶんぽう]=grammar=N4; 文化[ぶんか]=culture=N4; 文学[ぶんがく]=literature=N4; 注文[ちゅうもん]=order=G18; 文楽[ぶんらく]=puppet theater=G9; 文句[もんく]=complaint=G21; 文句[もんく]を言[い]う=to complain=G21",
+"院|イン|—|institution|病院[びょういん]=hospital=N5; 入院[にゅういん]=hospitalization=N4; 退院[たいいん]=leaving hospital=N4; 大学院[だいがくいん]=graduate school=G16; 美容院[びよういん]=beauty salon=G10; 大学院生[だいがくいんせい]=graduate student=G1"
+]
+},
+{
+"level": "N4",
+"start": 91,
+"rows": [
+"図|ズ、ト|はか(る)|drawing; plan|地図[ちず]=map=N5; 図書館[としょかん]=library=N5",
+"店|テン|みせ|shop|店[みせ]=shop=N5; 喫茶店[きっさてん]=coffee shop=N5; 店員[てんいん]=shop clerk=N4; 支店[してん]=branch office=G20; 売店[ばいてん]=shop, kiosk=G10",
+"肉|ニク|—|meat|肉[にく]=meat=N5; 牛肉[ぎゅうにく]=beef=N5; 豚肉[ぶたにく]=pork=N5; 鶏肉[とりにく]=chicken=N5",
+"茶|チャ、サ|—|tea|お茶[ちゃ]=tea=N5; 紅茶[こうちゃ]=black tea=N5; 喫茶店[きっさてん]=coffee shop=N5; 茶色[ちゃいろ]=brown=N5; 茶碗[ちゃわん]=rice bowl=N5; 茶道[さどう]=tea ceremony=G9; 茶色[ちゃいろ]い=brown=G9",
+"計|ケイ|はか(る)|measure; plan|時計[とけい]=clock, watch=N5; 計画[けいかく]=plan=N4; 体温計[たいおんけい]=thermometer=G12; 計画[けいかく]を立[た]てる=to make a plan=G22",
+"転|テン|ころ(ぶ)|turn; roll|自転車[じてんしゃ]=bicycle=N5; 運転[うんてん]=driving=N4; 運転手[うんてんしゅ]=driver=N4; 転[ころ]ぶ=to fall down=G18; 回転寿司[かいてんずし]=conveyor-belt sushi=G18",
+"銀|ギン|—|silver|銀行[ぎんこう]=bank=N5; 銀色[ぎんいろ]=silver (color)=G9",
+"館|カン|—|large building|図書館[としょかん]=library=N5; 映画館[えいがかん]=movie theater=N5; 大使館[たいしかん]=embassy=N5; 美術館[びじゅつかん]=art museum=N4; 旅館[りょかん]=Japanese-style inn=N4",
+"魚|ギョ|さかな、うお|fish|魚[さかな]=fish=N5; 焼[や]き魚[ざかな]=grilled fish=G8",
+"勉|ベン|—|effort|勉強[べんきょう]=study=N5"
+]
+},
+{
+"level": "N4",
+"start": 101,
+"rows": [
+"映|エイ|うつ(る)|reflect; project|映画[えいが]=movie=N5; 映画館[えいがかん]=movie theater=N5",
+"昼|チュウ|ひる|daytime; noon|昼[ひる]=noon, daytime=N5; 昼[ひる]ご飯[はん]=lunch=N5; 昼休[ひるやす]み=lunch break=N4; 昼間[ひるま]=daytime, during the day=N4; 昼寝[ひるね]=nap=G21",
+"曜|ヨウ|—|day of the week|日曜日[にちようび]=Sunday=N5; 月曜日[げつようび]=Monday=N5; 土曜日[どようび]=Saturday=N5; 木曜日[もくようび]=Thursday=N5; 水曜日[すいようび]=Wednesday=N5; 火曜日[かようび]=Tuesday=N5; 金曜日[きんようび]=Friday=N5; 何曜日[なんようび]=what day of the week=",
+"朝|チョウ|あさ|morning|朝[あさ]=morning=N5; 今朝[けさ]=this morning=N5; 毎朝[まいあさ]=every morning=N5; 朝[あさ]ご飯[はん]=breakfast=N5; 朝寝坊[あさねぼう]=oversleeping=G16; 朝食付[ちょうしょくつ]き=with breakfast=G15",
+"起|キ|お(きる)|rise; wake|起[お]きる=to get up=N5; 起[お]こす=to wake (someone) up=N4",
+"週|シュウ|—|week|今週[こんしゅう]=this week=N5; 来週[らいしゅう]=next week=N5; 先週[せんしゅう]=last week=N5; 毎週[まいしゅう]=every week=N5; 〜週間[しゅうかん]=... weeks=N5; 再来週[さらいしゅう]=the week after next=N4; 週末[しゅうまつ]=weekend=G3; 二週間前[にしゅうかんまえ]=two weeks ago=G4",
+"飯|ハン|めし|cooked rice; meal|ご飯[はん]=rice, meal=N5; 朝[あさ]ご飯[はん]=breakfast=N5; 晩[ばん]ご飯[はん]=dinner=N5; 夕飯[ゆうはん]=dinner=N5; 昼[ひる]ご飯[はん]=lunch=N5",
+"飲|イン|の(む)|drink|飲[の]む=to drink=N5; 飲[の]み物[もの]=a drink=N5; 薬[くすり]を飲[の]む=to take medicine=G9",
+"公|コウ|おおやけ|public|公園[こうえん]=park=N5; 公務員[こうむいん]=civil servant=N4",
+"写|シャ|うつ(す)|copy; photograph|写真[しゃしん]=photograph=N5; 写[うつ]す=to copy=N4"
+]
+},
+{
+"level": "N4",
+"start": 111,
+"rows": [
+"去|キョ、コ|さ(る)|leave; past|去年[きょねん]=last year=N5",
+"屋|オク|や|shop; roof|部屋[へや]=room=N5; 〜屋[や]=... shop=N5; 八百屋[やおや]=greengrocer=N5; 屋上[おくじょう]=rooftop=N4; 床屋[とこや]=barber's (shop)=N4; 本屋[ほんや]=bookstore=G4; 恥[は]ずかしがり屋[や]=shy person=G19",
+"建|ケン|た(てる)|build|建物[たてもの]=building=N5; 建[た]てる=to build=N4; 〜建[だ]て=...-story (building)=N4",
+"春|シュン|はる|spring|春[はる]=spring=N5; 春休[はるやす]み=spring break=",
+"犬|ケン|いぬ|dog|犬[いぬ]=dog=N5",
+"町|チョウ|まち|town|町[まち]=town=N5; 〜町[ちょう]=the town of ...=N4",
+"病|ビョウ|やまい|illness|病気[びょうき]=illness=N5; 病院[びょういん]=hospital=N5",
+"秋|シュウ|あき|autumn|秋[あき]=fall, autumn=N5",
+"花|カ|はな|flower|花[はな]=flower=N5; 花瓶[かびん]=(flower) vase=N5; 花見[はなみ]=flower viewing=N4; 生[い]け花[ばな]=flower arrangement=G9",
+"買|バイ|か(う)|buy|買[か]う=to buy=N5; 買[か]い物[もの]=shopping=N5"
+]
+},
+{
+"level": "N4",
+"start": 121,
+"rows": [
+"古|コ|ふる(い)|old|古[ふる]い=old (things)=N5",
+"旅|リョ|たび|travel|旅行[りょこう]=travel=N5; 旅館[りょかん]=Japanese-style inn=N4; 海外旅行[かいがいりょこう]=overseas trip=G23; 旅行会社[りょこうがいしゃ]=travel agency=G17",
+"借|シャク|か(りる)|borrow|借[か]りる=to borrow=N5",
+"夜|ヤ|よる、よ|night|夜[よる]=night=N5; 昨夜[ゆうべ]=last night=N5; 今夜[こんや]=tonight=N4; 徹夜[てつや]=staying up all night=G22",
+"字|ジ|—|character; letter|漢字[かんじ]=kanji=N5; 字引[じびき]=dictionary=N5; 字[じ]=letter, character=N4",
+"漢|カン|—|China; Han|漢字[かんじ]=kanji=N5; 痴漢[ちかん]=groper=G21",
+"風|フウ、フ|かぜ|wind; style|風[かぜ]=wind=N5; 風邪[かぜ]=a cold=N5; お風呂[ふろ]=bath=N5; 台風[たいふう]=typhoon=N4; お風呂[ふろ]に入[はい]る=to take a bath=G6; 風邪[かぜ]をひく=to catch a cold=G12; 風[かぜ]が吹[ふ]く=the wind blows=G22",
+"住|ジュウ|す(む)|live; reside|住[す]む=to live=N5; 住所[じゅうしょ]=address=N4",
+"兄|キョウ、ケイ|あに|older brother|兄[あに]=my older brother=N5; お兄[にい]さん=older brother=N5; 兄弟[きょうだい]=brothers and sisters=N5",
+"堂|ドウ|—|hall|食堂[しょくどう]=cafeteria=N5; 講堂[こうどう]=auditorium=N4"
+]
+},
+{
+"level": "N4",
+"start": 131,
+"rows": [
+"妹|マイ|いもうと|younger sister|妹[いもうと]=younger sister=N5",
+"姉|シ|あね|older sister|姉[あね]=my older sister=N5; お姉[ねえ]さん=older sister=N5",
+"弟|ダイ、デ|おとうと|younger brother|弟[おとうと]=younger brother=N5; 兄弟[きょうだい]=brothers and sisters=N5",
+"族|ゾク|—|family; tribe|家族[かぞく]=family=N5",
+"歌|カ|うた、うた(う)|song; sing|歌[うた]=song=N5; 歌[うた]う=to sing=N5; 歌手[かしゅ]=singer=G11; 歌舞伎[かぶき]=kabuki=G9",
+"冬|トウ|ふゆ|winter|冬[ふゆ]=winter=N5; 冬休[ふゆやす]み=winter break=",
+"夏|カ|なつ|summer|夏[なつ]=summer=N5; 夏休[なつやす]み=summer vacation=N5",
+"料|リョウ|—|fee; materials|料理[りょうり]=cooking=N5; 食料品[しょくりょうひん]=groceries=N4; 給料[きゅうりょう]=salary=G17; 授業料[じゅぎょうりょう]=tuition=G21; 手数料[てすうりょう]=service fee=G13",
+"有|ユウ|あ(る)|have; exist|有名[ゆうめい]=famous=N5; 有名人[ゆうめいじん]=celebrity=G10",
+"牛|ギュウ|うし|cow|牛乳[ぎゅうにゅう]=milk=N5; 牛肉[ぎゅうにく]=beef=N5; 牛丼[ぎゅうどん]=beef rice bowl=G8; 牛[うし]=cow="
+]
+},
+{
+"level": "N4",
+"start": 141,
+"rows": [
+"歩|ホ|ある(く)|walk|歩[ある]く=to walk=N5; 散歩[さんぽ]=a walk=N5; 歩[ある]いて=on foot=G10",
+"紙|シ|かみ|paper|紙[かみ]=paper=N5; 手紙[てがみ]=letter=N5",
+"色|ショク、シキ|いろ|color|色[いろ]=color=N5; 黄色[きいろ]い=yellow=N5; 茶色[ちゃいろ]=brown=N5; 色々[いろいろ]=various=N5; 黄色[きいろ]=yellow=N5; 景色[けしき]=scenery=N4; 水色[みずいろ]=light blue=G9; 灰色[はいいろ]=gray=G9; 紺色[こんいろ]=navy blue=G9; 金色[きんいろ]=gold=G9; 銀色[ぎんいろ]=silver (color)=G9; 茶色[ちゃいろ]い=brown=G9",
+"試|シ|ため(す)|try; test|試験[しけん]=exam=N4; 試合[しあい]=match, game=N4; 期末試験[きまつしけん]=final exam=G16",
+"赤|セキ|あか(い)|red|赤[あか]い=red=N5; 赤[あか]=red=N5; 赤[あか]ちゃん=baby=N4; 赤[あか]ん坊[ぼう]=baby=N4",
+"青|セイ|あお(い)|blue|青[あお]い=blue=N5; 青[あお]=blue (noun)=N5",
+"験|ケン|—|test; effect|試験[しけん]=exam=N4; 経験[けいけん]=experience=N4; 期末試験[きまつしけん]=final exam=G16",
+"黒|コク|くろ(い)|black|黒[くろ]い=black=N5; 黒[くろ]=black (noun)=N5",
+"京|キョウ|—|capital|東京[とうきょう]=Tokyo=; 京都[きょうと]=Kyoto=; 東京都[とうきょうと]=Tokyo Metropolis=",
+"注|チュウ|そそ(ぐ)|pour; attention|注意[ちゅうい]=caution=N4; 注射[ちゅうしゃ]=injection=N4; 注文[ちゅうもん]=order=G18"
+]
+},
+{
+"level": "N4",
+"start": 151,
+"rows": [
+"特|トク|—|special|特[とく]に=especially=N4; 特別[とくべつ]=special=N4; 特急[とっきゅう]=limited express=N4",
+"習|シュウ|なら(う)|learn|習[なら]う=to learn=N5; 練習[れんしゅう]=practice=N5; 習慣[しゅうかん]=habit=N4; 予習[よしゅう]=preparing for a lesson=N4; 復習[ふくしゅう]=review=N4",
+"駅|エキ|—|station|駅[えき]=station=N5; 駅員[えきいん]さん=station attendant=G16",
+"研|ケン|と(ぐ)|polish; research|研究[けんきゅう]=research=N4; 研究室[けんきゅうしつ]=laboratory=N4; 研究者[けんきゅうしゃ]=researcher=G11",
+"究|キュウ|きわ(める)|investigate|研究[けんきゅう]=research=N4; 研究室[けんきゅうしつ]=laboratory=N4; 研究者[けんきゅうしゃ]=researcher=G11",
+"答|トウ|こた(える)|answer|答[こた]える=to answer=N5; 答[こた]え=answer=N4",
+"質|シツ|—|quality; matter|質問[しつもん]=question=N5; 抗生物質[こうせいぶっしつ]=antibiotic=G12",
+"走|ソウ|はし(る)|run|走[はし]る=to run=N5",
+"広|コウ|ひろ(い)|wide|広[ひろ]い=wide, spacious=N5; 背広[せびろ]=men's suit=N5; 広告[こうこく]=advertisement=G13",
+"服|フク|—|clothes|服[ふく]=clothes=N5; 洋服[ようふく]=Western clothes=N5"
+]
+},
+{
+"level": "N4",
+"start": 161,
+"rows": [
+"台|ダイ、タイ|—|stand; counter for machines|〜台[だい]=counter for machines, vehicles=N5; 台所[だいどころ]=kitchen=N5; 台風[たいふう]=typhoon=N4",
+"品|ヒン|しな|goods|品物[しなもの]=goods=N4; 食料品[しょくりょうひん]=groceries=N4; 化粧品[けしょうひん]=cosmetics=G14; 返品[へんぴん]=returned goods=G20",
+"夕|セキ|ゆう|evening|夕方[ゆうがた]=evening=N5; 夕飯[ゆうはん]=dinner=N5; 夕食[ゆうしょく]=dinner=G23; 七夕[たなばた]=Tanabata=G14",
+"送|ソウ|おく(る)|send|送[おく]る=to send, to see off=N4; 放送[ほうそう]=broadcast=N4",
+"室|シツ|—|room|教室[きょうしつ]=classroom=N5; 会議室[かいぎしつ]=meeting room=N4; 研究室[けんきゅうしつ]=laboratory=N4",
+"貸|タイ|か(す)|lend|貸[か]す=to lend=N5",
+"英|エイ|—|England; excellent|英語[えいご]=English=N5; 英会話[えいかいわ]=English conversation=G22",
+"可|カ|—|possible; approve|可愛[かわい]い=cute=N5; 可能[かのう]=possible=",
+"鳥|チョウ|とり|bird|鳥[とり]=bird=N5; 小鳥[ことり]=small bird=N4",
+"洋|ヨウ|—|ocean; Western|洋服[ようふく]=Western clothes=N5; 西洋[せいよう]=the West=N4"
+]
+},
+{
+"level": "N4",
+"start": 171,
+"rows": [
+"森|シン|もり|forest|森[もり]=forest=N4",
+"村|ソン|むら|village|村[むら]=village=N5",
+"林|リン|はやし|grove|林[はやし]=grove, woods=N4",
+"光|コウ|ひかり、ひか(る)|light|光[ひかり]=light=N4; 光[ひか]る=to shine=N4; 観光[かんこう]=sightseeing=G15",
+"合|ゴウ|あ(う)|fit; join|試合[しあい]=match, game=N4; 場合[ばあい]=case, situation=N4; 間[ま]に合[あ]う=to be in time=N4; 都合[つごう]=convenience=N4; 具合[ぐあい]=condition=N4; 割合[わりあい]=rate, ratio, percentage=N4; 合[あ]う=to fit, to match=N4; 似合[にあ]う=to look good on=G14; 付[つ]き合[あ]う=to date, to keep company=G15; 都合[つごう]が悪[わる]い=inconvenient, bad timing=G17; 知[し]り合[あ]う=to get acquainted=G19",
+"声|セイ|こえ|voice|声[こえ]=voice=N5",
+"市|シ|いち|city; market|市[し]=city=N4; 市民[しみん]=citizen=N4",
+"弱|ジャク|よわ(い)|weak|弱[よわ]い=weak=N5",
+"池|チ|いけ|pond|池[いけ]=pond=N5; 電池[でんち]=battery=G15",
+"首|シュ|くび|neck|首[くび]=neck=N4; 首相[しゅしょう]=prime minister=G17"
+]
+},
+{
+"level": "N4",
+"start": 181,
+"rows": [
+"頭|トウ、ズ|あたま|head|頭[あたま]=head=N5; 頭[あたま]がいい=smart=G7",
+"番|バン|—|number; turn|一番[いちばん]=best, most=N5; 番号[ばんごう]=number=N5; 〜番[ばん]=number ...=N5; 交番[こうばん]=police box=N5; 番組[ばんぐみ]=TV program=N4; 留守番[るすばん]=looking after the house=G23; 〜番線[ばんせん]=track number ...=G10; 暗証番号[あんしょうばんごう]=PIN=G13",
+"晴|セイ|は(れる)|clear up|晴[は]れ=sunny weather=N5; 晴[は]れる=to become sunny=N5; 素晴[すば]らしい=wonderful, terrific=N4",
+"区|ク|—|ward; district|区[く]=ward (of a city)=N4",
+"県|ケン|—|prefecture|県[けん]=prefecture=",
+"軽|ケイ|かる(い)|light (weight)|軽[かる]い=light=N5",
+"暑|ショ|あつ(い)|hot (weather)|暑[あつ]い=hot (weather)=N5",
+"所|ショ|ところ|place|所[ところ]=place=N5; 台所[だいどころ]=kitchen=N5; 場所[ばしょ]=place=N4; 住所[じゅうしょ]=address=N4; 近所[きんじょ]=neighborhood=N4; 事務所[じむしょ]=office=N4",
+"乗|ジョウ|の(る)|ride|乗[の]る=to ride=N5; 乗[の]り換[か]える=to transfer=N4; 乗[の]り物[もの]=vehicle=N4; 乗[の]り遅[おく]れる=to miss (a train, bus)=G16; 乗車券[じょうしゃけん]=basic-fare ticket=G10; 乗[の]り換[か]え=transfer=G10",
+"短|タン|みじか(い)|short|短[みじか]い=short=N5"
+]
+},
+{
+"level": "N4",
+"start": 191,
+"rows": [
+"都|ト、ツ|みやこ|capital; metropolis|都合[つごう]=convenience=N4; 都[と]=metropolis=N4; 都合[つごう]が悪[わる]い=inconvenient, bad timing=G17; 京都[きょうと]=Kyoto=; 東京都[とうきょうと]=Tokyo Metropolis=",
+"薬|ヤク|くすり|medicine|薬[くすり]=medicine=N5; 薬[くすり]を飲[の]む=to take medicine=G9",
+"好|コウ|す(き)、この(む)|like|好[す]き=to like=N5; 大好[だいす]き=to love=N5; 格好[かっこう]=appearance, manner, shape=N4; お好[この]み焼[や]き=savory pancake=G8",
+"菜|サイ|な|vegetable; greens|野菜[やさい]=vegetable=N5",
+"産|サン|う(む)|produce; give birth|お土産[みやげ]=souvenir=N4; 産業[さんぎょう]=industry=N4; 生産[せいさん]=production=N4; 産婦人科医[さんふじんかい]=obstetrician-gynecologist=G12",
+"説|セツ|と(く)|explain; theory|説明[せつめい]=explanation=N4; 小説[しょうせつ]=novel=N4",
+"洗|セン|あら(う)|wash|洗[あら]う=to wash=N5; 洗濯[せんたく]=laundry=N5; お手洗[てあら]い=restroom=N5",
+"低|テイ|ひく(い)|low|低[ひく]い=low=N5; 背[せ]が低[ひく]い=short (stature)=G7",
+"便|ベン、ビン|たよ(り)|convenience; mail|便利[べんり]=convenient=N5; 郵便局[ゆうびんきょく]=post office=N5; 不便[ふべん]=inconvenient=N4",
+"民|ミン|たみ|people|市民[しみん]=citizen=N4; 国民[こくみん]=the people (of a nation)="
+]
+},
+{
+"level": "N3",
+"start": 1,
+"rows": [
+"雪|セツ|ゆき|snow|雪[ゆき]=snow=N5",
+"雲|ウン|くも|cloud|雲[くも]=cloud=N4",
+"顔|ガン|かお|face|顔[かお]=face=N5; 〜顔[かお]をする=to look ... (expression)=G23",
+"線|セン|—|line|線[せん]=line=N4; 新幹線[しんかんせん]=bullet train=G10; 〜番線[ばんせん]=track number ...=G10; 三味線[しゃみせん]=shamisen=G9",
+"遠|エン|とお(い)|far|遠[とお]い=far=N5; 遠慮[えんりょ]=holding back=N4; 遠[とお]く=far away, distant=N4",
+"曲|キョク|ま(がる)|bend; tune|曲[ま]がる=to turn=N5; 右[みぎ]に曲[ま]がる=to turn right=G6; 左[ひだり]に曲[ま]がる=to turn left=G6; 曲[きょく]=tune, song=",
+"寒|カン|さむ(い)|cold|寒[さむ]い=cold (weather)=N5",
+"酒|シュ|さけ|alcohol|お酒[さけ]=alcohol, sake=N5",
+"歯|シ|は|tooth|歯[は]=tooth=N5; 歯医者[はいしゃ]=dentist=N4; 虫歯[むしば]=cavity=",
+"鼻|ビ|はな|nose|鼻[はな]=nose=N5; 耳鼻咽喉科医[じびいんこうかい]=ENT doctor=G12; 鼻水[はなみず]=runny nose="
+]
+},
+{
+"level": "N3",
+"start": 11,
+"rows": [
+"返|ヘン|かえ(す)|return|返[かえ]す=to return (a thing)=N5; 返事[へんじ]=reply=N4; お返[かえ]し=return gift=G14; 返品[へんぴん]=returned goods=G20",
+"遊|ユウ|あそ(ぶ)|play|遊[あそ]ぶ=to play, to hang out=N5; 遊[あそ]び=play=N4",
+"練|レン|ね(る)|practice; knead|練習[れんしゅう]=practice=N5",
+"泳|エイ|およ(ぐ)|swim|泳[およ]ぐ=to swim=N5; 水泳[すいえい]=swimming=N4",
+"晩|バン|—|evening|今晩[こんばん]=tonight=N5; 毎晩[まいばん]=every night=N5; 晩[ばん]ご飯[はん]=dinner=N5; 晩[ばん]=evening=N5",
+"婚|コン|—|marriage|結婚[けっこん]=marriage=N5; 離婚[りこん]=divorce=G17; 結婚式[けっこんしき]=wedding=G15",
+"席|セキ|—|seat|席[せき]=seat=N4; 出席[しゅっせき]=attendance=N4; 指定席[していせき]=reserved seat=G10; 自由席[じゆうせき]=unreserved seat=G10"
+]
+}
+];
+
+const RUBY = /([一-鿿々A-Z0-9○×]+)\[([^\]]+)\]/g;
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const toRuby = s => esc(s).replace(RUBY, "<ruby>$1<rt>$2</rt></ruby>");
+const plainOf = s => s.replace(/\[[^\]]*\]/g, "");
+const kanaOf = s => s.replace(RUBY, "$2");
+const hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const $ = id => document.getElementById(id);
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const darkMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function applyTheme() {
+  const t = store.get("v09-theme");
+  if (t === "light" || t === "dark") root.dataset.theme = t; else delete root.dataset.theme;
+  const dark = t ? t === "dark" : !!(darkMq && darkMq.matches);
+  if (dark) root.dataset.dark = ""; else delete root.dataset.dark;
+}
+applyTheme();
+if (darkMq && darkMq.addEventListener) darkMq.addEventListener("change", applyTheme);
+$("theme").addEventListener("click", () => {
+  store.set("v09-theme", root.hasAttribute("data-dark") ? "light" : "dark");
+  applyTheme();
+});
+
+/* ---------- index of kanji and words ---------- */
+const KANJI = [];            // {k, on, kun, mean, level, num, group, words: [word index]}
+const WORDLIST = [];         // {jp, gloss, plain, kana, id, kanji: [kanji char]}
+const wordIndex = new Map(); // jp -> index in WORDLIST
+const kanjiIndex = new Map();// kanji char -> index in KANJI
+function wordFor(jp, gloss, k, tag) {
+  let i = wordIndex.get(jp);
+  if (i === undefined) {
+    i = WORDLIST.length;
+    const id = "w" + Array.from(jp).map(c => c.codePointAt(0).toString(16)).join("-");
+    WORDLIST.push({ i, jp, gloss, tag, plain: plainOf(jp), kana: kanaOf(jp), id, kanji: [] });
+    wordIndex.set(jp, i);
+  }
+  if (!WORDLIST[i].kanji.includes(k)) WORDLIST[i].kanji.push(k);
+  return i;
+}
+function tagHtml(tag) {
+  if (!tag) return "";
+  const cls = tag === "N5" ? "n5" : tag === "N4" ? "n4" : "gk";
+  const title = tag[0] === "G" ? ' title="Genki chapter ' + esc(tag.slice(1)) + '"' : ' title="JLPT ' + esc(tag) + '"';
+  return '<span class="tag ' + cls + '"' + title + '>' + esc(tag) + '</span>';
+}
+const NONE = "—";
+const splitR = s => (s && s !== NONE ? s.split("、") : []);
+
+const main = $("main");
+
+function rowHtml(line, num, g, gi) {
+  const [k, on, kun, mean, words] = line.split("|");
+  const ki = KANJI.length;
+  const entry = { k, on: splitR(on), kun: splitR(kun), mean, level: g.level, num, group: gi, words: [] };
+  KANJI.push(entry);
+  if (!kanjiIndex.has(k)) kanjiIndex.set(k, ki);
+  const read =
+    (entry.on.length ? '<span><span class="rl" title="on reading">音</span><span class="on">' + esc(entry.on.join("、")) + '</span></span>' : '') +
+    (entry.kun.length ? '<span><span class="rl" title="kun reading">訓</span><span class="kun">' + esc(entry.kun.join("、")) + '</span></span>' : '');
+  const wordHtml = words.split("; ").map(w => {
+    const [jp, gloss, tag] = w.split("=");
+    const wi = wordFor(jp, gloss, k, tag || "");
+    entry.words.push(wi);
+    return '<button type="button" class="wd" data-w="' + wi + '"><span class="w" lang="ja">' + toRuby(jp) +
+      '</span><span class="g">' + esc(gloss) + '</span><span class="tg">' + tagHtml(tag || "") +
+      '</span><span class="go" aria-hidden="true">›</span></button>';
+  }).join("");
+  return '<li tabindex="0" id="k-' + ki + '" data-ki="' + ki + '">' +
+    '<div class="ktile"><span class="k" lang="ja">' + esc(k) + '</span><span class="n">' + g.level + ' · ' + num + '</span></div>' +
+    '<div class="ebody"><div class="ehead">' +
+      '<span class="mean">' + esc(mean) + '</span>' +
+      '<span class="acts"><button type="button" class="mini" data-recall="k' + ki + '">Recall</button>' +
+      '<a class="ext" href="https://kanjikana.com/en/kanji/' + encodeURIComponent(k) +
+        '" target="_blank" rel="noopener" aria-label="Open this kanji on kanjikana">kanjikana ↗</a></span>' +
+    '</div><div class="read" lang="ja">' + read + '</div></div>' +
+    '<div class="words">' + wordHtml + '</div></li>';
+}
+
+GROUPS.forEach((g, gi) => {
+  const end = g.start + g.rows.length - 1;
+  g.name = g.level + " " + g.start + "–" + end;
+  const sec = document.createElement("section");
+  sec.id = g.level.toLowerCase() + "-" + g.start;
+  sec.innerHTML =
+    '<h2>' + g.name + ' <span class="count" lang="ja">' + g.rows.map(r => esc(r.split("|")[0])).join(" ") + '</span>' +
+    '<button type="button" class="btn" data-recall="g' + gi + '">Recall set</button></h2>' +
+    '<ol class="list">' + g.rows.map((r, i) => rowHtml(r, g.start + i, g, gi)).join("") + '</ol>';
+  main.appendChild(sec);
+  g.sec = sec;
+  g.end = end;
+});
+
+// Levels, each split into ranges of twenty (two sets of ten).
+const LEVELS = [];
+GROUPS.forEach(g => {
+  let lv = LEVELS.find(l => l.name === g.level);
+  if (!lv) { lv = { name: g.level, slug: g.level.toLowerCase(), count: 0, chunks: [] }; LEVELS.push(lv); }
+  lv.count += g.rows.length;
+  const last = lv.chunks[lv.chunks.length - 1];
+  if (last && last.groups.length < 2) { last.groups.push(g); last.end = g.end; }
+  else lv.chunks.push({ groups: [g], start: g.start, end: g.end });
+});
+const kanjiOf = gs => gs.flatMap(g => g.rows.map(r => r.split("|")[0]));
+const levelOf = name => LEVELS.find(l => l.name === name);
+function chunkOfKanji(ki) {
+  const e = KANJI[ki], lv = levelOf(e.level), g = GROUPS[e.group];
+  return { lv, chunk: lv.chunks.find(c => c.groups.includes(g)) };
+}
+function kanjiHref(ki) {
+  const { lv, chunk } = chunkOfKanji(ki);
+  return "#" + lv.slug + "/" + chunk.start + "/" + encodeURIComponent(KANJI[ki].k);
+}
+const wordHref = (wi, ki) => "#word/" + wi + (ki != null ? "/k" + ki : "");
+function sideFor(wi, prefer) {
+  const w = WORDLIST[wi];
+  if (prefer) for (const c of w.kanji) if (prefer.includes(c) && kanjiIndex.has(c)) return kanjiIndex.get(c);
+  return kanjiIndex.has(w.kanji[0]) ? kanjiIndex.get(w.kanji[0]) : null;
+}
+
+$("hnav").innerHTML = LEVELS.map(lv => '<a href="#' + lv.slug + '" data-lv="' + lv.slug + '">' + lv.name + '</a>').join("");
+$("levelcards").innerHTML = LEVELS.map(lv => {
+  const ks = kanjiOf(lv.chunks.flatMap(c => c.groups));
+  return '<div class="lvcard"><div class="lh"><a href="#' + lv.slug + '">' + lv.name + '</a><span>' + lv.count + ' kanji</span></div>' +
+    '<div class="sample" lang="ja">' + esc(ks.slice(0, 14).join("")) + '</div>' +
+    '<div class="rchips">' + lv.chunks.map(c => '<a href="#' + lv.slug + '/' + c.start + '">' + c.start + '–' + c.end + '</a>').join("") + '</div></div>';
+}).join("");
+$("tries").innerHTML = '<span>Try</span>' +
+  [["eat"], ["食", 1], ["たべる", 1], ["taberu"], ["train"], ["がっこう", 1], ["weather"], ["日本", 1]]
+    .map(([t, jp]) => '<a href="#search/' + encodeURIComponent(t) + '"' + (jp ? ' lang="ja"' : '') + '>' + esc(t) + '</a>').join("");
+
+/* ---------- search ---------- */
+// Romaji to hiragana, used only when the whole query converts cleanly.
+const ROMA = {
+  a:"あ",i:"い",u:"う",e:"え",o:"お",
+  ka:"か",ki:"き",ku:"く",ke:"け",ko:"こ",ga:"が",gi:"ぎ",gu:"ぐ",ge:"げ",go:"ご",
+  sa:"さ",si:"し",shi:"し",su:"す",se:"せ",so:"そ",za:"ざ",zi:"じ",ji:"じ",zu:"ず",ze:"ぜ",zo:"ぞ",
+  ta:"た",ti:"ち",chi:"ち",tu:"つ",tsu:"つ",te:"て",to:"と",da:"だ",di:"ぢ",du:"づ",de:"で",do:"ど",
+  na:"な",ni:"に",nu:"ぬ",ne:"ね",no:"の",ha:"は",hi:"ひ",fu:"ふ",hu:"ふ",he:"へ",ho:"ほ",
+  ba:"ば",bi:"び",bu:"ぶ",be:"べ",bo:"ぼ",pa:"ぱ",pi:"ぴ",pu:"ぷ",pe:"ぺ",po:"ぽ",
+  ma:"ま",mi:"み",mu:"む",me:"め",mo:"も",ya:"や",yu:"ゆ",yo:"よ",ra:"ら",ri:"り",ru:"る",re:"れ",ro:"ろ",
+  wa:"わ",wo:"を",nn:"ん","n'":"ん",
+  kya:"きゃ",kyu:"きゅ",kyo:"きょ",gya:"ぎゃ",gyu:"ぎゅ",gyo:"ぎょ",sha:"しゃ",shu:"しゅ",sho:"しょ",she:"しぇ",
+  sya:"しゃ",syu:"しゅ",syo:"しょ",ja:"じゃ",ju:"じゅ",jo:"じょ",je:"じぇ",jya:"じゃ",jyu:"じゅ",jyo:"じょ",
+  zya:"じゃ",zyu:"じゅ",zyo:"じょ",cha:"ちゃ",chu:"ちゅ",cho:"ちょ",che:"ちぇ",tya:"ちゃ",tyu:"ちゅ",tyo:"ちょ",
+  nya:"にゃ",nyu:"にゅ",nyo:"にょ",hya:"ひゃ",hyu:"ひゅ",hyo:"ひょ",bya:"びゃ",byu:"びゅ",byo:"びょ",
+  pya:"ぴゃ",pyu:"ぴゅ",pyo:"ぴょ",mya:"みゃ",myu:"みゅ",myo:"みょ",rya:"りゃ",ryu:"りゅ",ryo:"りょ",
+  fa:"ふぁ",fi:"ふぃ",fe:"ふぇ",fo:"ふぉ",ti_:"てぃ","-":"ー"
+};
+function toKana(s) {
+  let out = "", i = 0;
+  s = s.toLowerCase().replace(/\s+/g, "");
+  while (i < s.length) {
+    const c = s[i], n = s[i + 1];
+    if (c === n && /[bcdfghjkmprstwz]/.test(c)) { out += "っ"; i++; continue; }
+    if (c === "n" && (n === undefined || !/[aiueoy']/.test(n))) { out += "ん"; i += (n === "n" ? 2 : 1); continue; }
+    let hit = false;
+    for (let len = 3; len >= 1; len--) {
+      const part = s.substr(i, len);
+      if (ROMA[part]) { out += ROMA[part]; i += len; hit = true; break; }
+    }
+    if (!hit) return null;
+  }
+  return out;
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const HAS_KANJI = /[一-鿿々]/;
+const IS_KANA = /^[぀-ヿー〜～・]+$/;
+const IS_LATIN = /^[a-z0-9' \-().,]+$/i;
+
+// English: whole meaning > a word at the start of a meaning > any whole word > word start > substring.
+function enScore(text, q) {
+  const t = text.toLowerCase();
+  const pieces = t.split(/[;,]\s*/).map(p => p.replace(/\([^)]*\)/g, "").replace(/^\s*(to|a|an|the)\s+/, "").replace(/[~〜]/g, "").trim());
+  if (pieces.includes(q)) return 100;
+  const re = new RegExp("(^|[^a-z])" + reEsc(q) + "([^a-z]|$)");
+  if (pieces.some(p => p.startsWith(q + " "))) return 82;
+  if (re.test(t)) return 74;
+  if (new RegExp("(^|[^a-z])" + reEsc(q)).test(t)) return q.length >= 2 ? 56 : 0;
+  if (q.length >= 4 && t.includes(q)) return 24;
+  return 0;
+}
+function kanaScore(kana, kq, strong) {
+  const k = hira(kana).replace(/[〜～]/g, "");
+  if (!kq) return 0;
+  if (k === kq) return strong ? 100 : 96;
+  if (k.startsWith(kq)) return 78 - Math.min(10, k.length - kq.length);
+  if (kq.length >= 2 && k.includes(kq)) return 46;
+  return 0;
+}
+function readingHit(r, kq) {
+  if (!kq) return 0;
+  const full = hira(r).replace(/[()（）.\-]/g, ""), stem = hira(r).replace(/\(.*$/, "");
+  if (full === kq || stem === kq) return 92;
+  if (full.startsWith(kq)) return 62;
+  return 0;
+}
+function search(raw) {
+  const q = raw.trim().replace(/[〜～]/g, "").trim();
+  const res = { q, kanji: [], words: [], en: null, kana: null, jp: null };
+  if (!q) return res;
+  const lower = q.toLowerCase();
+  let kq = null, en = null, jp = null;
+  if (HAS_KANJI.test(q)) jp = q;
+  else if (IS_KANA.test(q)) kq = hira(q);
+  else if (IS_LATIN.test(q)) { en = lower; const k = /^[a-z'\-]+$/.test(lower) && lower.length >= 2 ? toKana(lower) : null; if (k) kq = k; }
+  else { jp = q; kq = hira(q); }
+  res.en = en; res.kana = kq; res.jp = jp;
+
+  const ks = [];
+  KANJI.forEach((e, ki) => {
+    let s = 0;
+    if (jp) { const p = jp.indexOf(e.k); if (p >= 0) s = (jp === e.k ? 120 : 100 - p); }
+    if (kq) {
+      e.on.concat(e.kun).forEach(r => { s = Math.max(s, readingHit(r, kq)); });
+    }
+    if (en) s = Math.max(s, enScore(e.mean, en) * (en.length < 3 ? 0.9 : 1));
+    if (s > 0) ks.push({ ki, s: s - e.num * 0.001 });
+  });
+  ks.sort((a, b) => b.s - a.s);
+  res.kanji = ks;
+
+  const ws = [];
+  WORDLIST.forEach((w, wi) => {
+    let s = 0;
+    if (jp) {
+      if (w.plain === jp) s = 120;
+      else if (w.plain.startsWith(jp)) s = 90;
+      else if (w.plain.includes(jp)) s = 70;
+      else if (hira(w.plain).includes(hira(jp))) s = 60;
+    }
+    if (kq) s = Math.max(s, kanaScore(w.kana, kq, !en), hira(w.plain).replace(/[〜～]/g, "") === kq ? 100 : 0);
+    if (kq && en) s *= 0.97;     // romaji: a little behind exact English hits
+    if (en) s = Math.max(s, enScore(w.gloss, en));
+    if (s > 0) {
+      const tagRank = w.tag === "N5" ? 0 : w.tag === "N4" ? 1 : 2;
+      ws.push({ wi, s: s - w.gloss.length * 0.04 - w.plain.length * 0.15 - tagRank * 0.6 });
+    }
+  });
+  ws.sort((a, b) => b.s - a.s);
+  res.words = ws;
+  return res;
+}
+// Wrap the best match of any needle in <mark>. norm must keep string length.
+function hl(text, needles, norm) {
+  const t = norm(text);
+  for (const n of needles) {
+    if (!n) continue;
+    let idx = -1;
+    if (/^[a-z]/.test(n)) {
+      const m = new RegExp("(^|[^a-z])" + reEsc(n)).exec(t);
+      if (m) idx = m.index + m[1].length;
+    }
+    if (idx < 0) idx = t.indexOf(n);
+    if (idx >= 0) return esc(text.slice(0, idx)) + "<mark>" + esc(text.slice(idx, idx + n.length)) + "</mark>" + esc(text.slice(idx + n.length));
+  }
+  return esc(text);
+}
+const lowerN = s => s.toLowerCase();
+const hiraN = s => hira(s);
+
+function kanjiResult(r, res, feat) {
+  const e = KANJI[r.ki];
+  const hit = res.jp && res.jp.includes(e.k);
+  const rd = [];
+  const mk = x => (readingHit(x, res.kana) ? "<mark>" + esc(x) + "</mark>" : esc(x));
+  if (e.on.length) rd.push(e.on.map(mk).join("、"));
+  if (e.kun.length) rd.push(e.kun.map(mk).join("、"));
+  const { lv, chunk } = chunkOfKanji(r.ki);
+  return '<a class="kr' + (feat ? ' feat' : '') + '" href="' + kanjiHref(r.ki) + '">' +
+    '<span class="c' + (hit ? ' hit' : '') + '" lang="ja">' + esc(e.k) + '</span>' +
+    '<span><span class="m" style="display:block">' + hl(e.mean, [res.en], lowerN) + '</span>' +
+    '<span class="r" style="display:block" lang="ja">' + rd.join('<span style="color:var(--faint)"> · </span>') + '</span>' +
+    '<span class="lv" style="display:block">' + e.level + ' · #' + e.num + ' · ' + e.words.length + ' words</span>' +
+    (feat ? '<span class="wl" style="display:block" lang="ja">' + e.words.slice(0, 8).map(j => '<span style="white-space:nowrap">' + esc(WORDLIST[j].plain) + '</span>').join("　") + (e.words.length > 8 ? " …" : "") + '</span>' : '') +
+    '</span>' + (feat ? '<span class="open">Open in ' + lv.name + ' ' + chunk.start + '–' + chunk.end + ' →</span>' : '') + '</a>';
+}
+function wordResult(r, res) {
+  const w = WORDLIST[r.wi];
+  const needles = [res.jp, res.kana].filter(Boolean);
+  const kanaLine = w.kana !== w.plain ? '<span class="kn" lang="ja">' + hl(w.kana, [res.kana, res.jp && hira(res.jp)], hiraN) + '</span>' : '';
+  return '<li><a class="wr" href="' + wordHref(r.wi, sideFor(r.wi, res.jp)) + '">' +
+    '<span class="jp"><span class="w" lang="ja">' + hl(w.plain, needles, hiraN) + '</span>' + kanaLine + '</span>' +
+    '<span class="g">' + hl(w.gloss, [res.en], lowerN) + '</span>' +
+    '<span class="meta">' + tagHtml(w.tag) + '<span class="ks" lang="ja">' + esc(w.kanji.slice().sort((x, y) => w.plain.indexOf(x) - w.plain.indexOf(y)).join("")) + '</span><span class="go" aria-hidden="true">›</span></span></a></li>';
+}
+
+const bigq = $("bigq"), results = $("results"), clearq = $("clearq");
+let shown = { k: 12, w: 40 };
+let lastQ = null;
+function renderSearch(raw, keepLimits) {
+  const q = raw.trim();
+  document.body.classList.toggle("hasq", !!q);
+  clearq.hidden = !raw;
+  if (!keepLimits && q !== lastQ) shown = { k: 12, w: 40 };
+  lastQ = q;
+  if (!q) { results.innerHTML = ""; return; }
+  const res = search(q);
+  const nk = res.kanji.length, nw = res.words.length;
+  if (!nk && !nw) {
+    results.innerHTML = '<div class="empty"><p>No kanji or words match <b>“' + esc(q) + '”</b>.</p>' +
+      '<p>Try a single kanji, the start of a reading in kana (<span lang="ja">たべ</span>) or romaji (<i>tabe</i>), or one English word.</p></div>';
+    return;
+  }
+  const counts = [];
+  if (nk) counts.push('<b>' + nk + '</b> kanji');
+  if (nw) counts.push('<b>' + nw + '</b> word' + (nw === 1 ? '' : 's'));
+  let html = '<p class="rsum">' + counts.join(" · ") +
+    (res.en && res.kana ? ' · also searched as <span lang="ja">' + esc(res.kana) + '</span>' : '') + '</p>';
+  if (nk) {
+    html += '<section class="rgroup"><h2>Kanji <span class="ct">' + nk + '</span></h2><div class="kres">' +
+      res.kanji.slice(0, shown.k).map((r, i) => kanjiResult(r, res, i === 0 && (nk === 1 || (r.s >= 99 && !(res.kanji[1] && res.kanji[1].s >= 99))))).join("") + '</div>' +
+      (nk > shown.k ? '<button type="button" class="more" data-more="k">Show all ' + nk + ' kanji</button>' : '') + '</section>';
+  }
+  if (nw) {
+    html += '<section class="rgroup"><h2>Words <span class="ct">' + nw + '</span></h2><ul class="wres">' +
+      res.words.slice(0, shown.w).map(r => wordResult(r, res)).join("") + '</ul>' +
+      (nw > shown.w ? '<button type="button" class="more" data-more="w">Show ' + Math.min(nw - shown.w, 100) + ' more words</button>' : '') + '</section>';
+  }
+  results.innerHTML = html;
+}
+results.addEventListener("click", e => {
+  const m = e.target.closest("[data-more]");
+  if (!m) return;
+  if (m.dataset.more === "k") shown.k = 1e4; else shown.w += 100;
+  renderSearch(bigq.value, true);
+});
+const searchUrl = q => (q.trim() ? "#search/" + encodeURIComponent(q.trim()) : location.pathname + location.search);
+bigq.addEventListener("input", () => {
+  const url = searchUrl(bigq.value);
+  if (curHead === "search") history.replaceState(null, "", url); else history.pushState(null, "", url);
+  curHead = bigq.value.trim() ? "search" : "";
+  renderSearch(bigq.value);
+  setTitle(bigq.value.trim() ? "“" + bigq.value.trim() + "”" : "");
+});
+clearq.addEventListener("click", () => { bigq.value = ""; bigq.dispatchEvent(new Event("input")); bigq.focus(); });
+
+/* header search: instant dropdown */
+const qsin = $("qsin"), drop = $("drop");
+function renderDrop() {
+  const q = qsin.value.trim();
+  if (!q) { drop.hidden = true; return; }
+  const res = search(q);
+  let html = "";
+  if (res.kanji.length) html += '<h4>Kanji</h4><div class="dk">' + res.kanji.slice(0, 5).map(r => {
+    const e = KANJI[r.ki];
+    return '<a href="' + kanjiHref(r.ki) + '"><span class="c" lang="ja">' + esc(e.k) + '</span><span class="m">' + hl(e.mean, [res.en], lowerN) + '</span></a>';
+  }).join("") + '</div>';
+  if (res.words.length) html += '<h4>Words</h4><div class="dw">' + res.words.slice(0, 7).map(r => {
+    const w = WORDLIST[r.wi];
+    return '<a href="' + wordHref(r.wi, sideFor(r.wi, res.jp)) + '"><span class="j" lang="ja">' + hl(w.plain, [res.jp, res.kana].filter(Boolean), hiraN) +
+      (w.kana !== w.plain ? '<small>' + hl(w.kana, [res.kana], hiraN) + '</small>' : '') + '</span><span class="e">' + hl(w.gloss, [res.en], lowerN) + '</span></a>';
+  }).join("") + '</div>';
+  html += html ? '<a class="all" href="#search/' + encodeURIComponent(q) + '">All ' + (res.kanji.length + res.words.length) + ' results for “' + esc(q) + '” →</a>'
+               : '<div class="none">Nothing matches “' + esc(q) + '”.</div>';
+  drop.innerHTML = html;
+  drop.hidden = false;
+}
+function closeDrop() { drop.hidden = true; }
+qsin.addEventListener("input", renderDrop);
+qsin.addEventListener("focus", renderDrop);
+qsin.addEventListener("keydown", e => {
+  if (e.key === "Enter" && qsin.value.trim()) { e.preventDefault(); location.hash = "#search/" + encodeURIComponent(qsin.value.trim()); }
+  else if (e.key === "Escape") { closeDrop(); qsin.blur(); }
+  else if (e.key === "ArrowDown") { const a = drop.querySelector("a"); if (a) { e.preventDefault(); a.focus(); } }
+});
+drop.addEventListener("keydown", e => {
+  const as = Array.from(drop.querySelectorAll("a")), i = as.indexOf(document.activeElement);
+  if (e.key === "ArrowDown" && i < as.length - 1) { e.preventDefault(); as[i + 1].focus(); }
+  if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? as[i - 1] : qsin).focus(); }
+  if (e.key === "Escape") { closeDrop(); qsin.focus(); }
+});
+drop.addEventListener("click", e => { if (e.target.closest("a")) { closeDrop(); qsin.value = ""; qsin.blur(); } });
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#qs")) closeDrop(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !e.target.closest("input, textarea")) {
+    e.preventDefault();
+    (document.body.dataset.page === "home" ? bigq : qsin).focus();
+  }
+});
+
+/* ---------- study modes and shuffle (range page) ---------- */
+const HINTS = {
+  english: "Only the English is shown. Tap an entry to see the kanji and its words.",
+  kanji: "Readings and English are hidden. Tap an entry to check it, then a word to open its sentences.",
+  reading: "English is hidden. Tap an entry to check it, then a word to open its sentences.",
+  all: ""
+};
+const hint = $("hint");
+function syncHint() { hint.parentElement.hidden = !hint.textContent && $("order-note").hidden; }
+const modeButtons = Array.from(document.querySelectorAll(".seg button"));
+function setMode(mode) {
+  document.body.dataset.mode = mode;
+  modeButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  hint.textContent = HINTS[mode];
+  syncHint();
+  document.querySelectorAll("li.reveal").forEach(li => li.classList.remove("reveal"));
+  store.set("genki-kanji-mode", mode);
+}
+modeButtons.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+function toggleRow(li) {
+  if (document.body.dataset.mode === "all") return;
+  li.classList.toggle("reveal");
+}
+main.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const rb = e.target.closest("[data-recall]");
+  if (rb) { location.hash = "#recall/" + rb.dataset.recall; return; }
+  const li = e.target.closest("ol.list > li");
+  const wd = e.target.closest(".wd");
+  if (wd) {
+    if (document.body.dataset.mode !== "all" && li && !li.classList.contains("reveal")) { li.classList.add("reveal"); return; }
+    location.hash = wordHref(Number(wd.dataset.w), li ? Number(li.dataset.ki) : null);
+    return;
+  }
+  if (li) toggleRow(li);
+});
+main.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  if (e.target.closest("a, button")) return;
+  const li = e.target.closest("ol.list > li");
+  if (li) { e.preventDefault(); toggleRow(li); }
+});
+const lists = Array.from(document.querySelectorAll("ol.list")).map(ol => ({ ol, original: Array.from(ol.children) }));
+const orderNote = $("order-note");
+$("shuffle").addEventListener("click", () => {
+  lists.forEach(({ ol, original }) => shuffled(original).forEach(li => ol.appendChild(li)));
+  orderNote.hidden = false; syncHint();
+});
+$("unshuffle").addEventListener("click", () => {
+  lists.forEach(({ ol, original }) => original.forEach(li => ol.appendChild(li)));
+  orderNote.hidden = true; syncHint();
+});
+const savedMode = store.get("genki-kanji-mode");
+setMode(HINTS.hasOwnProperty(savedMode) ? savedMode : "all");
+
+/* ---------- credit ---------- */
+function credit() {
+  const el = $("credit");
+  if (!el) return;
+  const link = (text, href) => '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>';
+  el.innerHTML =
+    'This content was created with the assistance of AI and may contain mistakes. The example sentences, translations and grammar notes were written and reviewed by multiple Claude models.' +
+    ' The audio was generated with ' + link('Kokoro-82M', 'https://huggingface.co/hexgrad/Kokoro-82M') + ' (Apache 2.0).' +
+    ' The JLPT N5 and N4 word lists come from ' + link('open-anki-jlpt-decks', 'https://github.com/jamsinclair/open-anki-jlpt-decks') + ' (MIT).' +
+    ' I hope you find this page useful and good luck on your studies!';
+}
+
+/* ---------- platform voice (only where the host offers one) ---------- */
+function cap(name) {
+  try {
+    if (window.claude && typeof window.claude.use === "function") {
+      return Promise.resolve(window.claude.use(name)).catch(() => null);
+    }
+  } catch (e) {}
+  return Promise.resolve(null);
+}
+const timeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(undefined), ms))]);
+
+/* ---------- audio: recordings where they exist, the platform voice otherwise ---------- */
+const view = $("wbody");     // the word page body; carries has-tts / no-voice / no-furi / show-en
+let viewToken = 0;
+const BATCH = 50;
+const RATES = [0.7, 0.85, 1, 1.2];
+let rate = Number(store.get("genki-kanji-rate"));
+if (!RATES.includes(rate)) rate = 1;
+let tts = null, ttsHooked = false, ttsChecked = false;
+let recorded = null, recordedChecked = false;
+let recordedPromise = null;
+let useFiles = false;
+let playing = null;
+let playingLine = -1;
+let queue = [];
+let current = null;
+const player = new Audio();
+const pad = (n, w) => String(n).padStart(w, "0");
+const clipUrl = (w, n) => "audio/" + pad(Math.floor(w.i / BATCH), 2) + "/" + pad(w.i, 4) + "-" + pad(n, 2) + ".mp3";
+
+function loadRecorded() {
+  if (!recordedPromise) {
+    recordedPromise = fetch("audio/manifest.json")
+      .then(r => (r.ok ? r.json() : null))
+      .then(m => { recorded = m && Array.isArray(m.words) && m.words.length ? new Set(m.words) : null; })
+      .catch(() => { recorded = null; })
+      .then(() => { recordedChecked = true; credit(); });
+  }
+  return recordedPromise;
+}
+function audioNote(text) { const el = $("anote"); if (el) el.textContent = text; }
+function paintAudio() {
+  view.querySelectorAll(".play").forEach(b => {
+    const key = b.dataset.play;
+    const on = playing !== null && (String(playing) === key || (playing === "all" && String(playingLine) === key));
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "■" : "▶";
+  });
+  view.querySelectorAll("ol.slist > li").forEach((li, i) => {
+    li.classList.toggle("now", playing === "all" ? playingLine === i : playing === i);
+  });
+  const all = $("playall");
+  if (all) {
+    all.textContent = playing === "all" ? "■ Stop" : "▶ Play all";
+    all.setAttribute("aria-pressed", String(playing === "all"));
+  }
+}
+function refreshAudio() {
+  useFiles = !!(recorded && current && recorded.has(current.word.i));
+  const any = useFiles || !!tts;
+  view.classList.toggle("has-tts", any);
+  view.classList.toggle("no-voice", !tts);
+  if (!any && recordedChecked && ttsChecked && current) audioNote("There is no audio for this word here yet.");
+  paintAudio();
+}
+async function readyTts() {
+  const t = await cap("tts");
+  ttsChecked = true;
+  if (t && !ttsHooked) {
+    ttsHooked = true;
+    tts = t;
+    try {
+      t.onState(e => {
+        if (e.state !== "idle" || e.reason === "replaced") return;
+        if (useFiles && playing !== "head") return;
+        playing = null; playingLine = -1; paintAudio();
+        if (e.reason === "not_granted" || e.reason === "unavailable") voiceOff();
+      });
+      t.onLine(e => {
+        if (playing !== "all" || useFiles) return;
+        playingLine = Number(e.id); paintAudio();
+      });
+      if (t.setRate) Promise.resolve(t.setRate(rate)).catch(() => {});
+    } catch (e) {}
+  }
+  return tts;
+}
+function voiceOff() {
+  tts = null;
+  refreshAudio();
+  if (!useFiles) audioNote("Audio is turned off or not available in this view.");
+}
+function speechFailed(e) {
+  const code = e && e.code;
+  if (code === "stopped") return;
+  playing = null; playingLine = -1; paintAudio();
+  if (code === "not_granted" || code === "unavailable") voiceOff();
+  else if (code === "rate_limited") audioNote("Audio limit reached for now. Try again in a little while.");
+  else if (code === "no_gesture") audioNote("Tap play again in a few seconds.");
+  else if (code === "busy") audioNote("Audio is busy right now. Try again in a moment.");
+  else audioNote("The audio didn't play. Try again.");
+}
+function stopSpeech() {
+  playing = null; playingLine = -1; queue = [];
+  player.pause();
+  if (tts) { try { Promise.resolve(tts.stop()).catch(() => {}); } catch (e) {} }
+}
+function speak(key, what) {
+  if (!tts) return;
+  audioNote("");
+  if (playing !== null && String(playing) === String(key)) { stopSpeech(); paintAudio(); return; }
+  player.pause(); queue = [];
+  playing = key; playingLine = -1; paintAudio();
+  try { Promise.resolve(tts.speak(what, { rate, language: "ja" })).catch(speechFailed); } catch (e) { speechFailed(e); }
+}
+function playClip(i) {
+  player.src = clipUrl(current.word, i + 1);
+  player.playbackRate = rate;
+  const p = player.play();
+  if (p && p.catch) p.catch(() => {});
+}
+function playNext() { playingLine = queue.shift(); paintAudio(); playClip(playingLine); }
+player.addEventListener("ended", () => {
+  if (playing === "all" && queue.length) { playNext(); return; }
+  playing = null; playingLine = -1; paintAudio();
+});
+player.addEventListener("error", () => {
+  if (playing === null) return;
+  playing = null; playingLine = -1; queue = []; paintAudio();
+  audioNote("That recording didn't load.");
+});
+function playSentence(i) {
+  if (!current || !current.items[i]) return;
+  if (!useFiles) { speak(i, plainOf(current.items[i].jp)); return; }
+  audioNote("");
+  const same = playing === i;
+  stopSpeech();
+  if (!same) { playing = i; playClip(i); }
+  paintAudio();
+}
+function playAll() {
+  if (!current) return;
+  if (!useFiles) {
+    speak("all", current.items.map((x, i) => ({ text: plainOf(x.jp), id: String(i), language: "ja" })));
+    return;
+  }
+  audioNote("");
+  const same = playing === "all";
+  stopSpeech();
+  if (!same) { playing = "all"; queue = current.items.map((_, i) => i); playNext(); }
+  else paintAudio();
+}
+
+/* ---------- word page ---------- */
+// Sentences: s/00.json, s/01.json ... each {word id: [[Japanese, English, grammar note], ...]}.
+const batches = new Map();
+function loadBatch(b) {
+  if (!batches.has(b)) {
+    batches.set(b, fetch("s/" + pad(b, 2) + ".json")
+      .then(r => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then(d => { if (!d) batches.delete(b); return d; }));
+  }
+  return batches.get(b);
+}
+async function loadChecked(w) {
+  const data = await timeout(loadBatch(Math.floor(w.i / BATCH)), 12000);
+  const rows = data && data[w.id];
+  if (!Array.isArray(rows) || !rows.length) return null;
+  return rows.map(r => ({ jp: String(r[0]), en: String(r[1]), gr: String(r[2] || "") }));
+}
+function paintSentences(items) {
+  const ol = $("slist");
+  if (!ol) return;
+  ol.innerHTML = items.map((x, i) =>
+    '<li data-i="' + i + '">' +
+    '<button type="button" class="play audio" data-play="' + i + '" aria-label="Play sentence ' + (i + 1) + '" aria-pressed="false">▶</button>' +
+    '<button type="button" class="sbtn" aria-label="Show or hide the English and grammar note">' +
+      '<span class="sjp" lang="ja"><span class="sn">' + pad(i + 1, 2) + '</span>' + toRuby(x.jp) + '</span>' +
+      '<span class="sen">' + esc(x.en) + '</span>' +
+      (x.gr ? '<span class="sgr"><b>Grammar</b>' + esc(x.gr) + '</span>' : '') +
+    '</button></li>').join("");
+  paintAudio();
+}
+function sideHtml(wi, ki) {
+  const k = KANJI[ki];
+  const g = GROUPS[k.group];
+  const { lv, chunk } = chunkOfKanji(ki);
+  const others = KANJI.map((x, i) => [x, i]).filter(([x]) => x.group === k.group);
+  return '<aside class="wside" aria-label="Other words for this kanji">' +
+    '<div class="wsk"><span class="wsbig" lang="ja">' + esc(k.k) + '</span><span class="t"><b>' + esc(k.mean) + '</b>' +
+      '<a href="' + kanjiHref(ki) + '">' + esc(lv.name + ' ' + chunk.start + '–' + chunk.end) + ' · #' + k.num + '</a></span></div>' +
+    '<p class="wslabel">Words with ' + esc(k.k) + ' · ' + k.words.length + '</p>' +
+    '<ul class="wswords">' + k.words.map(j =>
+      '<li><a href="' + wordHref(j, ki) + '"' + (j === wi ? ' aria-current="true"' : '') + '>' +
+      '<span lang="ja">' + esc(WORDLIST[j].plain) + '</span><small>' + esc(WORDLIST[j].gloss) + '</small></a></li>').join("") +
+    '</ul>' +
+    '<p class="wslabel">Kanji in ' + esc(g.name) + '</p>' +
+    '<div class="wskanji">' + others.map(([x, xi]) =>
+      '<a lang="ja" href="' + wordHref(x.words[0], xi) + '"' + (xi === ki ? ' aria-current="true"' : '') +
+        ' aria-label="' + esc(x.k + ", " + x.mean) + '" title="' + esc(x.mean) + '">' + esc(x.k) + '</a>').join("") + '</div>' +
+  '</aside>';
+}
+function crumbs(parts) {
+  return parts.map(([t, h]) => (h ? '<a href="' + h + '">' + t + '</a>' : '<span>' + t + '</span>')).join('<span class="sep">›</span>');
+}
+async function renderWord(wi, ki) {
+  const w = WORDLIST[wi];
+  if (ki == null || !KANJI[ki] || !KANJI[ki].words.includes(wi)) ki = sideFor(wi);
+  const token = viewToken;
+  current = null;
+  view.className = "wordpage" + (store.get("genki-kanji-furi") === "off" ? " no-furi" : "");
+  const sideCrumb = ki != null ? (() => { const { lv, chunk } = chunkOfKanji(ki);
+    return [[lv.name, "#" + lv.slug], [chunk.start + "–" + chunk.end, kanjiHref(ki)]]; })() : [];
+  $("wcrumbs").innerHTML = crumbs([["Search", "#"]].concat(sideCrumb, [[esc(w.plain)]]));
+  view.innerHTML = '<div class="wlayout">' + (ki != null ? sideHtml(wi, ki) : '<div></div>') + '<div class="wmain">' +
+    '<div class="whead">' +
+      '<button type="button" class="play audio voice" data-play="head" aria-label="Play the word" aria-pressed="false" style="margin-top:1.6rem">▶</button>' +
+      '<div style="min-width:0"><p class="vword" lang="ja">' + toRuby(w.jp) + '</p>' +
+      '<p class="vgloss">' + esc(w.gloss) + '</p>' +
+      '<p class="vsub">' + tagHtml(w.tag) + '<span>Kanji</span>' +
+        w.kanji.map(c => kanjiIndex.has(c) ? '<a class="kc" lang="ja" href="' + kanjiHref(kanjiIndex.get(c)) + '">' + esc(c) + '</a>' : '<span lang="ja">' + esc(c) + '</span>').join("") +
+        (ki != null ? '<button type="button" class="mini" data-recall="k' + ki + '" style="margin-left:4px">Recall ' + esc(KANJI[ki].k) + '</button>' : '') + '</p></div>' +
+    '</div>' +
+    '<div class="vtools">' +
+      '<button type="button" class="btn" id="furi" aria-pressed="' + (!view.classList.contains("no-furi")) + '">Furigana</button>' +
+      '<button type="button" class="btn" id="allen" aria-pressed="false">English + grammar</button>' +
+      '<button type="button" class="btn primary audio" id="playall" aria-pressed="false" disabled>▶ Play all</button>' +
+      '<button type="button" class="btn audio" id="speed" aria-label="Change audio speed">Speed ' + rate + '×</button>' +
+    '</div>' +
+    '<p class="note" id="anote"></p>' +
+    '<p class="status" id="sstatus" aria-live="polite"></p>' +
+    '<ol class="slist" id="slist"></ol>' +
+    '<p class="note">Tap a sentence to see its English and a short grammar note.</p>' +
+    '<div class="vend"></div></div></div>';
+
+  $("furi").addEventListener("click", e => {
+    const off = view.classList.toggle("no-furi");
+    e.currentTarget.setAttribute("aria-pressed", String(!off));
+    store.set("genki-kanji-furi", off ? "off" : "on");
+  });
+  $("allen").addEventListener("click", e => {
+    const on = view.classList.toggle("show-en");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+  });
+  $("speed").addEventListener("click", e => {
+    rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
+    e.currentTarget.textContent = "Speed " + rate + "×";
+    store.set("genki-kanji-rate", String(rate));
+    player.playbackRate = rate;
+    if (tts && tts.setRate) { try { Promise.resolve(tts.setRate(rate)).catch(() => {}); } catch (err) {} }
+  });
+  $("playall").addEventListener("click", playAll);
+  view.onclick = e => {
+    const rb = e.target.closest("[data-recall]");
+    if (rb) { location.hash = "#recall/" + rb.dataset.recall; return; }
+    const p = e.target.closest(".play");
+    if (p) {
+      if (p.dataset.play === "head") speak("head", w.kana.replace(/〜/g, "").replace(/／/g, "、"));
+      else playSentence(Number(p.dataset.play));
+      return;
+    }
+    const sb = e.target.closest(".sbtn");
+    if (sb) sb.parentElement.classList.toggle("open");
+  };
+  const cur = view.querySelector('.wswords [aria-current="true"]');
+  if (cur && window.matchMedia("(max-width: 900px)").matches) {
+    const ul = cur.closest(".wswords");
+    ul.scrollLeft = cur.offsetLeft - ul.offsetLeft - 16;
+  }
+
+  readyTts().then(() => { if (token === viewToken) refreshAudio(); });
+  loadRecorded().then(() => { if (token === viewToken) refreshAudio(); });
+
+  const status = $("sstatus");
+  status.textContent = "Loading…";
+  const items = await loadChecked(w);
+  if (token !== viewToken) return;
+  if (!items) {
+    status.textContent = "The sentences didn't load. ";
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = "Try again";
+    b.addEventListener("click", () => { viewToken++; renderWord(wi, ki); });
+    status.appendChild(b);
+    return;
+  }
+  current = { word: w, items };
+  status.textContent = "";
+  paintSentences(items);
+  $("playall").disabled = false;
+  refreshAudio();
+}
+
+/* ---------- recall page ---------- */
+function drillOrder(words, reps) {
+  const out = [];
+  for (let r = 0; r < reps; r++) {
+    const round = shuffled(words);
+    if (out.length && round.length > 1 && round[0] === out[out.length - 1]) {
+      const j = 1 + Math.floor(Math.random() * (round.length - 1));
+      [round[0], round[j]] = [round[j], round[0]];
+    }
+    out.push(...round);
+  }
+  return out;
+}
+function mixIn(order, extras) {
+  const out = order.slice();
+  shuffled(extras).forEach(x => out.splice(Math.floor(Math.random() * (out.length + 1)), 0, x));
+  return out;
+}
+function renderRecall(key) {
+  let title, sub, targets, extras = [], reps, crumb;
+  const rbody = $("rbody");
+  if (key[0] === "k") {
+    const ki = Number(key.slice(1));
+    const entry = KANJI[ki];
+    const g = GROUPS[entry.group];
+    const { lv, chunk } = chunkOfKanji(ki);
+    targets = entry.words.slice();
+    reps = targets.length <= 8 ? 5 : targets.length <= 16 ? 3 : 2;
+    title = entry.k;
+    sub = entry.mean + " · " + entry.level + " " + entry.num;
+    crumb = [[lv.name, "#" + lv.slug], [chunk.start + "–" + chunk.end, kanjiHref(ki)], ["Recall " + esc(entry.k)]];
+    if (targets.length < 3) {
+      const seen = new Set(targets);
+      KANJI.filter(x => x.group === entry.group).forEach(x => x.words.forEach(wi => {
+        if (!seen.has(wi)) { seen.add(wi); extras.push(wi); }
+      }));
+      sub += ". Only " + targets.length + (targets.length === 1 ? " word" : " words") +
+        " here, so a few words from the rest of " + g.name + " are mixed in.";
+    }
+  } else {
+    const gi = Number(key.slice(1));
+    const g = GROUPS[gi];
+    const lv = levelOf(g.level), chunk = lv.chunks.find(c => c.groups.includes(g));
+    const seen = new Set();
+    targets = [];
+    KANJI.filter(x => x.group === gi).forEach(x => x.words.forEach(wi => {
+      if (!seen.has(wi)) { seen.add(wi); targets.push(wi); }
+    }));
+    reps = targets.length <= 40 ? 3 : 2;
+    title = g.name;
+    sub = g.rows.map(r => r.split("|")[0]).join(" ") + " · " + targets.length + " words";
+    crumb = [[lv.name, "#" + lv.slug], [chunk.start + "–" + chunk.end, "#" + lv.slug + "/" + chunk.start], ["Recall " + esc(g.name)]];
+  }
+  $("rcrumbs").innerHTML = crumbs([["Search", "#"]].concat(crumb));
+  setTitle("Recall " + title);
+  const ROUNDS = [
+    { name: "Kanji", help: "Say the reading and the meaning, then tap to check.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.plain) + '</span>' },
+    { name: "Hiragana", help: "Read it on sight and say the meaning.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.kana) + '</span>' },
+    { name: "English", help: "Say the Japanese word.", cls: " wide", q: w => '<span class="q en">' + esc(w.gloss) + '</span>' }
+  ];
+  function draw() {
+    const each = reps + (reps === 1 ? " time" : " times");
+    let html =
+      '<div class="rhead"><p class="vword" lang="ja">' + esc(title) + '</p>' +
+      '<p class="vsub" style="font-size:.95rem">' + esc(sub) + '</p></div>' +
+      '<div class="vtools">' +
+        '<button type="button" class="btn primary" id="again">New round</button>' +
+        '<button type="button" class="btn" id="showall" aria-pressed="false">Show answers</button>' +
+      '</div>' +
+      '<p class="note">Every word comes up ' + each + ' in each part, in a new random order every round.</p>';
+    ROUNDS.forEach((r, ri) => {
+      const order = mixIn(drillOrder(targets, reps), shuffled(extras).slice(0, 5));
+      html += '<h3 class="rround"><span class="num">' + (ri + 1) + '</span>' + r.name + '</h3><p class="rhelp">' + r.help + '</p><div class="cells' + r.cls + '">' +
+        order.map(wi => {
+          const w = WORDLIST[wi];
+          return '<button type="button" class="cell">' + r.q(w) +
+            '<span class="a"><span class="aj" lang="ja">' + toRuby(w.jp) + '</span>' + esc(w.gloss) + '</span></button>';
+        }).join("") + '</div>';
+    });
+    rbody.innerHTML = html + '<div class="vend"></div>';
+    $("again").addEventListener("click", () => { draw(); window.scrollTo(0, 0); });
+    $("showall").addEventListener("click", e => {
+      const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+      rbody.querySelectorAll(".cell").forEach(c => c.classList.toggle("on", on));
+    });
+  }
+  rbody.onclick = e => {
+    const c = e.target.closest(".cell");
+    if (c) c.classList.toggle("on");
+  };
+  draw();
+}
+
+/* ---------- routing ---------- */
+//   #               search home        #search/term    search results
+//   #n5             a level            #n5/21          kanji 21-40 of N5   (#n5/21/食 scrolls to 食)
+//   #word/12/k3     word page (k3 = the kanji whose words fill the side panel)
+//   #recall/k3, #recall/g2   recall drills for a kanji or a set of ten
+const SITE = "Kanji / Vocab Resource for N5 and N4 Tests";
+const setTitle = t => { document.title = t ? t + " · " + SITE : SITE; };
+let curHead = "";
+let navigated = false;
+function setPage(p) {
+  document.body.dataset.page = p;
+  document.querySelectorAll("#hnav a").forEach(a => a.removeAttribute("aria-current"));
+}
+function route() {
+  viewToken++;
+  stopSpeech();
+  current = null;
+  closeDrop();
+  const parts = location.hash.slice(1).split("/").map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
+  const head = (parts[0] || "").toLowerCase();
+  curHead = head;
+  let scrollTarget = null;
+  if (head === "word" && WORDLIST[Number(parts[1])]) {
+    setPage("word");
+    const wi = Number(parts[1]);
+    renderWord(wi, parts[2] && parts[2][0] === "k" ? Number(parts[2].slice(1)) : null);
+    setTitle(WORDLIST[wi].plain);
+  } else if (head === "recall" && /^[kg]\d+$/.test(parts[1] || "") && (parts[1][0] === "k" ? KANJI[+parts[1].slice(1)] : GROUPS[+parts[1].slice(1)])) {
+    setPage("recall");
+    renderRecall(parts[1]);
+  } else {
+    const lv = LEVELS.find(l => l.slug === head);
+    const chunk = lv && lv.chunks.find(c => String(c.start) === parts[1]);
+    if (chunk) {
+      setPage("set");
+      const range = chunk.start + "–" + chunk.end;
+      GROUPS.forEach(g => { g.sec.hidden = !chunk.groups.includes(g); });
+      $("setcrumbs").innerHTML = crumbs([["Search", "#"], [lv.name, "#" + lv.slug], [range]]);
+      $("setname").innerHTML = esc(lv.name + " " + range) + ' <span style="font-family:var(--font-head);font-weight:500;color:var(--faint);font-size:.7em;letter-spacing:.06em;margin-left:6px" lang="ja">' + esc(kanjiOf(chunk.groups).join("")) + '</span>';
+      const i = lv.chunks.indexOf(chunk), prev = lv.chunks[i - 1], next = lv.chunks[i + 1];
+      const link = (c, text) => '<a class="btn" href="#' + lv.slug + '/' + c.start + '">' + text + '</a>';
+      $("pager").innerHTML =
+        (prev ? link(prev, "← " + prev.start + "–" + prev.end) : '<a class="btn" href="#' + lv.slug + '">← All of ' + lv.name + '</a>') +
+        (next ? link(next, next.start + "–" + next.end + " →") : '<a class="btn" href="#' + lv.slug + '">' + lv.name + ' ranges</a>');
+      document.querySelectorAll("li.flash").forEach(li => li.classList.remove("flash"));
+      if (parts[2] && kanjiIndex.has(parts[2])) scrollTarget = $("k-" + kanjiIndex.get(parts[2]));
+      setTitle(lv.name + " " + range);
+      const a = document.querySelector('#hnav a[data-lv="' + lv.slug + '"]'); if (a) a.setAttribute("aria-current", "true");
+    } else if (lv) {
+      setPage("level");
+      $("lvcrumb").textContent = lv.name;
+      $("levelname").textContent = lv.name;
+      $("levelsub").textContent = lv.count + " kanji in " + lv.chunks.length + " ranges of twenty. " +
+        lv.chunks.flatMap(c => c.groups).reduce((n, g) => n + KANJI.filter(x => x.group === GROUPS.indexOf(g)).reduce((m, x) => m + x.words.length, 0), 0) + " word entries.";
+      $("rangecards").innerHTML = lv.chunks.map(c =>
+        '<a class="rcard" href="#' + lv.slug + '/' + c.start + '"><span class="t">' + c.start + '–' + c.end + '<small>' + (c.end - c.start + 1) + ' kanji</small></span>' +
+        '<div class="ks" lang="ja">' + esc(kanjiOf(c.groups).join(" ")) + '</div></a>').join("");
+      $("ktiles").innerHTML = KANJI.map((x, i) => [x, i]).filter(([x]) => x.level === lv.name).map(([x, i]) =>
+        '<a href="' + kanjiHref(i) + '" title="' + esc(x.mean) + '"><span class="c" lang="ja">' + esc(x.k) + '</span><span class="m">' + esc(x.mean.split(/[;,]/)[0]) + '</span></a>').join("");
+      setTitle(lv.name);
+      const a = document.querySelector('#hnav a[data-lv="' + lv.slug + '"]'); if (a) a.setAttribute("aria-current", "true");
+    } else {
+      setPage("home");
+      const q = head === "search" ? parts.slice(1).join("/") : "";
+      if (head !== "search") curHead = "";
+      if (bigq.value.trim() !== q.trim()) bigq.value = q;
+      renderSearch(bigq.value);
+      setTitle(q ? "“" + q + "”" : "");
+      if (head === "search" || !navigated) { try { bigq.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+  if (scrollTarget) {
+    requestAnimationFrame(() => {
+      const bar = document.querySelector(".tbar");
+      const off = document.querySelector(".hdr").offsetHeight + (bar ? bar.offsetHeight : 0) + 14;
+      window.scrollTo(0, Math.max(0, scrollTarget.getBoundingClientRect().top + window.scrollY - off));
+      scrollTarget.classList.add("flash");
+      setTimeout(() => scrollTarget.classList.remove("flash"), 2200);
+    });
+  } else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => { navigated = true; route(); });
+function goBack() {
+  if (navigated) history.back();
+  else {
+    const crumbsEl = document.body.dataset.page === "word" ? $("wcrumbs") : $("rcrumbs");
+    const links = crumbsEl.querySelectorAll("a");
+    location.hash = links.length ? links[links.length - 1].getAttribute("href") : "#";
+  }
+}
+document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", goBack));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !e.target.closest("input") && (document.body.dataset.page === "word" || document.body.dataset.page === "recall")) {
+    e.preventDefault(); goBack();
+  }
+});
+
+credit();
+loadRecorded();
+route();
+</script>
+</body>
+</html>
