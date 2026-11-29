@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Genki Kanji N5–N4 in Sets of Ten</title>
+<title>Kanji / Vocab Resource for N5 and N4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
@@ -123,21 +123,36 @@
     margin: 0 2px 0 6px;
   }
   .chips .label:first-child { margin-left: 0; }
-  .levels { display: flex; gap: 6px; flex: 1; min-width: 0; }
-  .levels button {
-    font: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 0;
-    border-radius: 999px;
-    min-width: 56px;
-    padding: 7px 14px;
-    cursor: pointer;
+  /* Pages: home (levels) -> level (ranges of twenty) -> range (the kanji). */
+  body:not([data-page="home"]) #hometop, body:not([data-page="home"]) #home,
+  body:not([data-page="level"]) #levelpage,
+  body:not([data-page="set"]) #setpage, body:not([data-page="set"]) .bar { display: none; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+    margin: 6px 0 28px;
   }
-  .levels button[aria-pressed="true"],
-  .chips button[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+  .card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card .t { font-weight: 600; font-size: 1.2rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .card .d { color: var(--muted); font-size: 0.85rem; margin-top: 1px; }
+  .card .ks { font-family: var(--font-jp); font-size: 1.1rem; letter-spacing: 0.06em; line-height: 1.55; margin-top: 8px; }
+  .crumbs { flex: 1; min-width: 0; font-size: 0.92rem; font-weight: 500; color: var(--muted); }
+  .crumbs a { color: var(--accent); text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .top-crumbs { padding: 22px 0 6px; }
+  #levelpage h1 { margin-bottom: 12px; }
+  .pager { display: flex; justify-content: space-between; gap: 8px; margin: 24px 0 8px; }
+  a.pill { display: inline-block; text-decoration: none; }
   .tool {
     flex: none;
     font: inherit;
@@ -192,7 +207,7 @@
 
   .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; min-height: 1.3em; }
 
-  section { scroll-margin-top: calc(var(--bar-h, 160px) + 4px); padding-top: 22px; }
+  section { padding-top: 22px; }
   h2 {
     display: flex;
     align-items: baseline;
@@ -331,6 +346,43 @@
   }
   .vtop .wrap { display: flex; align-items: center; gap: 12px; }
   .vcrumb { color: var(--muted); font-size: 0.88rem; }
+  /* Word page: the kanji's other words on the left (a strip above the sentences on phones). */
+  .view.has-side .wrap { max-width: 1000px; }
+  .wlayout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .wside {
+    position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto;
+    padding: 18px 0 24px; scrollbar-width: thin;
+  }
+  .wsk { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .wsbig { font-family: var(--font-jp); font-size: 2.6rem; line-height: 1; }
+  .wsmean { color: var(--muted); font-size: 0.9rem; }
+  .wswords { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .wswords button, .wskanji button { font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; }
+  .wswords button {
+    width: 100%; text-align: left; padding: 6px 10px; border-radius: 8px;
+    display: flex; flex-direction: column;
+  }
+  .wswords button span { font-family: var(--font-jp); font-size: 1.08rem; }
+  .wswords button small { color: var(--muted); font-size: 0.78rem; line-height: 1.3; }
+  .wswords button:hover { background: var(--accent-soft); }
+  .wswords button[aria-current="true"] { background: var(--accent); }
+  .wswords button[aria-current="true"] span, .wswords button[aria-current="true"] small { color: var(--on-accent); }
+  .wslabel { margin: 18px 0 6px; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+  .wskanji { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .wskanji button { font-family: var(--font-jp); font-size: 1.3rem; padding: 6px 0; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
+  .wskanji button:hover { border-color: var(--accent); }
+  .wskanji button[aria-current="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  @media (max-width: 760px) {
+    .wlayout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .wside { position: static; max-height: none; overflow: visible; padding: 14px 0 4px; border-bottom: 1px solid var(--line); }
+    .wsk { margin-bottom: 8px; }
+    .wsbig { font-size: 2rem; }
+    .wswords { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 6px; scrollbar-width: none; }
+    .wswords li { flex: none; }
+    .wswords button { background: var(--accent-soft); border-radius: 999px; padding: 6px 12px; }
+    .wswords button small { display: none; }
+    .wslabel, .wskanji { display: none; }
+  }
   .vhead { padding: 22px 0 6px; display: flex; align-items: flex-start; gap: 12px; }
   .vword {
     margin: 0;
@@ -463,10 +515,15 @@
 <body data-mode="all">
   <div id="page">
     <div class="wrap">
-      <header class="top">
-        <h1>Genki Kanji, N5 and N4</h1>
-        <p class="sub" id="sub"></p>
+      <header class="top" id="hometop">
+        <h1>Kanji / Vocab Resource for N5 and N4 Tests</h1>
       </header>
+      <div id="home"><div class="cards" id="levelcards"></div></div>
+      <div id="levelpage">
+        <nav class="crumbs top-crumbs" aria-label="Breadcrumb"><a href="#">All levels</a></nav>
+        <h1 id="levelname"></h1>
+        <div class="cards" id="rangecards"></div>
+      </div>
     </div>
 
     <nav class="bar" aria-label="List controls">
@@ -478,16 +535,18 @@
           <button type="button" id="mode-all" data-mode="all" aria-pressed="true">All</button>
         </div>
         <div class="row2">
-          <div class="levels" id="levels" role="group" aria-label="Level"></div>
+          <div class="crumbs" id="setcrumbs"></div>
           <button type="button" class="tool" id="shuffle">Shuffle</button>
         </div>
-        <div class="chips" id="chips" aria-label="Jump to kanji"></div>
       </div>
     </nav>
 
     <div class="wrap">
-      <p class="hint"><span id="hint"></span> <span id="order-note" hidden>Shuffled within each set. <button type="button" class="linkish" id="unshuffle">Back to original order</button></span></p>
-      <main id="main"></main>
+      <div id="setpage">
+        <p class="hint"><span id="hint"></span> <span id="order-note" hidden>Shuffled within each set. <button type="button" class="linkish" id="unshuffle">Back to original order</button></span></p>
+        <main id="main"></main>
+        <nav class="pager" id="pager" aria-label="Other ranges"></nav>
+      </div>
       <footer>
         <p>Tap a word for ten example sentences, each with its English and a short grammar note. Recall builds a fresh drill from a kanji's words, or from a whole set.</p>
         <p>Words: every word that contains the kanji in the JLPT N5 and N4 vocabulary lists (tagged N5, N4), plus every such word in the Genki I and II chapter vocabulary (tagged G and the chapter when it is not on those lists). Words Genki writes in kana, such as たくさん, are left out, and so are the long phrasebook sentences.</p>
@@ -1025,7 +1084,6 @@ function wordFor(jp, gloss, k, tag) {
 }
 
 const main = document.getElementById("main");
-const chips = document.getElementById("chips");
 let total = 0;
 
 function rowHtml(line, num, g, gi) {
@@ -1073,74 +1131,57 @@ GROUPS.forEach((g, gi) => {
   g.end = end;
 });
 
-// Navigation: level buttons (N5, N4, N3), then jump chips of twenty kanji for the chosen level.
-// The level and chip follow the scroll position, so the bar always shows where you are.
-const levelsEl = document.getElementById("levels");
-const LEVELS = [];                 // {name, button, chunks: [{groups, button}]}
+// Pages, kept in the address so Back and bookmarks work:
+//   (nothing) -> the levels,  #n5 -> that level's ranges of twenty,  #n5/21 -> kanji 21-40 of N5.
+const LEVELS = [];                 // {name, slug, count, chunks: [{groups, start, end}]}
 GROUPS.forEach(g => {
   let lv = LEVELS.find(l => l.name === g.level);
-  if (!lv) { lv = { name: g.level, chunks: [] }; LEVELS.push(lv); }
+  if (!lv) { lv = { name: g.level, slug: g.level.toLowerCase(), count: 0, chunks: [] }; LEVELS.push(lv); }
+  lv.count += g.rows.length;
   const last = lv.chunks[lv.chunks.length - 1];
-  if (last && last.groups.length < 2) last.groups.push(g);
-  else lv.chunks.push({ groups: [g] });
+  if (last && last.groups.length < 2) { last.groups.push(g); last.end = g.end; }
+  else lv.chunks.push({ groups: [g], start: g.start, end: g.end });
 });
-let shownLevel = null;
-function jumpTo(sec) {
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  sec.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-}
-function showLevel(lv) {
-  if (shownLevel === lv) return;
-  shownLevel = lv;
-  LEVELS.forEach(l => l.button.setAttribute("aria-pressed", String(l === lv)));
-  chips.replaceChildren(...lv.chunks.map(c => c.button));
-  chips.scrollLeft = 0;
-}
-LEVELS.forEach(lv => {
-  lv.button = document.createElement("button");
-  lv.button.type = "button";
-  lv.button.textContent = lv.name;
-  lv.button.addEventListener("click", () => { showLevel(lv); jumpTo(lv.chunks[0].groups[0].sec); });
-  levelsEl.appendChild(lv.button);
-  lv.chunks.forEach(c => {
-    const first = c.groups[0], lastG = c.groups[c.groups.length - 1];
-    c.button = document.createElement("button");
-    c.button.type = "button";
-    c.button.textContent = first.start + "–" + lastG.end;
-    c.button.setAttribute("aria-label", "Jump to " + lv.name + " " + first.start + "–" + lastG.end);
-    c.button.addEventListener("click", () => jumpTo(first.sec));
-    c.groups.forEach(g => { g.chunk = c; g.lv = lv; });
-  });
-});
-showLevel(LEVELS[0]);
+const kanjiOf = gs => gs.flatMap(g => g.rows.map(r => r.split("|")[0]));
+const card = (href, title, desc, ks) =>
+  '<a class="card" href="' + href + '"><div class="t">' + title + '</div>' +
+  (desc ? '<div class="d">' + desc + '</div>' : '') +
+  '<div class="ks" lang="ja">' + esc(ks.join(" ")) + '</div></a>';
 
-const bar = document.querySelector(".bar");
-function syncBar() {
-  document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
-}
-syncBar();
-new ResizeObserver(syncBar).observe(bar);
+document.getElementById("levelcards").innerHTML = LEVELS.map(lv => {
+  const ks = kanjiOf(lv.chunks.flatMap(c => c.groups));
+  return card("#" + lv.slug, lv.name, lv.count + " kanji", ks.slice(0, 12).concat(ks.length > 12 ? ["…"] : []));
+}).join("");
 
-let navTick = false;
-function syncNav() {
-  navTick = false;
-  const line = bar.getBoundingClientRect().bottom + 40;
-  let at = GROUPS[0];
-  for (const g of GROUPS) { if (g.sec.getBoundingClientRect().top <= line) at = g; else break; }
-  showLevel(at.lv);
-  at.lv.chunks.forEach(c => {
-    const on = c === at.chunk;
-    if (on !== (c.button.getAttribute("aria-current") === "true")) {
-      c.button.setAttribute("aria-current", String(on));
-      if (on) c.button.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
-  });
+const PAGE_TITLE = document.title;
+function route() {
+  closeView();
+  const [slug, start] = location.hash.slice(1).toLowerCase().split("/");
+  const lv = LEVELS.find(l => l.slug === slug);
+  const chunk = lv && lv.chunks.find(c => String(c.start) === start);
+  document.body.dataset.page = chunk ? "set" : lv ? "level" : "home";
+  if (chunk) {
+    const range = chunk.start + "–" + chunk.end;
+    GROUPS.forEach(g => { g.sec.hidden = !chunk.groups.includes(g); });
+    document.getElementById("setcrumbs").innerHTML =
+      '<a href="#">All levels</a> › <a href="#' + lv.slug + '">' + lv.name + '</a> › ' + range;
+    const i = lv.chunks.indexOf(chunk), prev = lv.chunks[i - 1], next = lv.chunks[i + 1];
+    const link = (c, text) => '<a class="pill" href="#' + lv.slug + '/' + c.start + '">' + text + '</a>';
+    document.getElementById("pager").innerHTML =
+      (prev ? link(prev, "← " + prev.start + "–" + prev.end) : '<a class="pill" href="#' + lv.slug + '">← ' + lv.name + '</a>') +
+      (next ? link(next, next.start + "–" + next.end + " →") : '<a class="pill" href="#' + lv.slug + '">' + lv.name + ' ranges</a>');
+    document.title = lv.name + " " + range + " · " + PAGE_TITLE;
+  } else if (lv) {
+    document.getElementById("levelname").textContent = lv.name + " · " + lv.count + " kanji";
+    document.getElementById("rangecards").innerHTML =
+      lv.chunks.map(c => card("#" + lv.slug + "/" + c.start, c.start + "–" + c.end, "", kanjiOf(c.groups))).join("");
+    document.title = lv.name + " · " + PAGE_TITLE;
+  } else {
+    document.title = PAGE_TITLE;
+  }
+  window.scrollTo(0, 0);
 }
-window.addEventListener("scroll", () => { if (!navTick) { navTick = true; requestAnimationFrame(syncNav); } }, { passive: true });
-syncNav();
-
-document.getElementById("sub").textContent =
-  total + " kanji and " + WORDLIST.length + " words, in sets of ten. Tap a word for example sentences, or Recall to drill.";
+window.addEventListener("hashchange", route);
 
 const HINTS = {
   english: "Only the English is shown. Tap a row to see the kanji and its words.",
@@ -1176,7 +1217,8 @@ main.addEventListener("click", e => {
       li.classList.add("reveal");
       return;
     }
-    openWord(Number(wd.dataset.w), wd);
+    const kb = li && li.querySelector('[data-recall^="k"]');
+    openWord(Number(wd.dataset.w), wd, kb ? Number(kb.dataset.recall.slice(1)) : null);
     return;
   }
   if (li) toggleRow(li);
@@ -1212,11 +1254,10 @@ function credit() {
   if (!el) return;
   const link = (text, href) => '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>';
   el.innerHTML =
-    'This content is largely AI generated. The example sentences, translations and grammar notes were written and reviewed by Claude models from Anthropic: Claude Sonnet wrote them, Claude Opus reviewed every sentence, and Claude Fable 5.2 ran the process, made the final checks and built this page. Mistakes are still possible.' +
-    (recorded ? ' The audio was generated with ' + link('Kokoro-82M', 'https://huggingface.co/hexgrad/Kokoro-82M') +
-      ' (Apache 2.0); the male voice derives from the ' + link('Koniwa', 'https://github.com/koniwa/koniwa') + ' corpus (CC BY 3.0).' : '') +
-    ' The JLPT N5 and N4 word lists come from ' + link('open-anki-jlpt-decks', 'https://github.com/jamsinclair/open-anki-jlpt-decks') +
-    ' (MIT), which is based on the lists at tanos.co.uk.';
+    'This content was created with the assistance of AI and may contain mistakes. The example sentences, translations and grammar notes were written and reviewed by multiple Claude models.' +
+    ' The audio was generated with ' + link('Kokoro-82M', 'https://huggingface.co/hexgrad/Kokoro-82M') + ' (Apache 2.0).' +
+    ' The JLPT N5 and N4 word lists come from ' + link('open-anki-jlpt-decks', 'https://github.com/jamsinclair/open-anki-jlpt-decks') + ' (MIT).' +
+    ' I hope you find this page useful and good luck on your studies!';
 }
 
 /* ---------- platform features: the Claude voice ---------- */
@@ -1443,12 +1484,37 @@ function paintSentences(items) {
   paintAudio();
 }
 
-async function openWord(wi, from) {
+let sideKanji = null;   // the kanji whose words the word page lists on its left
+function sideHtml(wi) {
+  const k = KANJI[sideKanji];
+  const g = GROUPS[k.group];
+  const others = KANJI.filter(x => x.group === k.group);
+  return '<aside class="wside" aria-label="Other words for this kanji">' +
+    '<div class="wsk"><span class="wsbig" lang="ja">' + esc(k.k) + '</span><span class="wsmean">' + esc(k.mean) + '</span></div>' +
+    '<ul class="wswords">' + k.words.map(j =>
+      '<li><button type="button" data-side-w="' + j + '"' + (j === wi ? ' aria-current="true"' : '') + '>' +
+      '<span lang="ja">' + esc(WORDLIST[j].plain) + '</span><small>' + esc(WORDLIST[j].gloss) + '</small></button></li>').join("") +
+    '</ul>' +
+    '<p class="wslabel">' + esc(g.name) + '</p>' +
+    '<div class="wskanji">' + others.map(x => {
+      const xi = KANJI.indexOf(x);
+      return '<button type="button" lang="ja" data-side-k="' + xi + '"' + (xi === sideKanji ? ' aria-current="true"' : '') +
+        ' aria-label="' + esc(x.k + ", " + x.mean) + '">' + esc(x.k) + '</button>';
+    }).join("") + '</div>' +
+  '</aside>';
+}
+
+async function openWord(wi, from, ki) {
   const w = WORDLIST[wi];
+  if (ki != null) sideKanji = ki;
+  if (sideKanji == null || !KANJI[sideKanji].words.includes(wi)) {
+    const f = KANJI.findIndex(x => x.words.includes(wi));
+    sideKanji = f >= 0 ? f : null;
+  }
   const token = openView("Example sentences", from);
   current = null;
-  view.className = "view" + (store.get("genki-kanji-furi") === "off" ? " no-furi" : "");
-  vbody.innerHTML =
+  view.className = "view" + (store.get("genki-kanji-furi") === "off" ? " no-furi" : "") + (sideKanji != null ? " has-side" : "");
+  vbody.innerHTML = (sideKanji != null ? '<div class="wlayout">' + sideHtml(wi) + '<div class="wmain">' : '<div><div>') +
     '<div class="vhead">' +
       '<button type="button" class="play audio voice" data-play="head" aria-label="Play the word" aria-pressed="false" style="margin-top:1.35rem">▶</button>' +
       '<div><p class="vword" lang="ja">' + toRuby(w.jp) + '</p>' +
@@ -1465,7 +1531,7 @@ async function openWord(wi, from) {
     '<p class="status" id="sstatus" aria-live="polite"></p>' +
     '<ol class="slist" id="slist"></ol>' +
     '<p class="note">Tap a sentence to see its English and a short grammar note.</p>' +
-    '<div class="vend"></div>';
+    '<div class="vend"></div></div></div>';
 
   document.getElementById("furi").addEventListener("click", e => {
     const off = view.classList.toggle("no-furi");
@@ -1485,6 +1551,10 @@ async function openWord(wi, from) {
   });
   document.getElementById("playall").addEventListener("click", playAll);
   vbody.onclick = e => {
+    const sw = e.target.closest("[data-side-w]");
+    if (sw) { openWord(Number(sw.dataset.sideW)); return; }
+    const sk = e.target.closest("[data-side-k]");
+    if (sk) { const k = Number(sk.dataset.sideK); openWord(KANJI[k].words[0], null, k); return; }
     const p = e.target.closest(".play");
     if (p) {
       if (p.dataset.play === "head") speak("head", w.kana.replace(/〜/g, "").replace(/／/g, "、"));
@@ -1610,6 +1680,7 @@ function openRecall(key, from) {
 }
 credit();
 loadRecorded();
+route();
 </script>
 </body>
 </html>
