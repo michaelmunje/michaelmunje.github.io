@@ -123,6 +123,21 @@
     margin: 0 2px 0 6px;
   }
   .chips .label:first-child { margin-left: 0; }
+  .levels { display: flex; gap: 6px; flex: 1; min-width: 0; }
+  .levels button {
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 0;
+    border-radius: 999px;
+    min-width: 56px;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+  .levels button[aria-pressed="true"],
+  .chips button[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
   .tool {
     flex: none;
     font: inherit;
@@ -177,7 +192,7 @@
 
   .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; min-height: 1.3em; }
 
-  section { scroll-margin-top: 124px; padding-top: 22px; }
+  section { scroll-margin-top: calc(var(--bar-h, 160px) + 4px); padding-top: 22px; }
   h2 {
     display: flex;
     align-items: baseline;
@@ -463,9 +478,10 @@
           <button type="button" id="mode-all" data-mode="all" aria-pressed="true">All</button>
         </div>
         <div class="row2">
-          <div class="chips" id="chips"></div>
+          <div class="levels" id="levels" role="group" aria-label="Level"></div>
           <button type="button" class="tool" id="shuffle">Shuffle</button>
         </div>
+        <div class="chips" id="chips" aria-label="Jump to kanji"></div>
       </div>
     </nav>
 
@@ -1011,7 +1027,6 @@ function wordFor(jp, gloss, k, tag) {
 const main = document.getElementById("main");
 const chips = document.getElementById("chips");
 let total = 0;
-let lastLevel = null;
 
 function rowHtml(line, num, g, gi) {
   const [k, on, kun, mean, words] = line.split("|");
@@ -1054,25 +1069,75 @@ GROUPS.forEach((g, gi) => {
     '<button type="button" class="mini" data-recall="g' + gi + '">Recall set</button></h2>' +
     '<ol class="list">' + g.rows.map((r, i) => rowHtml(r, g.start + i, g, gi)).join("") + '</ol>';
   main.appendChild(sec);
-
-  if (g.level !== lastLevel) {
-    const lab = document.createElement("span");
-    lab.className = "label";
-    lab.textContent = g.level;
-    chips.appendChild(lab);
-    lastLevel = g.level;
-  }
-  const b = document.createElement("button");
-  b.type = "button";
-  b.id = "jump-" + sec.id;
-  b.textContent = range;
-  b.setAttribute("aria-label", "Jump to " + g.name);
-  b.addEventListener("click", () => {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sec.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-  });
-  chips.appendChild(b);
+  g.sec = sec;
+  g.end = end;
 });
+
+// Navigation: level buttons (N5, N4, N3), then jump chips of twenty kanji for the chosen level.
+// The level and chip follow the scroll position, so the bar always shows where you are.
+const levelsEl = document.getElementById("levels");
+const LEVELS = [];                 // {name, button, chunks: [{groups, button}]}
+GROUPS.forEach(g => {
+  let lv = LEVELS.find(l => l.name === g.level);
+  if (!lv) { lv = { name: g.level, chunks: [] }; LEVELS.push(lv); }
+  const last = lv.chunks[lv.chunks.length - 1];
+  if (last && last.groups.length < 2) last.groups.push(g);
+  else lv.chunks.push({ groups: [g] });
+});
+let shownLevel = null;
+function jumpTo(sec) {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  sec.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+}
+function showLevel(lv) {
+  if (shownLevel === lv) return;
+  shownLevel = lv;
+  LEVELS.forEach(l => l.button.setAttribute("aria-pressed", String(l === lv)));
+  chips.replaceChildren(...lv.chunks.map(c => c.button));
+  chips.scrollLeft = 0;
+}
+LEVELS.forEach(lv => {
+  lv.button = document.createElement("button");
+  lv.button.type = "button";
+  lv.button.textContent = lv.name;
+  lv.button.addEventListener("click", () => { showLevel(lv); jumpTo(lv.chunks[0].groups[0].sec); });
+  levelsEl.appendChild(lv.button);
+  lv.chunks.forEach(c => {
+    const first = c.groups[0], lastG = c.groups[c.groups.length - 1];
+    c.button = document.createElement("button");
+    c.button.type = "button";
+    c.button.textContent = first.start + "–" + lastG.end;
+    c.button.setAttribute("aria-label", "Jump to " + lv.name + " " + first.start + "–" + lastG.end);
+    c.button.addEventListener("click", () => jumpTo(first.sec));
+    c.groups.forEach(g => { g.chunk = c; g.lv = lv; });
+  });
+});
+showLevel(LEVELS[0]);
+
+const bar = document.querySelector(".bar");
+function syncBar() {
+  document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+}
+syncBar();
+new ResizeObserver(syncBar).observe(bar);
+
+let navTick = false;
+function syncNav() {
+  navTick = false;
+  const line = bar.getBoundingClientRect().bottom + 40;
+  let at = GROUPS[0];
+  for (const g of GROUPS) { if (g.sec.getBoundingClientRect().top <= line) at = g; else break; }
+  showLevel(at.lv);
+  at.lv.chunks.forEach(c => {
+    const on = c === at.chunk;
+    if (on !== (c.button.getAttribute("aria-current") === "true")) {
+      c.button.setAttribute("aria-current", String(on));
+      if (on) c.button.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  });
+}
+window.addEventListener("scroll", () => { if (!navTick) { navTick = true; requestAnimationFrame(syncNav); } }, { passive: true });
+syncNav();
 
 document.getElementById("sub").textContent =
   total + " kanji and " + WORDLIST.length + " words, in sets of ten. Tap a word for example sentences, or Recall to drill.";
