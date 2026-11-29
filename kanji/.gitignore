@@ -1,0 +1,4 @@
+tools/models/
+*.part
+__pycache__/
+tools/.venv/
