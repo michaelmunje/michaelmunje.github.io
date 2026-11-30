@@ -939,6 +939,9 @@
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg>
       </button>
       <button type="button" class="iconbtn ktip" id="helpbtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+      <button type="button" class="iconbtn" id="resetbtn" aria-label="Reset all progress" title="Reset all progress (marks and drill history)">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5a5.5 5.5 0 1 1 1.6 4.4"/><path d="M4 5v4.5h4.5"/></svg>
+      </button>
     </div>
   </header>
 
@@ -2738,6 +2741,7 @@ function drillButton() {
   drillMarked();
 }
 $("drillbtn").addEventListener("click", drillButton);
+$("resetbtn").addEventListener("click", resetP);
 
 function highlight(sentPlain, w) {
   const stem = w.plain.replace(/[〜～]/g, "");
