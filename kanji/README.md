@@ -1,24 +1,32 @@
-# Genki Kanji, N5 and N4
+# Kanji / Vocab Resource for N5 and N4 Tests
 
-A study site for the kanji in Genki I and II, in sets of ten. Each kanji lists its JLPT N5/N4 and
-Genki vocabulary. Each word opens a page of ten example sentences with furigana, English, a short
-grammar note and audio. "Recall" builds a drill from a kanji's words or from a whole set.
+A study page for the JLPT N5 and N4 kanji and vocabulary (plus the Genki I and II words). Each kanji
+lists its words; each word opens a page of ten example sentences with furigana, English, a short
+grammar note and audio. Words can be marked Known or Drill me (saved in the browser), drilled, and
+recalled as flash cards.
 
 It is a plain static site: no server, no accounts, no build step.
+
+- **Kanji words:** 1,022 words under the 297 kanji (words 0–1021).
+- **Other words:** 657 words on the N5 / N4 lists that aren't under any of those kanji: kana words,
+  loanwords and words whose kanji are outside the lists (words 1022–1678, the `EXTRA` list in
+  `index.html`). They were matched against open-anki-jlpt-decks and given sentences in the same style.
+- **Words by type:** every word has a part of speech (`POSCODE` in `index.html`, one letter per word:
+  v verb, n noun, N noun that takes する, i い-adj, a な-adj, d adverb, c conjunction, p pronoun /
+  question word, u number, f counter / prefix / suffix, e expression, j interjection). `#words/verb`,
+  `#words/other/n5` and so on list them, with recall and drills for each list.
 
 ## What is in this folder
 
 | Path | What it is |
 |---|---|
 | `index.html` | The whole page: layout, the kanji and word lists, and the code |
-| `s/00.json` … `s/20.json` | The sentences: 1,022 words, ten each, 50 words per file |
-| `audio/` | Recorded clips, `audio/BB/WWWW-NN.mp3`, plus `manifest.json` listing the words that have all ten |
-| `tools/make_audio.py` | Records the clips with Kokoro |
-| `tools/words.json` | The word order the clip file names are based on |
+| `s/00.json` … `s/33.json` | The sentences: 1,679 words, ten each, 50 words per file, in word order |
+| `audio/` | Sentence clips `audio/BB/WWWW-NN.mp3`, `manifest.json` listing words with all ten, and single-word clips `audio/w/WWWW.mp3` |
+| `tools/make_audio.py` | Records the sentence clips with Kokoro |
+| `tools/make_word_audio.py` | Records each word on its own ("word, です.") |
+| `tools/words.json` | The word order the file names are based on |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
-
-Only the first 31 words have audio so far (310 clips), as a sample to listen to before recording the rest. The page plays recordings for words that have them and
-shows no play buttons for the rest.
 
 ## Looking at it on your computer
 
@@ -32,10 +40,10 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Recording the rest of the audio
+## Recording the audio
 
-About 10,200 clips, roughly 8 hours of audio and 240 MB. On a two-core machine it took about
-2.6 seconds per clip, so around 7 hours in total; a faster computer will be quicker.
+About 16,800 sentence clips. Each takes about 2.7 seconds on four CPU cores; running four copies
+with different `--words` ranges side by side is the quickest way.
 
 ```
 pip install kokoro-onnx "misaki[ja]" pyopenjtalk soundfile numpy

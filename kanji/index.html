@@ -578,7 +578,7 @@
   .play:hover { color: var(--accent); border-color: var(--accent-line); }
   .play[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .vhead .play { margin-top: 30px; width: 36px; height: 36px; }
-  .wpage:not(.has-tts) .audio, .dpage:not(.has-tts) .audio { display: none; }
+  .wpage:not(.has-tts) .audio, .dpage:not(.has-tts) .audio, .wpage:not(.has-tts) .pcol, .dpage:not(.has-tts) .pcol { display: none; }
   .wpage.no-voice .voice { display: none; }
 
   ol.slist { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
@@ -820,6 +820,52 @@
   .statusline .keys span { display: inline-flex; gap: 4px; align-items: center; }
   .statusline kbd { font-size: 10px; padding: 0 4px; line-height: 1.45; border-bottom-width: 1px; }
   body { padding-bottom: 30px; }
+
+  /* ---------- word lists (by type, other words) ---------- */
+  .lede2 { margin: 0 0 12px; max-width: 70ch; color: var(--ink2); font-size: 14.5px; }
+  .fbox { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); margin: 0 0 12px; }
+  .frow { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .flbl { font: 500 10.5px/1 var(--font-mono); color: var(--faint); letter-spacing: 0.06em; text-transform: uppercase; width: 54px; flex: none; }
+  .fchip { font-size: 13px; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line2); background: var(--bg); color: var(--ink2); text-decoration: none; white-space: nowrap; }
+  .fchip span { font: 400 11px/1 var(--font-mono); color: var(--muted); margin-left: 2px; }
+  .fchip:hover { border-color: var(--accent-line); color: var(--accent); }
+  .fchip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .fchip.on span { color: var(--accent-ink); opacity: 0.85; }
+  .wordspage .toolbar { margin-bottom: 4px; }
+  .wgroup { margin: 18px 0 0; }
+  .wgroup h3 { display: flex; align-items: baseline; gap: 12px; margin: 0; font: 600 14px/1.2 var(--font-mono); }
+  .wgroup h3 .mono { font-weight: 400; color: var(--muted); font-size: 12px; }
+  a.wd { color: inherit; text-decoration: none; }
+  .g .pos { font: normal 400 11px/1 var(--font-mono); color: var(--muted); margin-left: 6px; white-space: nowrap; }
+  .morep {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 18px; align-items: center;
+    padding: 16px 18px; margin: 0 0 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2);
+    color: inherit; text-decoration: none;
+  }
+  .morep:hover, .morep:focus-visible { border-color: var(--accent-line); outline: none; }
+  .morep .mnum { grid-row: span 2; font: 400 12.5px/1.2 var(--font-mono); color: var(--muted); display: flex; flex-direction: column; }
+  .morep .mnum b { font: 600 34px/1 var(--font-mono); color: var(--accent); }
+  .morep .mtxt { font-size: 14px; color: var(--ink2); }
+  .morep .mlv { font: 400 12px/1.3 var(--font-mono); color: var(--muted); }
+  .morep .op { grid-row: span 2; grid-column: 3; grid-row-start: 1; font: 500 12.5px/1 var(--font-mono); color: var(--accent); white-space: nowrap; }
+  .ptiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 0 0 8px; }
+  .ptile { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg2); color: inherit; text-decoration: none; }
+  .ptile:hover, .ptile:focus-visible { border-color: var(--accent-line); outline: none; }
+  .ptile b { font-size: 14.5px; }
+  .ptile span { font: 400 11.5px/1.3 var(--font-mono); color: var(--muted); }
+  .ptile .bar { display: block; height: 3px; border-radius: 2px; background: var(--bg3); overflow: hidden; margin-top: 4px; }
+  .ptile .bar i { display: block; height: 100%; background: var(--ok); }
+  .rtitle.rlist { font: 600 30px/1.15 var(--font-ui); letter-spacing: -0.01em; }
+  .wslist { grid-column: 1 / -1; font-weight: 600; font-size: 15px; }
+  .vsub a.posl { font: 400 12px/1 var(--font-mono); color: var(--ink2); padding: 5px 7px; }
+  .levels + .sechead, .morep + .sechead { margin-top: 22px; }
+  @media (max-width: 640px) {
+    .morep { grid-template-columns: minmax(0, 1fr); }
+    .morep .mnum { grid-row: auto; flex-direction: row; gap: 8px; align-items: baseline; }
+    .morep .op { grid-column: auto; grid-row: auto; }
+    .flbl { width: 100%; }
+    .rtitle.rlist { font-size: 24px; }
+  }
 
   /* ---------- narrower screens ---------- */
   @media (max-width: 1060px) {
@@ -1490,6 +1536,668 @@ const GROUPS = [
 ]
 }
 ];
+// Words on the N5 / N4 lists that aren't under any kanji above (kana words, or kanji outside these lists): "level|word|meaning".
+const EXTRA = [
+"N5|ああ|ah, oh",
+"N5|あそこ|there, over there",
+"N5|暖[あたた]かい|warm (weather, room)",
+"N5|あちら|that way, over there (polite)",
+"N5|熱[あつ]い|hot (to the touch)",
+"N5|厚[あつ]い|thick (books, clothes)",
+"N5|あっち|over there, that way (casual)",
+"N5|あなた|you",
+"N5|アパート|apartment",
+"N5|あの|that (over there), um",
+"N5|浴[あ]びる|to take (a shower), to bathe in",
+"N5|危[あぶ]ない|dangerous, look out!",
+"N5|甘[あま]い|sweet, lenient",
+"N5|あまり|not very (with negative), too much, leftover",
+"N5|あめ|candy, hard sweet",
+"N5|ある|to be, to exist (things), to have",
+"N5|あれ|that (one over there), huh?",
+"N5|いい|good, fine, OK (also よい)",
+"N5|いいえ|no, not at all",
+"N5|いかが|how, how about (polite)",
+"N5|いくつ|how many, how old",
+"N5|いくら|how much, however much",
+"N5|いす|chair",
+"N5|忙[いそが]しい|busy",
+"N5|痛[いた]い|painful, sore, ouch!",
+"N5|一緒[いっしょ]|together, the same",
+"N5|いつも|always, usually",
+"N5|嫌[いや]|unpleasant, disliked, no way",
+"N5|いる|to be, to exist (people, animals)",
+"N5|要[い]る|to need, to be necessary",
+"N5|薄[うす]い|thin, weak (taste), light (color)",
+"N5|うるさい|noisy, annoying, fussy",
+"N5|絵[え]|picture, painting, drawing",
+"N5|ええ|yes, yeah, eh?",
+"N5|エレベーター|elevator",
+"N5|鉛筆[えんぴつ]|pencil",
+"N5|お〜|honorific/polite prefix",
+"N5|おいしい|delicious, tasty",
+"N5|置[お]く|to put, to place, to leave",
+"N5|奥[おく]さん|(someone else's) wife",
+"N5|お皿[さら]|plate, dish",
+"N5|おじさん|uncle, middle-aged man",
+"N5|おじいさん|grandfather, old man",
+"N5|押[お]す|to push, to press",
+"N5|遅[おそ]い|slow, late",
+"N5|おなか|stomach, belly",
+"N5|おばさん|aunt, middle-aged woman",
+"N5|おばあさん|grandmother, old woman",
+"N5|お弁当[べんとう]|boxed lunch, bento",
+"N5|覚[おぼ]える|to memorize, to remember, to learn",
+"N5|おまわりさん|police officer (friendly)",
+"N5|〜回[かい]|~ times (counter for occurrences)",
+"N5|〜階[かい]|~th floor (counter for floors)",
+"N5|階段[かいだん]|stairs, staircase",
+"N5|かかる|to take (time, money), to hang, to be locked",
+"N5|かぎ|key, lock",
+"N5|かける|to hang, to put on (glasses), to call, to sit, to lock",
+"N5|傘[かさ]|umbrella, parasol",
+"N5|カタカナ|katakana",
+"N5|カップ|cup",
+"N5|角[かど]|corner (of a street, object)",
+"N5|かばん|bag",
+"N5|かぶる|to put on, to wear (on the head)",
+"N5|カメラ|camera",
+"N5|辛[から]い|spicy, hot, salty",
+"N5|〜がる|to show signs of feeling (others)",
+"N5|カレー|curry, curry and rice",
+"N5|カレンダー|calendar",
+"N5|〜側[がわ]|~ side",
+"N5|消[き]える|to go out (light), to disappear",
+"N5|ギター|guitar",
+"N5|汚[きたな]い|dirty, messy",
+"N5|嫌[きら]い|disliked, hate",
+"N5|きれい|pretty, beautiful, clean",
+"N5|キロ|kilogram, kilometer (short for キログラム/キロメートル)",
+"N5|ください|please (give me / do for me)",
+"N5|靴[くつ]|shoes",
+"N5|曇[くも]り|cloudy weather",
+"N5|曇[くも]る|to become cloudy, to fog up",
+"N5|暗[くら]い|dark, gloomy",
+"N5|〜くらい|about, approximately (also ぐらい)",
+"N5|クラス|class (group of students), grade level",
+"N5|グラム|gram",
+"N5|警官[けいかん]|police officer",
+"N5|消[け]す|to turn off, to erase, to put out",
+"N5|結構[けっこう]|fine, enough (no thanks), quite",
+"N5|玄関[げんかん]|entrance, front door, entryway",
+"N5|〜個[こ]|counter for small objects",
+"N5|交差点[こうさてん]|intersection, crossing",
+"N5|コート|coat; court (tennis etc.)",
+"N5|コーヒー|coffee",
+"N5|ここ|here, this place",
+"N5|こちら|this way, this one, this person (polite)",
+"N5|こっち|this way, this side, this one (casual)",
+"N5|コップ|glass, cup (for drinking)",
+"N5|コピーする|to copy, to photocopy",
+"N5|困[こま]る|to be troubled, to be at a loss",
+"N5|これ|this, this one",
+"N5|〜ごろ|around, about (time); also ころ, time when",
+"N5|こんな|such, like this, this kind of",
+"N5|さあ|come on, well (let's), hmm (I'm not sure)",
+"N5|〜歳[さい]|years old (age counter)",
+"N5|財布[さいふ]|wallet, purse",
+"N5|咲[さ]く|to bloom, to blossom",
+"N5|差[さ]す|to put up (an umbrella), to shine in",
+"N5|〜冊[さつ]|counter for books, magazines",
+"N5|雑誌[ざっし]|magazine",
+"N5|砂糖[さとう]|sugar",
+"N5|〜さん|Mr., Ms. (polite name suffix)",
+"N5|塩[しお]|salt",
+"N5|しかし|however, but",
+"N5|静[しず]か|quiet, calm, peaceful",
+"N5|閉[し]まる|to close, to be shut (intransitive)",
+"N5|閉[し]める|to close, to shut (transitive)",
+"N5|締[し]める|to tie, to fasten, to tighten",
+"N5|じゃあ|well then, in that case (also じゃ)",
+"N5|シャツ|shirt",
+"N5|シャワー|shower",
+"N5|丈夫[じょうぶ]|strong, sturdy, healthy",
+"N5|しょうゆ|soy sauce (醤油)",
+"N5|吸[す]う|to smoke, to breathe in, to suck",
+"N5|スカート|skirt",
+"N5|〜すぎ|too much (〜すぎる); past, after (time)",
+"N5|すぐに|immediately, right away, soon (also すぐ)",
+"N5|涼[すず]しい|cool, refreshing (weather, air)",
+"N5|〜ずつ|each, at a time, little by little",
+"N5|ストーブ|heater, stove (for heating)",
+"N5|スプーン|spoon",
+"N5|スポーツ|sport(s)",
+"N5|ズボン|trousers, pants",
+"N5|する|to do; to wear (accessories); to cost",
+"N5|座[すわ]る|to sit, to take a seat",
+"N5|背[せい]|height, stature (also read せ)",
+"N5|セーター|sweater, jumper",
+"N5|せっけん|soap (石鹸)",
+"N5|狭[せま]い|narrow, small (space), cramped",
+"N5|ゼロ|zero",
+"N5|全部[ぜんぶ]|all, everything, the whole",
+"N5|そう|so, like that, yes (そうです = that's right)",
+"N5|掃除[そうじ]|cleaning, sweeping",
+"N5|そして|and, and then (also そうして)",
+"N5|そこ|there, that place (near you)",
+"N5|そちら|that way, there, you/your side (polite)",
+"N5|そっち|there, that way, that one (casual)",
+"N5|その|that (near you), the",
+"N5|そば|beside, near; soba (buckwheat noodles)",
+"N5|それ|that, that one (near you)",
+"N5|それから|and then, after that, also",
+"N5|それでは|well then, in that case (formal)",
+"N5|〜だけ|only, just, as much as",
+"N5|たくさん|many, a lot, plenty (沢山)",
+"N5|タクシー|taxi",
+"N5|〜たち|plural suffix (people)",
+"N5|縦[たて]|length, vertical, height",
+"N5|頼[たの]む|to ask, to request, to order",
+"N5|たばこ|cigarettes, tobacco",
+"N5|卵[たまご]|egg",
+"N5|だれ|who (誰)",
+"N5|だれか|someone, somebody, anyone",
+"N5|だんだん|gradually, little by little (段々)",
+"N5|違[ちが]う|to differ, to be wrong, no (that's not it)",
+"N5|ちょうど|exactly, just, right (丁度)",
+"N5|ちょっと|a little, a bit, a moment; um (hesitation)",
+"N5|疲[つか]れる|to get tired, to be exhausted",
+"N5|次[つぎ]|next, following",
+"N5|机[つくえ]|desk",
+"N5|つける|to turn on, to attach, to put on",
+"N5|勤[つと]める|to work for, to be employed",
+"N5|つまらない|boring, dull, trivial",
+"N5|冷[つめ]たい|cold (to the touch), cold-hearted",
+"N5|テープ|tape (adhesive, cassette)",
+"N5|テープレコーダー|tape recorder",
+"N5|テーブル|table",
+"N5|できる|can, to be able to, to be made, to be done, to be ready",
+"N5|テスト|test, exam",
+"N5|では|well then, so, in that case",
+"N5|デパート|department store",
+"N5|でも|but, however; even",
+"N5|テレビ|television, TV",
+"N5|戸[と]|door (Japanese-style), sliding door",
+"N5|ドア|door (Western-style)",
+"N5|トイレ|toilet, restroom, bathroom",
+"N5|どう|how, in what way",
+"N5|どうして|why, how come",
+"N5|どうぞ|please, go ahead, here you are",
+"N5|どうも|thanks; very; somehow",
+"N5|どこ|where, what place",
+"N5|どちら|which (of two), where, who (polite)",
+"N5|どっち|which (of two), which way (casual)",
+"N5|とても|very, extremely; (not) at all",
+"N5|どなた|who (polite)",
+"N5|隣[となり]|next to, next door, neighbor",
+"N5|どの|which (+ noun)",
+"N5|飛[と]ぶ|to fly, to jump",
+"N5|取[と]る|to take, to get, to pick up, to pass",
+"N5|撮[と]る|to take (a photo), to film",
+"N5|どれ|which one (of three or more)",
+"N5|どんな|what kind of",
+"N5|ナイフ|knife",
+"N5|鳴[な]く|to cry, to chirp, to bark (animals)",
+"N5|なぜ|why",
+"N5|〜など|et cetera, and so on, such as",
+"N5|並[なら]ぶ|to line up, to stand in a row",
+"N5|並[なら]べる|to line up, to arrange, to set out",
+"N5|なる|to become, to get, to turn into",
+"N5|にぎやか|lively, bustling, busy",
+"N5|ニュース|news",
+"N5|庭[にわ]|garden, yard",
+"N5|脱[ぬ]ぐ|to take off (clothes, shoes)",
+"N5|ぬるい|lukewarm, tepid",
+"N5|ネクタイ|necktie, tie",
+"N5|猫[ねこ]|cat",
+"N5|寝[ね]る|to sleep, to go to bed, to lie down",
+"N5|ノート|notebook; notes",
+"N5|登[のぼ]る|to climb, to go up",
+"N5|パーティー|party",
+"N5|はい|yes; here (roll call); here you are",
+"N5|〜杯[はい]|counter for cupfuls, glasses, bowls",
+"N5|灰皿[はいざら]|ashtray",
+"N5|はく|to put on, to wear (shoes, pants, skirts)",
+"N5|箱[はこ]|box",
+"N5|橋[はし]|bridge",
+"N5|箸[はし]|chopsticks",
+"N5|初[はじ]めて|for the first time",
+"N5|バス|bus; bath",
+"N5|バター|butter",
+"N5|働[はたら]く|to work, to labor",
+"N5|貼[は]る|to stick, to paste, to put up",
+"N5|パン|bread",
+"N5|ハンカチ|handkerchief",
+"N5|〜匹[ひき]|counter for small animals",
+"N5|引[ひ]く|to pull, to draw, to subtract, to catch (a cold), to look up",
+"N5|弾[ひ]く|to play (piano, guitar, strings)",
+"N5|暇[ひま]|free time, spare time; free, not busy",
+"N5|ひらがな|hiragana",
+"N5|フィルム|film (camera roll)",
+"N5|封筒[ふうとう]|envelope",
+"N5|プール|swimming pool",
+"N5|フォーク|fork",
+"N5|吹[ふ]く|to blow (wind, breath, instruments)",
+"N5|太[ふと]い|thick, fat",
+"N5|降[ふ]る|to fall (rain, snow)",
+"N5|ページ|page",
+"N5|ベッド|bed",
+"N5|ペット|pet",
+"N5|辺[へん]|area, vicinity, around here",
+"N5|ペン|pen",
+"N5|ボールペン|ballpoint pen",
+"N5|ポケット|pocket",
+"N5|欲[ほ]しい|want, wanted, desired",
+"N5|ポスト|mailbox, postbox, post, position",
+"N5|細[ほそ]い|thin, slender, narrow, fine",
+"N5|ボタン|button",
+"N5|ホテル|hotel",
+"N5|〜枚[まい]|counter for flat things",
+"N5|まずい|bad-tasting, awful, awkward",
+"N5|また|again, also, and, moreover",
+"N5|まだ|still, not yet",
+"N5|まっすぐ|straight, directly",
+"N5|マッチ|match (for lighting)",
+"N5|窓[まど]|window",
+"N5|磨[みが]く|to brush (teeth), polish, improve",
+"N5|緑[みどり]|green, greenery",
+"N5|皆[みな]さん|everyone, all of you",
+"N5|耳[みみ]|ear, hearing",
+"N5|みんな|everyone, all, everything",
+"N5|向[む]こう|over there, beyond, other side, the other party",
+"N5|難[むずか]しい|difficult, hard",
+"N5|メートル|meter, metre",
+"N5|めがね|glasses, spectacles",
+"N5|もう|already, anymore, soon, more, another",
+"N5|もしもし|hello (on the phone)",
+"N5|もっと|more, longer, further",
+"N5|門[もん]|gate",
+"N5|やさしい|easy, simple, plain",
+"N5|やる|to do, to give (to inferiors, animals)",
+"N5|ゆっくり|slowly, leisurely, at ease (also ゆっくりと)",
+"N5|よく|often, well, skillfully, a lot",
+"N5|横[よこ]|side, beside, horizontal, width",
+"N5|呼[よ]ぶ|to call, call out, invite, name",
+"N5|ラジオ|radio",
+"N5|ラジカセ|radio cassette player, boombox (ラジオカセット)",
+"N5|零[れい]|zero, nought",
+"N5|冷蔵庫[れいぞうこ]|refrigerator, fridge",
+"N5|レコード|record (vinyl), record (best result)",
+"N5|レストラン|restaurant",
+"N5|ワイシャツ|dress shirt, business shirt",
+"N5|若[わか]い|young, youthful",
+"N5|忘[わす]れる|to forget, to leave behind",
+"N5|渡[わた]す|to hand over, give, pass",
+"N5|渡[わた]る|to cross, go across",
+"N4|踏[ふ]む|to step on, tread on",
+"N4|すっと|quickly, smoothly, quietly, refreshed",
+"N4|盗[ぬす]む|to steal, rob",
+"N4|たいてい|usually, generally, mostly",
+"N4|とうとう|finally, at last, in the end",
+"N4|ガソリン|gasoline, petrol",
+"N4|鳴[な]る|to ring, sound, chime",
+"N4|しっかり|firmly, tightly, properly, reliable",
+"N4|苦[にが]い|bitter, unpleasant",
+"N4|沸[わ]く|to boil, heat up, get excited",
+"N4|やっぱり|as expected, after all, also (やはり)",
+"N4|ステレオ|stereo (system)",
+"N4|テキスト|textbook, text",
+"N4|折[お]る|to break, snap, fold, bend",
+"N4|伺[うかが]う|to ask, visit, hear (humble)",
+"N4|僕[ぼく]|I, me (used by males)",
+"N4|必[かなら]ず|always, certainly, without fail",
+"N4|壊[こわ]す|to break, destroy, damage",
+"N4|怒[おこ]る|to get angry, scold",
+"N4|オートバイ|motorcycle",
+"N4|もし|if, in case, supposing",
+"N4|表[おもて]|front, surface, outside, face side",
+"N4|非常[ひじょう]に|extremely, very, greatly",
+"N4|お宅[たく]|(someone's) house, home, your family (polite)",
+"N4|柔[やわ]らかい|soft, tender, gentle",
+"N4|拾[ひろ]う|to pick up, find, gather",
+"N4|ございます|to be, to have (very polite)",
+"N4|比[くら]べる|to compare",
+"N4|ほとんど|almost, mostly, hardly (with negative)",
+"N4|つもり|intention, plan, belief that",
+"N4|だめ|no good, not allowed, useless",
+"N4|正月[しょうがつ]|New Year, New Year holidays",
+"N4|規則[きそく]|rule, regulation",
+"N4|うん|yeah, uh-huh, okay (casual yes)",
+"N4|焼[や]く|to bake, grill, roast, burn",
+"N4|失礼[しつれい]|rudeness, impolite, excuse me",
+"N4|ごみ|trash, garbage, rubbish, dust",
+"N4|アフリカ|Africa",
+"N4|点[てん]|point, mark, score, dot",
+"N4|複雑[ふくざつ]|complicated, complex",
+"N4|彼[かれ]|he, boyfriend",
+"N4|いらっしゃる|to come, to go, to be (honorific)",
+"N4|布団[ふとん]|futon, bedding",
+"N4|泥棒[どろぼう]|thief, burglar",
+"N4|〜製[せい]|made in, made of",
+"N4|〜軒[けん]|counter for houses, buildings",
+"N4|過[す]ぎる|to pass, to exceed, too much (〜すぎる)",
+"N4|レポート|report, paper (also リポート)",
+"N4|葉[は]|leaf",
+"N4|必要[ひつよう]|necessary, need",
+"N4|すると|then, thereupon, in that case",
+"N4|ガラス|glass, pane",
+"N4|厳[きび]しい|strict, severe, harsh",
+"N4|エスカレーター|escalator",
+"N4|絹[きぬ]|silk",
+"N4|ちっとも|not at all (with negative)",
+"N4|深[ふか]い|deep",
+"N4|壊[こわ]れる|to break, to be broken",
+"N4|揺[ゆ]れる|to shake, to sway",
+"N4|落[お]ちる|to fall, to drop, to fail (an exam)",
+"N4|できるだけ|as much as possible, if at all possible",
+"N4|悲[かな]しい|sad, sorrowful",
+"N4|ガス|gas",
+"N4|祈[いの]る|to pray, to wish",
+"N4|盛[さか]ん|thriving, popular, active",
+"N4|アルバイト|part-time job",
+"N4|致[いた]す|to do (humble)",
+"N4|噛[か]む|to bite, to chew",
+"N4|浅[あさ]い|shallow, light (sleep)",
+"N4|うそ|lie, falsehood, no way",
+"N4|それに|besides, moreover, in addition",
+"N4|パート|part-time work (also パートタイム)",
+"N4|〜式[しき]|ceremony, style, type",
+"N4|迎[むか]える|to meet, to welcome, to pick up",
+"N4|触[さわ]る|to touch, to feel",
+"N4|捕[つか]まえる|to catch, to arrest",
+"N4|季節[きせつ]|season",
+"N4|寄[よ]る|to stop by, to drop in, to come near",
+"N4|決[き]まる|to be decided, to be fixed",
+"N4|逃[に]げる|to run away, to escape",
+"N4|だから|so, therefore, that's why",
+"N4|残念[ざんねん]|regrettable, too bad, disappointing",
+"N4|畳[たたみ]|tatami mat",
+"N4|丁寧[ていねい]|polite, careful, thorough",
+"N4|怖[こわ]い|scary, afraid",
+"N4|包[つつ]む|to wrap, to cover",
+"N4|なるべく|as much as possible, if possible",
+"N4|サンドイッチ|sandwich",
+"N4|飾[かざ]る|to decorate, to display",
+"N4|恥[は]ずかしい|embarrassed, ashamed, shy",
+"N4|いくら〜ても|no matter how much",
+"N4|ビル|building (multi-story)",
+"N4|けんかする|to quarrel, to fight",
+"N4|頑張[がんば]る|to do one's best, to hang in there",
+"N4|投[な]げる|to throw",
+"N4|故障[こしょう]|breakdown, malfunction",
+"N4|受[う]ける|to take (a test), to receive, to undergo",
+"N4|そんな|such, that kind of",
+"N4|星[ほし]|star",
+"N4|やっと|at last, finally, barely",
+"N4|ぶどう|grapes",
+"N4|準備[じゅんび]|preparation",
+"N4|倍[ばい]|double, times (〜倍)",
+"N4|痩[や]せる|to lose weight, to become thin",
+"N4|戦争[せんそう]|war",
+"N4|決[き]める|to decide, to choose",
+"N4|調[しら]べる|to look up, to check, to investigate",
+"N4|寝坊[ねぼう]|oversleeping, sleeping in",
+"N4|パパ|papa, dad, daddy",
+"N4|夫[おっと]|husband",
+"N4|坂[さか]|slope, hill",
+"N4|〜てしまう|to end up doing, to finish completely",
+"N4|決[けっ]して|never, by no means (with negative)",
+"N4|連絡[れんらく]|contact, communication, getting in touch",
+"N4|客[きゃく]|guest, customer, visitor",
+"N4|昔[むかし]|old days, long ago, the past",
+"N4|美[うつく]しい|beautiful, lovely",
+"N4|捨[す]てる|to throw away, to discard",
+"N4|なさる|to do (honorific)",
+"N4|どんどん|rapidly, steadily, more and more",
+"N4|適当[てきとう]|suitable, appropriate, half-hearted",
+"N4|壁[かべ]|wall",
+"N4|お礼[れい]|thanks, gratitude, thank-you gift",
+"N4|もらう|to receive, to get, to have someone do",
+"N4|泣[な]く|to cry, to weep",
+"N4|治[なお]る|to get better, to heal, to recover",
+"N4|熱[ねつ]|fever, heat, temperature",
+"N4|お祭[まつ]り|festival",
+"N4|におい|smell, odor, scent",
+"N4|ベル|bell, doorbell, buzzer",
+"N4|おかしい|strange, odd, funny",
+"N4|変[へん]|strange, odd, weird",
+"N4|辞典[じてん]|dictionary, reference book",
+"N4|残[のこ]る|to remain, to be left over, to stay behind",
+"N4|くれる|to give (to me), to do for me",
+"N4|原因[げんいん]|cause, origin",
+"N4|驚[おどろ]く|to be surprised, to be amazed",
+"N4|いただく|to receive (humble), to eat, to drink (humble)",
+"N4|もちろん|of course, certainly",
+"N4|漬[つ]ける|to soak, to pickle, to dip",
+"N4|受付[うけつけ]|reception desk, receptionist, acceptance",
+"N4|スクリーン|screen (movie, display)",
+"N4|増[ふ]える|to increase, to grow in number",
+"N4|または|or, or else, either",
+"N4|けが|injury, wound, to get hurt",
+"N4|選[えら]ぶ|to choose, to select",
+"N4|〜ばかり|only, nothing but, just (did)",
+"N4|サラダ|salad",
+"N4|届[とど]ける|to deliver, to send, to report (to police)",
+"N4|あいさつ|greeting, to greet, short speech",
+"N4|確[たし]か|certain, sure, if I remember correctly",
+"N4|ステーキ|steak",
+"N4|予定[よてい]|plan, schedule, arrangement",
+"N4|オーバー|over, exceeding, exaggerated, overcoat",
+"N4|乾[かわ]く|to dry, to get dry, to be thirsty",
+"N4|石[いし]|stone, rock, pebble",
+"N4|踊[おど]る|to dance",
+"N4|細[こま]かい|small, fine, detailed, small change",
+"N4|塗[ぬ]る|to paint, to spread, to apply",
+"N4|珍[めずら]しい|rare, unusual, uncommon",
+"N4|お嬢[じょう]さん|(someone's) daughter, young lady",
+"N4|探[さが]す|to look for, to search, to seek",
+"N4|形[かたち]|shape, form",
+"N4|すっかり|completely, totally, all",
+"N4|アナウンサー|announcer, newscaster",
+"N4|消[け]しゴム|eraser, rubber",
+"N4|寂[さび]しい|lonely, lonesome, sad",
+"N4|育[そだ]てる|to raise, to bring up, to grow",
+"N4|お祝[いわ]い|celebration, congratulations, congratulatory gift",
+"N4|案内[あんない]|guidance, guiding, showing around, information",
+"N4|連[つ]れる|to take (someone) along, to bring (someone)",
+"N4|技術[ぎじゅつ]|technology, technique, skill",
+"N4|ジャム|jam",
+"N4|鏡[かがみ]|mirror",
+"N4|はず|should be, expected to, supposed to",
+"N4|法律[ほうりつ]|law",
+"N4|進[すす]む|to advance, to go forward, to progress",
+"N4|貿易[ぼうえき]|trade, commerce",
+"N4|反対[はんたい]|opposition, objection, opposite",
+"N4|おる|to be, to exist (humble), to be doing (humble)",
+"N4|申[もう]す|to say, to be called (humble)",
+"N4|ご覧[らん]になる|to see, to look (honorific)",
+"N4|泊[と]まる|to stay overnight, to lodge",
+"N4|よろしい|good, all right, fine (polite)",
+"N4|おつり|change (money returned)",
+"N4|チェックする|to check",
+"N4|ワープロ|word processor",
+"N4|喜[よろこ]ぶ|to be glad, to be delighted, to rejoice",
+"N4|みな|everyone, everybody, all",
+"N4|ごちそう|feast, treat, to treat (someone to a meal)",
+"N4|踊[おど]り|dance, dancing",
+"N4|引[ひ]っ越[こ]す|to move (house), to relocate",
+"N4|冷房[れいぼう]|air conditioning, cooling",
+"N4|亡[な]くなる|to pass away, to die",
+"N4|はっきり|clearly, distinctly, plainly",
+"N4|港[みなと]|port, harbor",
+"N4|予約[よやく]|reservation, booking, appointment",
+"N4|すごい|amazing, great, terrible, very",
+"N4|片付[かたづ]ける|to tidy up, to put away, to finish",
+"N4|パソコン|personal computer, PC",
+"N4|彼[かれ]ら|they, them",
+"N4|アメリカ|America, United States",
+"N4|おもちゃ|toy",
+"N4|暮[く]れる|to get dark, to end (day, year)",
+"N4|釣[つ]る|to fish, to catch (fish)",
+"N4|〜ちゃん|suffix for children, close friends",
+"N4|打[う]つ|to hit, to strike, to type",
+"N4|あんな|that kind of, such (as that)",
+"N4|謝[あやま]る|to apologize",
+"N4|米[こめ]|rice (uncooked)",
+"N4|邪魔[じゃま]|hindrance, in the way, bother",
+"N4|隅[すみ]|corner, nook",
+"N4|夢[ゆめ]|dream",
+"N4|喉[のど]|throat",
+"N4|周[まわ]り|surroundings, around, people nearby",
+"N4|歴史[れきし]|history",
+"N4|血[ち]|blood",
+"N4|〜続[つづ]ける|to keep doing, continue ~ing",
+"N4|毛[け]|hair (body), fur, wool",
+"N4|ひどい|terrible, awful, cruel, severe",
+"N4|例[たと]えば|for example",
+"N4|なかなか|quite, considerably; (not) easily",
+"N4|ずいぶん|very, quite, a lot",
+"N4|しかる|to scold, to tell off",
+"N4|サンダル|sandals",
+"N4|びっくりする|to be surprised, startled",
+"N4|うまい|delicious; skillful; going well",
+"N4|変[か]える|to change, to alter (something)",
+"N4|沸[わ]かす|to boil (water), to heat",
+"N4|レジ|cash register, checkout",
+"N4|しばらく|for a while, a little while",
+"N4|経済[けいざい]|economy, economics",
+"N4|こう|like this, this way, so",
+"N4|ぜひ|by all means, definitely, please do",
+"N4|裏[うら]|back, reverse side, behind",
+"N4|ため|for the sake of, in order to, because of",
+"N4|おいでになる|to come, go, be (honorific)",
+"N4|変[か]わる|to change, to be different",
+"N4|済[す]む|to finish, to be settled, to get by",
+"N4|ハンバーグ|hamburger steak, hamburg",
+"N4|きっと|surely, certainly, no doubt",
+"N4|まず|first, first of all, to begin with",
+"N4|折[お]れる|to break (bones, sticks), to be folded; to turn",
+"N4|伝[つた]える|to tell, to convey, to pass on",
+"N4|島[しま]|island",
+"N4|滑[すべ]る|to slip, to slide, to ski",
+"N4|それほど|to that extent, not so much",
+"N4|〜まま|as is, unchanged, while still ~",
+"N4|プレゼント|present, gift",
+"N4|〜によると|according to",
+"N4|妻[つま]|(my) wife",
+"N4|固[かた]い|hard, firm, stiff (also 硬い/堅い)",
+"N4|スーツ|suit",
+"N4|危険[きけん]|danger, dangerous, risk",
+"N4|髪[かみ]|hair (on the head)",
+"N4|それで|and then, so, because of that",
+"N4|枝[えだ]|branch, twig",
+"N4|専門[せんもん]|specialty, major (field of study)",
+"N4|そろそろ|soon, it's about time, slowly",
+"N4|騒[さわ]ぐ|to make noise, to make a fuss",
+"N4|尋[たず]ねる|to ask, to inquire",
+"N4|政治[せいじ]|politics, government",
+"N4|ファックス|fax",
+"N4|負[ま]ける|to lose, to be defeated; to give a discount",
+"N4|指輪[ゆびわ]|ring (for a finger)",
+"N4|講義[こうぎ]|lecture (at university)",
+"N4|そんなに|so much, that much, like that",
+"N4|腕[うで]|arm; skill, ability",
+"N4|訳[わけ]|reason, meaning, circumstances",
+"N4|似[に]る|to resemble, to look like",
+"N4|暖房[だんぼう]|heating, heater",
+"N4|留守[るす]|absence, being away from home",
+"N4|寺[てら]|Buddhist temple",
+"N4|慣[な]れる|to get used to, to become accustomed",
+"N4|なるほど|I see, indeed, that makes sense",
+"N4|笑[わら]う|to laugh, to smile",
+"N4|ご存[ぞん]じ|knowing (honorific)",
+"N4|アジア|Asia",
+"N4|褒[ほ]める|to praise, to compliment",
+"N4|あ|ah, oh (surprise, realization)",
+"N4|最[もっと]も|most, extremely",
+"N4|値段[ねだん]|price",
+"N4|久[ひさ]しぶり|after a long time, long time no see",
+"N4|カーテン|curtain",
+"N4|遅[おく]れる|to be late, to be delayed",
+"N4|太[ふと]る|to gain weight, to get fat",
+"N4|よう|way, manner; like, as if (〜ように/〜ような)",
+"N4|〜おき|every other ~, at intervals of ~",
+"N4|最初[さいしょ]|first, beginning",
+"N4|ご〜|honorific prefix (mainly on Sino-Japanese words; cf. お〜)",
+"N4|直[なお]る|to be fixed, be repaired, get better",
+"N4|直[なお]す|to fix, repair, correct",
+"N4|続[つづ]く|to continue, last, follow",
+"N4|約束[やくそく]|promise, appointment, plans",
+"N4|億[おく]|hundred million",
+"N4|払[はら]う|to pay; to brush off",
+"N4|焼[や]ける|to be grilled, be baked, burn, get tanned",
+"N4|君[きみ]|you (familiar, mainly male speech)",
+"N4|冷[ひ]える|to get cold, cool down, be chilled",
+"N4|つく|to come on, be switched on, be lit",
+"N4|かまう|to mind, care about; to look after",
+"N4|落[お]とす|to drop, lose; to fail (a test)",
+"N4|割[わ]れる|to break, crack, split",
+"N4|いじめる|to bully, tease, torment",
+"N4|回[まわ]る|to turn, go around, rotate (回す = to turn something)",
+"N4|〜君[くん]|suffix for boys and junior males (like Mr.)",
+"N4|おっしゃる|to say (honorific of 言う)",
+"N4|眠[ねむ]い|sleepy, drowsy",
+"N4|濡[ぬ]れる|to get wet",
+"N4|倒[たお]れる|to fall over, collapse, fall ill",
+"N4|スーパー|supermarket (short for スーパーマーケット)",
+"N4|アクセサリー|accessory, jewelry",
+"N4|向[む]かう|to head for, go toward; to face",
+"N4|ほど|about, extent; (not) as ~ as",
+"N4|失敗[しっぱい]|failure, mistake",
+"N4|移[うつ]る|to move, transfer, shift; (illness) to spread",
+"N4|スーツケース|suitcase",
+"N4|ひげ|beard, mustache, whiskers",
+"N4|紹介[しょうかい]|introduction",
+"N4|けれども|but, although (also けれど)",
+"N4|舟[ふね]|boat (small, often rowed)",
+"N4|〜について|about, concerning, regarding",
+"N4|コンサート|concert",
+"N4|虫[むし]|insect, bug",
+"N4|優[やさ]しい|kind, gentle",
+"N4|コンピューター|computer (also コンピュータ)",
+"N4|植[う]える|to plant, grow",
+"N4|汚[よご]れる|to get dirty, become stained",
+"N4|勝[か]つ|to win, beat",
+"N4|砂[すな]|sand",
+"N4|警察[けいさつ]|police; police station",
+"N4|取[と]り替[か]える|to exchange, replace, swap",
+"N4|簡単[かんたん]|simple, easy",
+"N4|まいる|to go, to come (humble)",
+"N4|全然[ぜんぜん]|(not) at all; completely",
+"N4|もうすぐ|soon, any moment now",
+"N4|戻[もど]る|to return, come back, go back",
+"N4|ケーキ|cake",
+"N4|草[くさ]|grass, weed",
+"N4|混[こ]む|to be crowded, be busy (also written 込む)",
+"N4|この頃[ごろ]|these days, recently",
+"N4|訪[たず]ねる|to visit",
+"N4|看護婦[かんごふ]|nurse (female; now usually 看護師)",
+"N4|相談[そうだん]|consultation, discussion, advice",
+"N4|ガソリンスタンド|gas station, filling station",
+"N4|テニス|tennis",
+"N4|眠[ねむ]る|to sleep, fall asleep",
+"N4|翻訳[ほんやく]|translation",
+"N4|おかげ|thanks to, owing to (おかげで)",
+"N4|娘[むすめ]|daughter; girl",
+"N4|湯[ゆ]|hot water; bath (usually お湯)",
+"N4|競争[きょうそう]|competition, contest, race",
+"N4|湖[みずうみ]|lake",
+"N4|糸[いと]|thread, string",
+"N4|関係[かんけい]|relationship, connection, relation",
+"N4|ピアノ|piano",
+"N4|棚[たな]|shelf, rack",
+"N4|タイプ|type, kind; one's type",
+"N4|すり|pickpocket",
+"N4|嬉[うれ]しい|happy, glad",
+"N4|アルコール|alcohol",
+"N4|ソフト|soft, gentle; software",
+"N4|だいぶ|considerably, quite, a lot",
+"N4|指[ゆび]|finger, toe",
+"N4|これから|from now on, after this",
+"N4|たまに|occasionally, once in a while"
+];
+// Part of speech of every word, in WORDLIST order, one letter each (see POS); N = a noun that also takes する.
+const POSCODE = "uuuudunduuddudnueuduenuNuunffnnnnnddnnNnuuuuuuuuuueununnffnnnneenennnnnunnnnnnnnnndpfpdppppnnnnnNdnnnnnnnaffnnnnnninaaananaadnnanennnnnnnnNnnnfnnnNnnnnnnnnnnfnfennnndffndnnnfnnnnnnnnnnnnnnnnnnnnnneannnndfnnannddnnnvnNNvnnvnNNNnnenfnnnnnnnnnnnienniuunenennnnnnnvnnnnnnnvnvnvnNnvnnefnennnnnnnnnnnvnnnnnennnnnnnnnvvvvnNnNnvvnvnnNnnnuunnuunuuunanvnnvvvvnannnNnnvvvvvnuunuuuuunuuuvpdfanenduunneuununnnnnnneffnnnnnnnnnnnnNfnvvnnnvnnneNnnvvvnNNNnvnenNniannannnneneeeeinivvnNNnennennnnnnnnnpnnnnnnnnninnnnennnnnnnuuuuNnNnnnnvnnfnnnnnnnandnnnnvnnnnNnnnnvnnneennnnnanvnnnnfnpnanNannnnnnnnnvannnnfnnnnnvNnvNnnannvnveeiNpppNNnnNNaNNNfNvvNvvveeavvnannnaannfnnNnnnnnnnnnnnNNninnnfndnvvvvnvvNiiNvnNnnniNNnnNnnnvvvandnvNviaindnndiddvnannvninnvannnnnnennnevvvnnnvnvieidnniaevvvvinnnNnnnnnnnennvvenvNvnvvNvnadnvvvnnnnnnnnnNnnNnnnnnnnnnnnnivnnnnnnnnNnnNvvnnnnvenvnfnnvfnnnfnnnvivnnNnnnnnnnneevnnnnnnnnnnvnnnnnnnvNdnniannnnNNninnninNinnNdvNnNNnNnvnvinnnnfnnNvNviannnnnvNnnnvvvnnninnnnenfnnNfnnvinniinvvvninnannvNieannnneniNnvninnnnvNvnvnNNnnnjpipiippnpviidnvpijpppniindavviinjnnfivnnnnvinnnnvnffnvnvnnnnnvnifnnfvniaanennvifnnnvanfnnnpppnvvpfpjfnvvfnnfncavvvcnnanvnfdifnnnnvvnnniundNcppppnpccfdnfnvnnppdvddvnnvviinnnvNcncnnnnddddpppdpnpvvvppnvdevvvannvinnvnvnjfnvnnndnnvvnnfvvannnnnvivnnnnnnnininnfidddnnvnnnnninndjdnivddnvnnunnnnivvvvdvddnvdivdnnvvpdvvndndnivevdnannjvNnnnapvnnffvnnacninndivvvdinvaNvvincnfvvvnvvvcanaivdnvienvvvNvpndnNnvnvvNnnnedNnnivvdannvvvnnnnianvvnvvdvnnvcNvenvNannNvnvivinvndnnivnNvnnnenvnNvvvvinvnvnNnvnvdnNivnpnnvvfvpvnNnnnnnnenidddvnvivvndnddnnvvvnddvvnvdeNeninancnndvvnNvnNdnnvnnnvjvnnvjdnanvvnfnfvvvNuvvpvvvvvvvfvivvnnvnNvnnNcnenninvvvnnvavddvnnvdvnNnnvNnnnNnnNnnnninndndd";
 
 const RUBY = /([一-鿿々A-Z0-9○×]+)\[([^\]]+)\]/g;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1527,7 +2235,7 @@ function wordFor(jp, gloss, k, tag) {
     WORDLIST.push({ i, jp, gloss, tag, plain: plainOf(jp), kana: kanaOf(jp), id, kanji: [] });
     wordIndex.set(jp, i);
   }
-  if (!WORDLIST[i].kanji.includes(k)) WORDLIST[i].kanji.push(k);
+  if (k && !WORDLIST[i].kanji.includes(k)) WORDLIST[i].kanji.push(k);
   return i;
 }
 GROUPS.forEach((g, gi) => {
@@ -1546,6 +2254,31 @@ GROUPS.forEach((g, gi) => {
     });
   });
 });
+EXTRA.forEach(line => {
+  const [lv, jp, gloss] = line.split("|");
+  const i = wordFor(jp, gloss, null, lv);
+  WORDLIST[i].extra = true;
+});
+// Parts of speech: key, letter in POSCODE, name.
+const POS = [
+  { key: "verb", c: "v", name: "Verbs" },
+  { key: "suru", c: "N", name: "する verbs", note: "nouns that also work as verbs with する" },
+  { key: "noun", c: "nN", name: "Nouns" },
+  { key: "i-adj", c: "i", name: "い-adjectives" },
+  { key: "na-adj", c: "a", name: "な-adjectives" },
+  { key: "adverb", c: "d", name: "Adverbs" },
+  { key: "conj", c: "c", name: "Conjunctions" },
+  { key: "pronoun", c: "p", name: "Pronouns & question words" },
+  { key: "number", c: "u", name: "Numbers" },
+  { key: "affix", c: "f", name: "Counters, prefixes & suffixes" },
+  { key: "expr", c: "e", name: "Expressions & phrases" },
+  { key: "interj", c: "j", name: "Interjections" }
+];
+const POS_AT = new Map(POS.map(p => [p.key, p]));
+const posLetter = wi => POSCODE[wi] || "";
+const hasPos = (wi, p) => p.c.includes(posLetter(wi));
+const posName = wi => { const p = POS.find(x => x.key !== "suru" && x.c.includes(posLetter(wi))); return p ? p.name : ""; };
+const EXTRA_WIS = WORDLIST.filter(w => w.extra).map(w => w.i);
 const KANJI_AT = new Map(KANJI.map((x, i) => [x.k, i]));
 const ID_AT = new Map(WORDLIST.map(w => [w.id, w.i]));
 
@@ -1875,6 +2608,8 @@ function parseHash() {
     return { type: "word", wi: Number(parts[1]), ki: KANJI[k] ? k : null };
   }
   if (parts[0] === "r" && parts[1] && parts[1][0] === "k" && KANJI[Number(parts[1].slice(1))]) return { type: "recall", key: parts[1] };
+  if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
+  if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
   if (parts[0] === "drill") return { type: "drill" };
   if (parts[0] === "progress") return { type: "progress" };
   const lv = LEVELS.find(l => l.slug === parts[0]);
@@ -1892,6 +2627,8 @@ function go(hash, replace) {
   else location.hash = hash;
 }
 function parentHash(r) {
+  if (r.type === "recall" && r.f) return wordsHash(r.f);
+  if (r.type === "word" && sideKanjiFor(r) == null) return wordsHash(listFor(r.wi).f);
   if (r.type === "word" || r.type === "recall") {
     const ki = r.type === "word" ? sideKanjiFor(r) : Number(r.key.slice(1));
     return ki == null ? "#" : kanjiHref(ki);
@@ -1931,7 +2668,8 @@ function render() {
   else if (R.type === "word") renderWord(R);
   else if (R.type === "drill") renderDrill();
   else if (R.type === "progress") renderProgress();
-  else renderRecall(R.key);
+  else if (R.type === "words") renderWords(R);
+  else renderRecall(R);
   $("progbtn").setAttribute("aria-current", R.type === "progress" ? "page" : "false");
   paintMarks();
   paintPath();
@@ -1949,6 +2687,15 @@ function paintPath() {
   else if (r.type === "set") {
     html += s + '<span class="cur">' + r.lv.slug + '</span>';
     title = r.lv.name + " · " + SITE;
+  } else if (r.type === "words" || (r.type === "recall" && r.f) || (r.type === "word" && sideKanjiFor(r) == null)) {
+    const f = r.f || listFor(r.wi).f;
+    const t = wordsTitle(f);
+    if (r.type === "words") { html += s + a("#words", "words") + s + '<span class="cur">' + esc(t.toLowerCase()) + '</span>'; title = t + " · " + SITE; }
+    else {
+      html += s + a("#words", "words") + s + a(wordsHash(f), esc(t.toLowerCase()), "mid");
+      if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
+      else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + t + " · " + SITE; }
+    }
   } else if (r.type === "word" || r.type === "recall") {
     const ki = r.type === "word" ? sideKanjiFor(r) : Number(r.key.slice(1));
     if (ki != null) {
@@ -1978,6 +2725,7 @@ const LEGEND = {
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
+  words: [[["j", "k"], "move"], [["↵"], "open"], [["y"], "known"], [["n"], "drill me"], [["r"], "recall"], [["D"], "drill list"], [["S"], "sentence drill"], [["esc"], "back"]],
   progress: [[["j", "k"], "move"], [["↵"], "open"], [["d"], "drill me"], [["esc"], "back"], [["/"], "search"]]
 };
 function legendKey() {
@@ -1995,7 +2743,8 @@ function paintStatus() {
   else if (R.type === "word") where = "w" + pad(R.wi, 4) + (markOf(R.wi) ? " · " + (markOf(R.wi) === "known" ? "known" : "drill me") : "");
   else if (R.type === "drill") where = S && S.cards ? (S.done ? "done · " : Math.min(S.i + 1, S.cards.length) + "/" + S.cards.length + " · ") + S.got + " right" : plural(wordsMarked("drill").length, "word") + " marked drill me";
   else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
-  else where = R.key;
+  else if (R.type === "words") where = wordsTitle(R.f) + " · " + plural(wordsOf(R.f).length, "word");
+  else where = R.f ? wordsTitle(R.f) : R.key;
   $("statusline").innerHTML = '<span class="modebadge">' + esc(mode) + '</span><span class="where">' + esc(where) + '</span>' +
     '<span class="keys">' + LEGEND[lk].map(x => K(x[0], x[1])).join("") + '</span>';
 }
@@ -2030,11 +2779,115 @@ function renderHome() {
         '<div><div class="mosaic">' + lv.kis.map(tileHtml).join("") + '</div></div>' +
       '</article>';
     }).join("") + '</div>' +
+    (EXTRA_WIS.length ? '<div class="sechead"><span class="label">Other words</span></div>' +
+    '<a class="morep nav" href="#words/other"><span class="mnum"><b>' + EXTRA_WIS.length + '</b> words</span>' +
+      '<span class="mtxt">On the N5 / N4 lists but not under any kanji here: kana words like これ, どこ, たくさん, loanwords, and words with kanji outside these lists. Ten sentences each, with audio.</span>' +
+      '<span class="mlv">' + ["n5", "n4"].map(l => '<b>' + EXTRA_WIS.filter(wi => wordLv(wi) === l).length + '</b> ' + l.toUpperCase()).join(" · ") + ' · ' + countMarks(EXTRA_WIS).known + ' known</span><span class="op">Open <span aria-hidden="true">→</span></span></a>' : '') +
+    '<div class="sechead"><span class="label">Words by type</span><a class="mini" href="#words">all words →</a></div>' +
+    '<div class="ptiles">' + POS.map(p => {
+      const ws = wordsOf({ pos: p.key }), c = countMarks(ws);
+      if (!ws.length) return "";
+      return '<a class="ptile nav" href="#words/' + p.key + '"><b>' + esc(p.name) + '</b><span>' + ws.length + ' words · ' + c.known + ' known</span>' +
+        '<span class="bar" aria-hidden="true"><i style="width:' + (c.known / ws.length * 100).toFixed(1) + '%"></i></span></a>';
+    }).join("") + '</div>' +
     '<p class="homekeys"><span><kbd>/</kbd> search kanji, kana, romaji or English</span><span><kbd>j</kbd><kbd>k</kbd> move</span><span><kbd>d</kbd> drill me</span><span><kbd>c</kbd> colour</span><span><kbd>?</kbd> every shortcut</span></p>' +
     '</div>';
   restoreSel("home");
 }
 
+
+/* ---------- word lists: by part of speech, level, and kanji / other ---------- */
+// f = {pos: POS key or null, lv: "n5" | "n4" | null, src: "kanji" (under a kanji) | "other" (EXTRA) | null}
+function parseWords(parts) {
+  const f = { pos: null, lv: null, src: null };
+  parts.forEach(p => {
+    if (POS_AT.has(p)) f.pos = p;
+    else if (p === "n5" || p === "n4") f.lv = p;
+    else if (p === "other" || p === "kanji") f.src = p;
+  });
+  return f;
+}
+const wordsHash = f => "#words" + (f.src ? "/" + f.src : "") + (f.pos ? "/" + f.pos : "") + (f.lv ? "/" + f.lv : "");
+const wordLv = wi => { const t = WORDLIST[wi].tag || ""; return /^N5/.test(t) ? "n5" : /^N4/.test(t) ? "n4" : /^G/.test(t) ? "g" : "x"; };
+const LV_GROUPS = [["n5", "N5"], ["n4", "N4"], ["g", "Genki only"], ["x", "Not on the N5 / N4 lists"]];
+function wordsOf(f) {
+  const p = f.pos ? POS_AT.get(f.pos) : null;
+  const out = [];
+  WORDLIST.forEach(w => {
+    if (f.src && (f.src === "other") !== !!w.extra) return;
+    if (p && !hasPos(w.i, p)) return;
+    if (f.lv && wordLv(w.i) !== f.lv) return;
+    if (!showGenki && isGenki(w.i)) return;
+    out.push(w.i);
+  });
+  // N5 first, then N4, then the rest; list order within each.
+  const rank = { n5: 0, n4: 1, g: 2, x: 3 };
+  return out.map((wi, j) => [wi, rank[wordLv(wi)] * 1e5 + j]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+function wordsTitle(f) {
+  let t = f.pos ? POS_AT.get(f.pos).name : f.src === "other" ? "Other words" : f.src === "kanji" ? "Words under a kanji" : "All words";
+  if (f.pos && f.src === "other") t = "Other words · " + t;
+  if (f.pos && f.src === "kanji") t += " under a kanji";
+  if (f.lv) t += " · " + f.lv.toUpperCase();
+  return t;
+}
+const POS_SHORT = { v: "verb", N: "noun · する", n: "noun", i: "い-adj", a: "な-adj", d: "adverb", c: "conjunction", p: "pronoun", u: "number", f: "affix", e: "expression", j: "interjection" };
+function listRow(wi, showPos) {
+  const w = WORDLIST[wi];
+  return '<div class="wrow" data-mw="' + wi + '"' + (isGenki(wi) ? ' data-g="1"' : '') + '>' + sayBtn(wi) +
+    '<a class="wd nav" href="#w/' + wi + '"><span class="dot" aria-hidden="true"></span><span class="w" lang="ja">' + toRuby(w.jp) + '</span>' +
+    '<span class="g">' + esc(w.gloss) + (showPos && POS_SHORT[posLetter(wi)] ? ' <i class="pos">' + POS_SHORT[posLetter(wi)] + '</i>' : '') + '</span>' + tagHtml(w.tag) +
+    '<span class="go" aria-hidden="true">›</span></a>' + mkHtml(wi) + '</div>';
+}
+// The list a word page steps through: the words page it was opened from, else its own type among the other words.
+let listCtx = null;
+function listFor(wi) {
+  if (listCtx && listCtx.list.includes(wi)) return listCtx;
+  const pk = POS.find(p => p.key !== "suru" && p.c.includes(posLetter(wi)));
+  const f = { pos: pk ? pk.key : null, lv: null, src: WORDLIST[wi].extra ? "other" : null };
+  return { f, list: wordsOf(f) };
+}
+function renderWords(r) {
+  const f = r.f, list = wordsOf(f);
+  listCtx = { f, list };
+  const chip = (g, label, on) => {
+    const n = wordsOf(g).length;
+    if (!n && !on) return "";
+    return '<a class="fchip' + (on ? ' on' : '') + '" href="' + wordsHash(g) + '"' + (on ? ' aria-current="true"' : '') + '>' + label + ' <span>' + n + '</span></a>';
+  };
+  const typeChips = chip(Object.assign({}, f, { pos: null }), "All types", !f.pos) + POS.map(p => chip(Object.assign({}, f, { pos: p.key }), p.name, f.pos === p.key)).join("");
+  const lvChips = [[null, "Any level"], ["n5", "N5"], ["n4", "N4"]].map(x => chip(Object.assign({}, f, { lv: x[0] }), x[1], f.lv === x[0])).join("");
+  const srcChips = [[null, "All words"], ["kanji", "Under a kanji"], ["other", "Other words"]].map(x => chip(Object.assign({}, f, { src: x[0] }), x[1], f.src === x[0])).join("");
+  const m = countMarks(list);
+  const intro = f.src === "other"
+    ? '<p class="lede2">Words on the JLPT N5 / N4 lists that aren\'t under any kanji on this site: words written in kana (これ, どこ, たくさん), loanwords, and words whose kanji are outside these lists. Each has ten example sentences with audio, like the rest.</p>'
+    : f.pos === "suru" ? '<p class="lede2">' + POS_AT.get("suru").note + ': 勉強 → 勉強する.</p>' : '';
+  let html = '<div class="wrap"><div class="wordspage">' +
+    '<div class="rangebar"><h1><span>' + esc(wordsTitle(f)) + '</span><span class="sub">' + plural(list.length, "word") + ' · ' + m.known + ' known · ' + m.drill + ' drill me</span></h1></div>' + intro +
+    '<div class="fbox"><div class="frow"><span class="flbl">Type</span>' + typeChips + '</div>' +
+      '<div class="frow"><span class="flbl">Level</span>' + lvChips + '</div>' +
+      '<div class="frow"><span class="flbl">Words</span>' + srcChips + '</div></div>' +
+    '<div class="toolbar"><a class="btn primary" href="#r' + wordsHash(f).slice(1) + '">Recall<kbd>r</kbd></a>' +
+      '<button type="button" class="btn" id="ldrill">◎ Drill this list<kbd>D</kbd></button>' +
+      '<button type="button" class="btn" id="lsent">Sentence drill<kbd>S</kbd></button>' +
+      '<span class="spacer"></span><span class="legendmarks"><span><kbd>y</kbd> ' + MK.known + ' known</span><span><kbd>n</kbd> ' + MK.drill + ' drill me</span></span></div>';
+  if (!list.length) html += '<p class="empty">No words here' + (showGenki ? '' : ' (Genki-only words are hidden: <b>G</b> at the top left)') + '.</p>';
+  LV_GROUPS.forEach(([k, name]) => {
+    const ws = list.filter(wi => wordLv(wi) === k);
+    if (!ws.length) return;
+    html += '<section class="wgroup"><h3><span>' + name + '</span><span class="mono">' + ws.length + '</span></h3><div class="words">' + ws.map(wi => listRow(wi, !f.pos)).join("") + '</div></section>';
+  });
+  app.innerHTML = html + '</div></div>';
+  $("ldrill").addEventListener("click", () => drillList(f));
+  $("lsent").addEventListener("click", () => drillList(f, true));
+  restoreSel("words:" + wordsHash(f));
+  if (!app.querySelector(":focus")) window.scrollTo(0, 0);
+}
+function drillList(f, sentences) {
+  const list = wordsOf(f);
+  if (!list.length) { toast("No words in this list"); return; }
+  startDrill(list, (sentences ? "Sentences · " : "") + wordsTitle(f), sentences ? { types: ["sent"] } : undefined);
+}
 
 /* ---------- range of twenty ---------- */
 const MODES = ["english", "kanji", "reading", "all"];
@@ -2189,10 +3042,10 @@ function restoreSel(key) {
 }
 app.addEventListener("focusin", syncToc);
 app.addEventListener("focusin", e => {
-  if (R.type !== "home" && R.type !== "level") return;
+  if (R.type !== "home" && R.type !== "level" && R.type !== "words") return;
   const items = navItems();
   const i = items.indexOf(e.target);
-  if (i >= 0) lastSel[R.type === "home" ? "home" : R.lv.slug] = i;
+  if (i >= 0) lastSel[R.type === "home" ? "home" : R.type === "words" ? "words:" + wordsHash(R.f) : R.lv.slug] = i;
 });
 
 /* ---------- platform features: the Claude voice ---------- */
@@ -2484,6 +3337,22 @@ function sideHtml(wi, ki) {
       ' aria-label="' + esc(KANJI[xi].k + ", " + KANJI[xi].mean) + '" title="' + esc(KANJI[xi].mean) + '">' + esc(KANJI[xi].k) + '</button>').join("") + '</div>' +
   '</aside>';
 }
+// Side panel for a word that isn't under any kanji: its place in the current list.
+function sideListHtml(wi) {
+  const ctx = listFor(wi);
+  listCtx = ctx;
+  const near = nearby(ctx.list, wi, Math.min(40, ctx.list.length));
+  return '<aside class="wside" aria-label="Words in this list">' +
+    '<a class="wsk" href="' + wordsHash(ctx.f) + '" title="Back to the list"><span class="wslist">' + esc(wordsTitle(ctx.f)) + '</span>' +
+      '<span class="wsmeta">' + plural(ctx.list.length, "word") + ' · ' + (ctx.list.indexOf(wi) + 1) + ' of ' + ctx.list.length + '</span></a>' +
+    '<div class="label"><span>Nearby in this list</span><span class="ktip"><kbd>[</kbd> <kbd>]</kbd></span></div>' +
+    '<ul class="wswords">' + near.map(x => {
+      const it = WORDLIST[x];
+      return '<li' + (x === wi ? ' class="cur"' : '') + '><button type="button" data-side-w="' + x + '" data-mw="' + x + '"' + (x === wi ? ' aria-current="true"' : '') + '>' +
+        '<span class="dot" aria-hidden="true"></span><span lang="ja">' + esc(it.plain) + '</span>' + (it.tag ? '<span class="tag ' + tagClass(it.tag) + '">' + esc(it.tag) + '</span>' : '<span></span>') +
+        '<small>' + esc(it.gloss) + '</small></button></li>';
+    }).join("") + '</ul></aside>';
+}
 function histText(wi) {
   const h = histOf(wi);
   if (!h || !attempts(h)) return "Not drilled yet";
@@ -2495,11 +3364,11 @@ async function renderWord(r) {
   const token = viewToken;
   const furiOff = store.get("genki-kanji-furi") === "off";
   app.innerHTML = '<div class="wrap"><div class="wpage' + (furiOff ? " no-furi" : "") + '">' +
-    (ki != null ? '<div class="wlayout">' + sideHtml(wi, ki) : '<div>') + '<div class="wmain">' +
+    '<div class="wlayout">' + (ki != null ? sideHtml(wi, ki) : sideListHtml(wi)) + '<div class="wmain">' +
     '<div class="vhead">' +
       '<div style="flex:1;min-width:0"><p class="vword" lang="ja">' + toRuby(w.jp) + '</p>' +
       '<p class="vgloss">' + esc(w.gloss) + '</p>' +
-      '<p class="vsub">' + tagHtml(w.tag) + '<span>kanji</span>' + w.kanji.map(c => KANJI_AT.has(c) ? '<a href="' + kanjiHref(KANJI_AT.get(c)) + '" lang="ja" title="' + esc(KANJI[KANJI_AT.get(c)].mean) + '">' + esc(c) + '</a>' : '<span lang="ja">' + esc(c) + '</span>').join("") +
+      '<p class="vsub">' + tagHtml(w.tag) + (posName(wi) ? '<a class="posl" title="All ' + esc(posName(wi).toLowerCase()) + (w.extra ? ' among the other words' : '') + '" href="' + wordsHash({ pos: POS.find(p => p.key !== "suru" && p.c.includes(posLetter(wi))).key, src: w.extra ? "other" : null }) + '">' + esc(POS_SHORT[posLetter(wi)]) + '</a>' : '') + (w.kanji.length ? '<span>kanji</span>' : '') + w.kanji.map(c => KANJI_AT.has(c) ? '<a href="' + kanjiHref(KANJI_AT.get(c)) + '" lang="ja" title="' + esc(KANJI[KANJI_AT.get(c)].mean) + '">' + esc(c) + '</a>' : '<span lang="ja">' + esc(c) + '</span>').join("") +
       '<span>w' + pad(wi, 4) + '</span></p></div>' +
       '<button type="button" class="play" data-say="' + w.i + '" aria-label="Play the word" aria-pressed="false">▶</button>' +
     '</div>' +
@@ -2527,7 +3396,7 @@ async function renderWord(r) {
   $("playall").addEventListener("click", playAll);
   v.addEventListener("click", e => {
     const sw = e.target.closest("[data-side-w]");
-    if (sw) { go("#w/" + sw.dataset.sideW + "/k" + ki, true); return; }
+    if (sw) { go("#w/" + sw.dataset.sideW + (ki != null ? "/k" + ki : ""), true); return; }
     const sk = e.target.closest("[data-side-k]");
     if (sk) { const k = Number(sk.dataset.sideK); go("#w/" + KANJI[k].words[0] + "/k" + k, true); return; }
     const p = e.target.closest(".play");
@@ -2598,22 +3467,40 @@ function mixIn(o, extras) {
   return out;
 }
 let redraw = null;
-function renderRecall(key) {
-  const ki = Number(key.slice(1));
-  const entry = KANJI[ki];
-  const c = chunkOfKanji(ki);
+const LIST_ROUND = 16;   // words per round when recalling a long list
+function renderRecall(r) {
+  const key = r.key, f = r.f;
+  const ki = f ? null : Number(key.slice(1));
+  const entry = f ? null : KANJI[ki];
   // Genki-only words (tagged G…, not on the JLPT lists) are left out unless turned on.
   const keep = wi => showGenki || !isGenki(wi);
-  let targets = entry.words.filter(keep);
+  const pool = f ? wordsOf(f) : [];
+  let targets, title, sub, reps;
   const extras = [];
-  const hiddenG = entry.words.length - targets.length;
-  let allGenki = false;
-  if (!targets.length) { targets = entry.words.slice(); allGenki = true; }
-  const reps = targets.length <= 8 ? 5 : targets.length <= 16 ? 3 : 2;
-  const title = '<h1 class="rtitle" lang="ja">' + esc(entry.k) + '</h1>';
-  let sub = esc(entry.mean) + " · " + entry.level + " " + pad(entry.num, 3) + " · " + plural(targets.length, "word");
-  if (allGenki) sub += " (all Genki-only, so they're shown anyway)";
-  else if (hiddenG) sub += " · " + hiddenG + " Genki-only hidden";
+  if (f) {
+    // A list: each round takes up to LIST_ROUND words, unmarked and often-missed ones first.
+    const pick = () => {
+      const notKnown = pool.filter(wi => markOf(wi) !== "known");
+      return pickWords(notKnown.length >= Math.min(LIST_ROUND, pool.length) ? notKnown : pool, LIST_ROUND);
+    };
+    targets = pick();
+    reps = 2;
+    title = '<h1 class="rtitle rlist">' + esc(wordsTitle(f)) + '</h1>';
+    const subOf = () => plural(targets.length, "word") + (pool.length > targets.length ? " of " + pool.length + ", unmarked and missed words first. New round picks another set." : "");
+    sub = subOf();
+    r.repick = () => { targets = pick(); sub = subOf(); };
+  } else {
+    targets = entry.words.filter(keep);
+    const hiddenG = entry.words.length - targets.length;
+    let allGenki = false;
+    if (!targets.length) { targets = entry.words.slice(); allGenki = true; }
+    reps = targets.length <= 8 ? 5 : targets.length <= 16 ? 3 : 2;
+    title = '<h1 class="rtitle" lang="ja">' + esc(entry.k) + '</h1>';
+    sub = esc(entry.mean) + " · " + entry.level + " " + pad(entry.num, 3) + " · " + plural(targets.length, "word");
+    if (allGenki) sub += " (all Genki-only, so they're shown anyway)";
+    else if (hiddenG) sub += " · " + hiddenG + " Genki-only hidden";
+  }
+  if (!targets.length) { app.innerHTML = '<div class="wrap narrow"><p class="empty">No words to recall here.</p></div>'; redraw = null; return; }
   const ROUNDS = [
     { name: "Kanji", help: "Say the reading and the meaning, then tap to check.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.plain) + '</span>' },
     { name: "Hiragana", help: "Read it on sight and say the meaning.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.kana) + '</span>' },
@@ -2624,7 +3511,7 @@ function renderRecall(key) {
     let html = '<div class="wrap narrow" style="max-width:980px"><div class="rhead"><div style="flex:1 1 320px;min-width:0">' +
       '<span class="label">Recall</span>' + title + '<p class="rsub">' + sub + '</p></div>' +
       '<div class="vtools" style="padding:0">' +
-        '<button type="button" class="btn primary" id="rsent" title="Drill-style cards with this kanji\'s example sentences">Sentence recall →<kbd>e</kbd></button>' +
+        '<button type="button" class="btn primary" id="rsent" title="Drill-style cards with example sentences">Sentence recall →<kbd>e</kbd></button>' +
         '<button type="button" class="btn" id="raudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
         '<button type="button" class="btn" id="again">New round<kbd>r</kbd></button>' +
         '<button type="button" class="btn" id="showall" aria-pressed="false">Show answers<kbd>a</kbd></button>' +
@@ -2645,10 +3532,10 @@ function renderRecall(key) {
         }).join("") + '</div></section>';
     });
     app.innerHTML = html + '</div>';
-    $("again").addEventListener("click", () => { draw(); window.scrollTo(0, 0); });
+    $("again").addEventListener("click", () => { if (r.repick) r.repick(); draw(); window.scrollTo(0, 0); });
     $("showall").addEventListener("click", showAnswers);
     $("raudio").addEventListener("click", toggleRecallAudio);
-    $("rsent").addEventListener("click", () => sentenceRecall(ki, targets));
+    $("rsent").addEventListener("click", () => f ? drillList(f, true) : sentenceRecall(ki, targets));
     const wrap = app.querySelector(".wrap");
     wrap.addEventListener("click", e => {
       const th = e.target.closest(".th");
@@ -2662,7 +3549,7 @@ function renderRecall(key) {
       }
     });
   }
-  redraw = () => { draw(); window.scrollTo(0, 0); };
+  redraw = () => { if (r.repick) r.repick(); draw(); window.scrollTo(0, 0); };
   draw();
   window.scrollTo(0, 0);
 }
@@ -2993,8 +3880,10 @@ function renderProgress() {
     '<button type="button" class="btn primary" id="pdrill">Drill me (' + tot.drill + ')<kbd>d</kbd></button></div>' +
     (storageOK ? '' : '<p class="pwarn">This browser isn\'t letting the page save anything, so marks and results last only until the tab closes. Export before you leave.</p>') +
     '<div class="label" style="margin:0 0 8px">Words by level: marks</div><table class="ptable"><thead><tr><th>Level</th><th>Words</th><th>Known</th><th>Drill me</th><th>Unmarked</th><th class="hidesm">Known %</th><th class="hidesm">Known / drill me</th></tr></thead><tbody>' +
-      LEVELS.map(lv => row(lv.name, lv.words)).join("") + '</tbody><tfoot>' + row("All", all) + '</tfoot></table>' +
+      LEVELS.map(lv => row(lv.name, lv.words)).join("") + (EXTRA_WIS.length ? row('<a href="#words/other">Other words</a>', EXTRA_WIS) : '') + '</tbody><tfoot>' + row("All", all) + '</tfoot></table>' +
     '<p class="note">A word that uses kanji from two levels counts in both rows; "All" counts each word once.</p>' +
+    '<div class="label" style="margin:22px 0 8px">Words by type: marks</div><table class="ptable"><thead><tr><th>Type</th><th>Words</th><th>Known</th><th>Drill me</th><th>Unmarked</th><th class="hidesm">Known %</th><th class="hidesm">Known / drill me</th></tr></thead><tbody>' +
+      POS.map(p => { const ws = WORDLIST.filter(w => hasPos(w.i, p)).map(w => w.i); return ws.length ? row('<a href="#words/' + p.key + '">' + esc(p.name) + '</a>', ws) : ''; }).join("") + '</tbody></table>' +
     '<div class="pgrid">' +
       '<section class="sec"><div class="label"><span>Focus on these · weakest words</span><span>' + weak.length + '</span></div>' +
         (weak.length ? '<ul class="wlist">' + weak.map(wi => wlistRow(wi)).join("") + '</ul>' + '<div class="datab"><button type="button" class="btn" id="pweak">Drill these ' + weak.length + '</button></div>'
@@ -3068,8 +3957,10 @@ const COMMANDS = [
  .concat(THEMES.map(t => ({ kind: "CMD", label: "Theme: " + t, sub: "theme light dark", meta: "", run: () => setTheme(t), rank: 0 })))
  .concat([
   { kind: "CMD", label: "Keyboard shortcuts", sub: "help", meta: "?", run: () => openHelp(), rank: 0 },
-  { kind: "CMD", label: "All levels", sub: "home", meta: "", href: "#", rank: 0 }
-]);
+  { kind: "CMD", label: "All levels", sub: "home", meta: "", href: "#", rank: 0 },
+  { kind: "CMD", label: "Other words", sub: "n5 n4 words not under a kanji, kana words", meta: EXTRA_WIS.length + "", href: "#words/other", rank: 0 },
+  { kind: "CMD", label: "All words", sub: "word list by type and level", meta: "", href: "#words", rank: 0 }
+]).concat(POS.map(p => ({ kind: "CMD", label: p.name, sub: "words by type " + p.key, meta: "", href: "#words/" + p.key, rank: 0 })));
 
 function scoreText(f, q, exact, pre, inc) {
   if (!f || !q) return 0;
@@ -3086,7 +3977,7 @@ function scoreEn(f, q) {
   if (new RegExp("\\b" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(f)) return 50;
   return q.length >= 3 && f.includes(q) ? 18 : 0;
 }
-const BASE_CMDS = ["Drill me", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
+const BASE_CMDS = ["Drill me", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
 function search(raw) {
   const q = raw.trim().toLowerCase();
   if (!q) {
@@ -3274,11 +4165,11 @@ function moveWord(d) {
 function keyMark(mark) {
   let wi = null;
   if (R.type === "word") wi = R.wi;
-  else if (R.type === "set") {
+  else if (R.type === "set" || R.type === "words") {
     const a = document.activeElement, row = a && a.closest ? a.closest(".wrow") : null;
     if (row) wi = Number(row.dataset.mw);
   }
-  if (wi == null) { toast("Pick a word first: h / l moves through a kanji's words."); return; }
+  if (wi == null) { toast(R.type === "words" ? "Pick a word first: j / k moves through the list." : "Pick a word first: h / l moves through a kanji's words."); return; }
   const now = toggleMark(wi, mark);
   toast(WORDLIST[wi].plain + (now ? " marked " + (now === "known" ? "Known" : "Drill me") : " unmarked"));
   if (R.type === "word") paintStatus();
@@ -3290,7 +4181,11 @@ function focusedSentence() {
 }
 function stepWord(d) {
   const ki = sideKanjiFor(R);
-  if (ki == null) return;
+  if (ki == null) {
+    const l = listFor(R.wi).list, i = l.indexOf(R.wi);
+    if (l.length) go("#w/" + l[(i + d + l.length) % l.length], true);
+    return;
+  }
   const ws = KANJI[ki].words, i = ws.indexOf(R.wi);
   const n = ws[(i + d + ws.length) % ws.length];
   go("#w/" + n + "/k" + ki, true);
@@ -3397,6 +4292,12 @@ document.addEventListener("keydown", e => {
     if (key === "]") { handled(); stepWord(1); return; }
     if (key === ",") { handled(); stepKanji(-1); return; }
     if (key === ".") { handled(); stepKanji(1); return; }
+  } else if (page === "words") {
+    if (key === "y") { handled(); keyMark("known"); return; }
+    if (key === "n") { handled(); keyMark("drill"); return; }
+    if (key === "r") { handled(); go("#r" + wordsHash(R.f).slice(1)); return; }
+    if (key === "D") { handled(); drillList(R.f); return; }
+    if (key === "S") { handled(); drillList(R.f, true); return; }
   } else if (page === "recall") {
     if (key === "r") { handled(); if (redraw) redraw(); return; }
     if (key === "a") { handled(); showAnswers(); return; }
@@ -3405,7 +4306,7 @@ document.addEventListener("keydown", e => {
     if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === "e") { handled(); if ($("rsent")) $("rsent").click(); return; }
   }
-  if (key === "Enter" && (page === "home" || page === "level" || page === "progress") && !(t && t.closest && t.closest("a, button"))) { handled(); moveSel(1); }
+  if (key === "Enter" && (page === "home" || page === "level" || page === "progress" || page === "words") && !(t && t.closest && t.closest("a, button"))) { handled(); moveSel(1); }
 });
 
 credit();
