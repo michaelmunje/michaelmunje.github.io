@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Word Voice Test</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#fafafb; --bg2:#fff; --ink:#0d0f13; --muted:#666b75; --line:#e6e7eb; --accent:#5753d6; --on:#fff; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0a0b0d; --bg2:#111215; --ink:#f1f2f4; --muted:#868b95; --line:#24262c; --accent:#8e8cff; --on:#0a0b0d; color-scheme: dark; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+.wrap { max-width:900px; margin:0 auto; padding:28px 16px 48px; }
+h1 { font-size:1.4rem; margin:0 0 6px; } p { color:var(--muted); margin:0 0 18px; }
+.tw { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--bg2); }
+table { border-collapse:collapse; width:100%; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:center; }
+thead th { font-size:12px; color:var(--muted); font-weight:600; }
+tbody th { text-align:left; white-space:nowrap; }
+.w { font:600 20px/1.2 "Klee One", serif; display:block; } .r { font:14px/1.2 "Klee One", serif; color:var(--muted); }
+button { width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--bg2); color:var(--ink); cursor:pointer; font-size:11px; }
+button.on { background:var(--accent); color:var(--on); border-color:var(--accent); }
+</style></head><body><div class="wrap">
+<h1>Word voice test: with です</h1>
+<p>Same voice in every column. The middle column says the word followed by です. The last column records the word + です and cuts the clip just before です; the cut point is estimated, so some words may be clipped.</p>
+<div class="tw"><table><thead><tr><th></th><th>Current</th><th>Word + です (full)</th><th>Word + です, cut before です (experimental)</th></tr></thead><tbody>
+<tr><th scope="row"><span class="w">自由席</span><span class="r">じゆうせき</span></th><td><button data-src="voicetest/0528a.mp3" aria-label="自由席: Current">▶</button></td><td><button data-src="voicetest/0528g.mp3" aria-label="自由席: Word + です (full)">▶</button></td><td><button data-src="voicetest/0528j.mp3" aria-label="自由席: Word + です, cut before です (experimental)">▶</button></td></tr>
+<tr><th scope="row"><span class="w">自由に</span><span class="r">じゆうに</span></th><td><button data-src="voicetest/0529a.mp3" aria-label="自由に: Current">▶</button></td><td><button data-src="voicetest/0529g.mp3" aria-label="自由に: Word + です (full)">▶</button></td><td><button data-src="voicetest/0529j.mp3" aria-label="自由に: Word + です, cut before です (experimental)">▶</button></td></tr>
+<tr><th scope="row"><span class="w">駅</span><span class="r">えき</span></th><td><button data-src="voicetest/0923a.mp3" aria-label="駅: Current">▶</button></td><td><button data-src="voicetest/0923g.mp3" aria-label="駅: Word + です (full)">▶</button></td><td><button data-src="voicetest/0923j.mp3" aria-label="駅: Word + です, cut before です (experimental)">▶</button></td></tr>
+<tr><th scope="row"><span class="w">好き</span><span class="r">すき</span></th><td><button data-src="voicetest/0987a.mp3" aria-label="好き: Current">▶</button></td><td><button data-src="voicetest/0987g.mp3" aria-label="好き: Word + です (full)">▶</button></td><td><button data-src="voicetest/0987j.mp3" aria-label="好き: Word + です, cut before です (experimental)">▶</button></td></tr>
+<tr><th scope="row"><span class="w">先に</span><span class="r">さきに</span></th><td><button data-src="voicetest/0097a.mp3" aria-label="先に: Current">▶</button></td><td><button data-src="voicetest/0097g.mp3" aria-label="先に: Word + です (full)">▶</button></td><td><button data-src="voicetest/0097j.mp3" aria-label="先に: Word + です, cut before です (experimental)">▶</button></td></tr>
+<tr><th scope="row"><span class="w">元気</span><span class="r">げんき</span></th><td><button data-src="voicetest/0449a.mp3" aria-label="元気: Current">▶</button></td><td><button data-src="voicetest/0449g.mp3" aria-label="元気: Word + です (full)">▶</button></td><td><button data-src="voicetest/0449j.mp3" aria-label="元気: Word + です, cut before です (experimental)">▶</button></td></tr>
+<tr><th scope="row"><span class="w">少し</span><span class="r">すこし</span></th><td><button data-src="voicetest/0712a.mp3" aria-label="少し: Current">▶</button></td><td><button data-src="voicetest/0712g.mp3" aria-label="少し: Word + です (full)">▶</button></td><td><button data-src="voicetest/0712j.mp3" aria-label="少し: Word + です, cut before です (experimental)">▶</button></td></tr>
+</tbody></table></div></div>
+<script>
+const a = new Audio(); let cur = null;
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-src]"); if (!b) return;
+  if (cur) cur.classList.remove("on"); cur = b; b.classList.add("on");
+  a.src = b.dataset.src; a.play().catch(() => {});
+});
+a.addEventListener("ended", () => { if (cur) cur.classList.remove("on"); });
+</script></body></html>
