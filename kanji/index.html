@@ -923,7 +923,7 @@
     <div class="wrap">
       <a class="brand" href="#" aria-label="All levels"><span class="mark" lang="ja">漢</span><b>Kanji / Vocab</b></a>
       <nav class="path" id="path" aria-label="Breadcrumb"></nav>
-      <button type="button" class="search" id="searchbtn" aria-label="Search levels, ranges, kanji and words">
+      <button type="button" class="search" id="searchbtn" aria-label="Search levels, kanji and words">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4" stroke-linecap="round"/></svg>
         <span>Search kanji, kana, English…</span><kbd>/</kbd>
       </button>
@@ -965,7 +965,7 @@
     <div class="box" role="dialog" aria-modal="true" aria-label="Jump to">
       <div class="pin">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4" stroke-linecap="round"/></svg>
-        <input id="pq" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Jump to a level, range, kanji or word…" aria-label="Search" aria-controls="pres" role="combobox" aria-expanded="true">
+        <input id="pq" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Jump to a level, kanji or word…" aria-label="Search" aria-controls="pres" role="combobox" aria-expanded="true">
         <kbd>esc</kbd>
       </div>
       <ul class="pres" id="pres" role="listbox"></ul>
@@ -1529,13 +1529,10 @@ GROUPS.forEach(g => {
   lv.kis.push(...g.kis);
 });
 LEVELS.forEach(lv => {
-  lv.chunks = [];
-  for (let i = 0; i < lv.kis.length; i += 20) {
-    const kis = lv.kis.slice(i, i + 20);
-    lv.chunks.push({ lv, kis, start: KANJI[kis[0]].num, end: KANJI[kis[kis.length - 1]].num });
-  }
+  // No ranges: each level is one list of all its kanji.
+  lv.chunks = [{ lv, kis: lv.kis.slice(), start: KANJI[lv.kis[0]].num, end: KANJI[lv.kis[lv.kis.length - 1]].num }];
   lv.chunks.forEach(c => {
-    c.key = lv.slug + "/" + c.start;
+    c.key = lv.slug;
     c.words = Array.from(new Set(c.kis.flatMap(ki => KANJI[ki].words)));
     c.nwords = c.words.length;
   });
@@ -1835,7 +1832,7 @@ const stack = [];          // the hashes visited in this tab, to make Esc step b
 let replacing = false;
 const lastSel = {};        // page key -> index of the selected row, restored when coming back
 const order = {};          // chunk key -> shuffled kanji indexes
-let lastChunk = null;      // the range seen last, for "drill this range"
+let lastChunk = null;      // the level list seen last, for "drill this level"
 let drillFrom = "#";       // where the drill was opened from, for Esc
 
 function parseHash() {
@@ -1848,13 +1845,12 @@ function parseHash() {
   if (parts[0] === "drill") return { type: "drill" };
   if (parts[0] === "progress") return { type: "progress" };
   const lv = LEVELS.find(l => l.slug === parts[0]);
-  const chunk = lv && lv.chunks.find(c => String(c.start) === parts[1]);
-  if (chunk) {
-    const num = Number(parts[2]);
+  if (lv) {
+    const chunk = lv.chunks[0];
+    const num = parts.length > 1 ? Number(parts[parts.length - 1]) : NaN;
     const ki = chunk.kis.find(i => KANJI[i].num === num);
     return { type: "set", lv, chunk, ki: ki == null ? null : ki };
   }
-  if (lv) return { type: "level", lv };
   return { type: "home" };
 }
 function go(hash, replace) {
@@ -1867,7 +1863,7 @@ function parentHash(r) {
     const ki = r.type === "word" ? sideKanjiFor(r) : Number(r.key.slice(1));
     return ki == null ? "#" : kanjiHref(ki);
   }
-  if (r.type === "set") return "#" + r.lv.slug;
+  if (r.type === "set") return "#";
   if (r.type === "drill") return drillFrom || "#";
   return "#";
 }
@@ -1898,7 +1894,6 @@ function render() {
   if (R.type === "set") lastChunk = R.chunk;
   if (R.type === "word") { const ki = sideKanjiFor(R); if (ki != null) lastChunk = chunkOfKanji(ki); }
   if (R.type === "home") renderHome();
-  else if (R.type === "level") renderLevel(R.lv);
   else if (R.type === "set") renderSet(R);
   else if (R.type === "word") renderWord(R);
   else if (R.type === "drill") renderDrill();
@@ -1919,14 +1914,14 @@ function paintPath() {
   let title = SITE;
   if (r.type === "level") { html += s + '<span class="cur">' + r.lv.slug + '</span>'; title = r.lv.name + " · " + SITE; }
   else if (r.type === "set") {
-    html += s + a("#" + r.lv.slug, r.lv.slug) + s + '<span class="cur">' + rng(r.chunk) + '</span>';
-    title = r.lv.name + " " + r.chunk.start + "–" + r.chunk.end + " · " + SITE;
+    html += s + '<span class="cur">' + r.lv.slug + '</span>';
+    title = r.lv.name + " · " + SITE;
   } else if (r.type === "word" || r.type === "recall") {
     const ki = r.type === "word" ? sideKanjiFor(r) : Number(r.key.slice(1));
     if (ki != null) {
       const c = chunkOfKanji(ki);
       const m = '<span class="sep mid">/</span>';
-      html += m + a("#" + c.lv.slug, c.lv.slug, "mid") + m + a("#" + c.key, rng(c), "mid");
+      html += m + a("#" + c.lv.slug, c.lv.slug, "mid");
       html += s + a(kanjiHref(ki), esc(KANJI[ki].k), "jp");
     }
     if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
@@ -1944,7 +1939,7 @@ const K = (keys, what) => '<span>' + keys.map(k => '<kbd>' + k + '</kbd>').join(
 const LEGEND = {
   home: [[["j", "k"], "move"], [["↵"], "open"], [["/"], "search"], [["d"], "drill me"], [["g", "p"], "progress"], [["c"], "colour"], [["t"], "theme"], [["?"], "keys"]],
   level: [[["j", "k"], "move"], [["↵"], "open"], [["esc"], "back"], [["d"], "drill me"], [["/"], "search"], [["?"], "keys"]],
-  set: [[["j", "k"], "kanji"], [["h", "l"], "word"], [["y"], "known"], [["n"], "drill me"], [["↵"], "open"], [["space"], "reveal"], [["1-4"], "mode"], [["s"], "shuffle"], [["r"], "recall"], [["D"], "drill range"], [["[", "]"], "range"], [["esc"], "back"]],
+  set: [[["j", "k"], "kanji"], [["h", "l"], "word"], [["y"], "known"], [["n"], "drill me"], [["↵"], "open"], [["space"], "reveal"], [["1-4"], "mode"], [["s"], "shuffle"], [["r"], "recall"], [["D"], "drill level"], [["[", "]"], "level"], [["esc"], "back"]],
   word: [[["y"], "known"], [["n"], "drill me"], [["j", "k"], "sentence"], [["↵"], "english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "word"], [["esc"], "back"]],
   recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
@@ -1963,7 +1958,7 @@ function paintStatus() {
   let where = "";
   if (R.type === "home") where = LEVELS.map(l => l.name + " " + l.count).join(" · ");
   else if (R.type === "level") where = R.lv.name + " · " + R.lv.chunks.length + " ranges";
-  else if (R.type === "set") where = R.lv.name + " " + rng(R.chunk);
+  else if (R.type === "set") where = R.lv.name + " · " + R.lv.count + " kanji";
   else if (R.type === "word") where = "w" + pad(R.wi, 4) + (markOf(R.wi) ? " · " + (markOf(R.wi) === "known" ? "known" : "drill me") : "");
   else if (R.type === "drill") where = S && S.cards ? (S.done ? "done · " : Math.min(S.i + 1, S.cards.length) + "/" + S.cards.length + " · ") + S.got + " right" : plural(wordsMarked("drill").length, "word") + " marked drill me";
   else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
@@ -1996,11 +1991,10 @@ function renderHome() {
       const lc = countMarks(lv.words);
       return '<article class="lvp" data-lv="' + lv.name + '">' +
         '<a class="lvb nav" href="#' + lv.slug + '"><span class="nm">' + lv.name + '</span>' +
-        '<span class="mt1"><b>' + lv.count + '</b> kanji · <b>' + lv.nwords + '</b> words<br>' + lv.chunks.length + ' ' + (lv.chunks.length === 1 ? 'range' : 'ranges') + ' of 20<br><b>' + lc.known + '</b> known' + (lc.drill ? ' · <b>' + lc.drill + '</b> drill me' : '') +
+        '<span class="mt1"><b>' + lv.count + '</b> kanji · <b>' + lv.nwords + '</b> words<br>' + '<b>' + lc.known + '</b> known' + (lc.drill ? ' · <b>' + lc.drill + '</b> drill me' : '') +
           '<span class="bar" aria-hidden="true"><i style="width:' + (lv.nwords ? (lc.known / lv.nwords * 100).toFixed(1) : 0) + '%"></i></span></span>' +
         '<span class="op">Open ' + lv.name + ' <span aria-hidden="true">→</span></span></a>' +
-        '<div><div class="mosaic">' + lv.kis.map(tileHtml).join("") + '</div>' +
-        '<div class="chips">' + lv.chunks.map(ch => '<a class="chip" href="#' + ch.key + '">' + rng(ch) + '</a>').join("") + '</div></div>' +
+        '<div><div class="mosaic">' + lv.kis.map(tileHtml).join("") + '</div></div>' +
       '</article>';
     }).join("") + '</div>' +
     '<p class="homekeys"><span><kbd>/</kbd> search kanji, kana, romaji or English</span><span><kbd>j</kbd><kbd>k</kbd> move</span><span><kbd>d</kbd> drill me</span><span><kbd>c</kbd> colour</span><span><kbd>?</kbd> every shortcut</span></p>' +
@@ -2008,22 +2002,6 @@ function renderHome() {
   restoreSel("home");
 }
 
-/* ---------- level ---------- */
-function renderLevel(lv) {
-  app.innerHTML = '<div class="wrap narrow">' +
-    '<div class="pagehead"><div><h1>' + lv.name + '<small>JLPT</small></h1>' +
-    '<p class="stats"><span><b>' + lv.count + '</b> kanji</span><span><b>' + lv.nwords + '</b> words</span><span><b>' + lv.chunks.length + '</b> ' + (lv.chunks.length === 1 ? 'range' : 'ranges') + ' of 20</span></p></div>' +
-    '<a class="btn" href="#">← All levels <kbd>esc</kbd></a></div>' +
-    '<div class="rows">' + lv.chunks.map(c => {
-      const m = countMarks(c.words);
-      return '<a class="rowlink rgrow nav" href="#' + c.key + '">' +
-      '<span class="rgnum">' + rng(c) + '<small>' + c.kis.length + ' kanji</small></span>' +
-      '<span class="rgks" lang="ja">' + esc(c.kis.map(ki => KANJI[ki].k).join("")) + '</span>' +
-      '<span class="rgwc">' + c.nwords + ' words<br><b>' + m.known + '</b> known' + (m.drill ? ' · ' + m.drill + ' drill' : '') + '</span>' +
-      '<span class="go">→</span></a>';
-    }).join("") + '</div></div>';
-  restoreSel(lv.slug);
-}
 
 /* ---------- range of twenty ---------- */
 const MODES = ["english", "kanji", "reading", "all"];
@@ -2063,30 +2041,30 @@ function paintRangeSub() {
 function renderSet(r) {
   const c = r.chunk, lv = r.lv;
   const mode = document.body.dataset.mode;
-  const i = lv.chunks.indexOf(c), prev = lv.chunks[i - 1], next = lv.chunks[i + 1];
+  const li = LEVELS.indexOf(lv), prev = LEVELS[li - 1], next = LEVELS[li + 1];
   const kis = order[c.key] || c.kis;
-  const toc = '<aside class="toc" aria-label="Kanji in this range"><h2>' + lv.name + ' ' + rng(c) + '</h2>' +
+  const toc = '<aside class="toc" aria-label="Kanji in ' + lv.name + '"><h2>' + lv.name + '</h2>' +
     '<p class="sub" id="rsub"></p>' +
     '<ul>' + c.kis.map(ki => '<li><a href="' + kanjiHref(ki) + '" data-toc="' + ki + '"><span class="mono">' + pad(KANJI[ki].num, 3) + '</span><span lang="ja">' + esc(KANJI[ki].k) + '</span><span class="tm">' + esc(KANJI[ki].mean) + '</span><span class="tk" data-ck="' + ki + '"></span></a></li>').join("") + '</ul>' +
-    '<button type="button" class="btn tocdrill" data-drill-range>Drill this range <kbd>D</kbd></button>' +
+    '<button type="button" class="btn tocdrill" data-drill-range>Drill ' + lv.name + ' <kbd>D</kbd></button>' +
     '</aside>';
-  const link = (cc, text) => '<a class="btn" href="#' + (cc ? cc.key : lv.slug) + '">' + text + '</a>';
+  const link = (l, text) => '<a class="btn" href="#' + (l ? l.slug : "") + '">' + text + '</a>';
   app.innerHTML = '<div class="wrap"><div class="setlayout">' + toc + '<div class="setmain">' +
     '<div class="toolbar">' +
       '<div class="seg" role="group" aria-label="What each row shows">' + MODES.map((m, j) =>
         '<button type="button" data-mode="' + m + '" aria-pressed="' + (m === mode) + '">' + MODE_LABEL[m] + '<kbd>' + (j + 1) + '</kbd></button>').join("") + '</div>' +
       '<span class="spacer"></span>' +
-      '<button type="button" class="btn" data-drill-range aria-label="Drill this range"><span aria-hidden="true">◎</span><span class="lbl"> Drill range</span><kbd>D</kbd></button>' +
+      '<button type="button" class="btn" data-drill-range aria-label="Drill ' + lv.name + '"><span aria-hidden="true">◎</span><span class="lbl"> Drill ' + lv.name + '</span><kbd>D</kbd></button>' +
       '<button type="button" class="btn" id="shuffle" aria-label="Shuffle">⇄<span class="lbl"> Shuffle</span><kbd>s</kbd></button>' +
     '</div>' +
-    '<div class="rangebar"><h1><span>' + lv.name + ' ' + rng(c) + '</span><span class="sub" id="rtop"></span></h1>' +
+    '<div class="rangebar"><h1><span>' + lv.name + '</span><span class="sub" id="rtop"></span></h1>' +
       '<span class="legendmarks"><span><kbd>y</kbd> ' + MK.known + ' known</span><span><kbd>n</kbd> ' + MK.drill + ' drill me</span></span></div>' +
     '<p class="hint" id="hint">' + esc(HINTS[mode]) + '</p>' +
     '<p class="hint" id="order-note"' + (order[c.key] ? '' : ' hidden') + '>Shuffled. <button type="button" class="linkish" id="unshuffle">Back to original order</button></p>' +
     '<main id="main"><ol class="klist">' + kis.map(rowHtml).join("") + '</ol></main>' +
-    '<nav class="pager" aria-label="Other ranges">' +
-      (prev ? link(prev, '← ' + rng(prev) + ' <kbd>[</kbd>') : link(null, '← ' + lv.name + ' <kbd>esc</kbd>')) +
-      (next ? link(next, rng(next) + ' → <kbd>]</kbd>') : link(null, lv.name + ' ranges')) +
+    '<nav class="pager" aria-label="Other levels">' +
+      (prev ? link(prev, '← ' + prev.name + ' <kbd>[</kbd>') : link(null, '← All levels <kbd>esc</kbd>')) +
+      (next ? link(next, next.name + ' → <kbd>]</kbd>') : link(null, 'All levels')) +
     '</nav></div></div></div>';
 
   app.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
@@ -2420,6 +2398,12 @@ function paintSentences(items) {
     '</li>').join("");
   paintAudio();
 }
+// A window of n kanji around ki (shifted at the ends of the list).
+function nearby(kis, ki, n) {
+  const i = kis.indexOf(ki);
+  const lo = Math.max(0, Math.min(i - Math.floor(n / 2), kis.length - n));
+  return kis.slice(lo, lo + n);
+}
 function sideHtml(wi, ki) {
   const k = KANJI[ki];
   const c = chunkOfKanji(ki);
@@ -2433,8 +2417,8 @@ function sideHtml(wi, ki) {
       '<span class="dot" aria-hidden="true"></span><span lang="ja">' + esc(plainOf(it.jp)) + '</span>' + (it.tag ? '<span class="tag ' + tagClass(it.tag) + '">' + esc(it.tag) + '</span>' : '<span></span>') +
       '<small>' + esc(it.gloss) + '</small></button></li>').join("") +
     '</ul>' +
-    '<div class="label"><span title="' + c.lv.name + ' ' + rng(c) + '">Other kanji in this range</span><span class="ktip"><kbd>,</kbd> <kbd>.</kbd></span></div>' +
-    '<div class="wskanji">' + c.kis.map(xi =>
+    '<div class="label"><span>Nearby kanji in ' + c.lv.name + '</span><span class="ktip"><kbd>,</kbd> <kbd>.</kbd></span></div>' +
+    '<div class="wskanji">' + nearby(c.kis, ki, 20).map(xi =>
       '<button type="button" lang="ja" data-side-k="' + xi + '" data-kt="' + xi + '"' + (xi === ki ? ' aria-current="true"' : '') +
       ' aria-label="' + esc(KANJI[xi].k + ", " + KANJI[xi].mean) + '" title="' + esc(KANJI[xi].mean) + '">' + esc(KANJI[xi].k) + '</button>').join("") + '</div>' +
   '</aside>';
@@ -2569,13 +2553,6 @@ function renderRecall(key) {
   let sub = esc(entry.mean) + " · " + entry.level + " " + pad(entry.num, 3) + " · " + plural(targets.length, "word");
   if (allGenki) sub += " (all Genki-only, so they're shown anyway)";
   else if (hiddenG) sub += " · " + hiddenG + " Genki-only hidden";
-  if (targets.length < 3) {
-    const seen = new Set(targets);
-    c.kis.forEach(xi => KANJI[xi].words.forEach(wi => {
-      if (!seen.has(wi) && keep(wi)) { seen.add(wi); extras.push(wi); }
-    }));
-    sub += ". Only " + plural(targets.length, "word") + " here, so a few words from the rest of " + entry.level + " " + rng(c) + " are mixed in.";
-  }
   const ROUNDS = [
     { name: "Kanji", help: "Say the reading and the meaning, then tap to check.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.plain) + '</span>' },
     { name: "Hiragana", help: "Read it on sight and say the meaning.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.kana) + '</span>' },
@@ -2852,10 +2829,10 @@ function renderDrillStart() {
     '<span class="label">Drill</span><h1>Recall cards</h1>' +
     '<p class="lede">Each card shows a word, a sentence or a meaning. Say the answer, reveal it, then mark whether you got it. ' +
     'Misses are marked Drill me for you; three right in a row and the word can be marked Known.</p>' +
-    (mine.length ? '' : '<p class="pwarn">No words are marked Drill me yet. Mark words with ' + MK.drill + ' (or <kbd>n</kbd>) on a range or word page, or start from one of these.</p>') +
+    (mine.length ? '' : '<p class="pwarn">No words are marked Drill me yet. Mark words with ' + MK.drill + ' (or <kbd>n</kbd>) on a kanji list or word page, or start from one of these.</p>') +
     '<div class="opts">' +
       opt("o-mine", "Drill me words", mine.length ? "Everything you marked Drill me" : "Nothing marked yet", mine.length, !mine.length) +
-      opt("o-range", "This range: " + c.lv.name + " " + rng(c), c.kis.map(ki => KANJI[ki].k).join(" "), c.nwords, false) +
+      opt("o-range", "This level: " + c.lv.name, c.kis.slice(0, 20).map(ki => KANJI[ki].k).join(" ") + (c.kis.length > 20 ? " …" : ""), c.nwords, false) +
       opt("o-missed", "Most missed", missed.length ? "The words you've missed most often" : "No misses recorded yet", missed.length, !missed.length) +
     '</div>' +
     '<div class="lenrow"><span>Cards per session</span><div class="seg" role="group" aria-label="Cards per session">' +
@@ -2986,8 +2963,7 @@ function romaji(s) {
 }
 const INDEX = [];
 LEVELS.forEach(lv => {
-  INDEX.push({ kind: "LVL", label: lv.name, cls: "mono", sub: lv.count + " kanji · " + lv.nwords + " words", meta: lv.chunks.length + " ranges", href: "#" + lv.slug, lv: lv.slug, rank: 4 });
-  lv.chunks.forEach(c => INDEX.push({ kind: "RNG", label: lv.name + " " + rng(c), cls: "mono", sub: c.kis.map(ki => KANJI[ki].k).join(""), subJa: true, meta: c.nwords + " words", href: "#" + c.key, lv: lv.slug, chunk: c, rank: 3 }));
+  INDEX.push({ kind: "LVL", label: lv.name, cls: "mono", sub: lv.count + " kanji · " + lv.nwords + " words", meta: lv.count + " kanji", href: "#" + lv.slug, lv: lv.slug, rank: 4 });
 });
 KANJI.forEach((x, ki) => {
   const reads = (kataToHira(x.on) + "、" + x.kun).split(/[、,]/).map(s => s.replace(/[()（）.\s]/g, "")).filter(Boolean);
@@ -3147,12 +3123,12 @@ function openHelp() {
   $("helpbody").innerHTML = '<h2>Keyboard shortcuts</h2><p class="note" style="margin:2px 0 0">Everything here also works by tap. <kbd>esc</kbd> closes this.</p>' +
     '<div class="cols"><div>' +
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
-      sec("Levels and ranges", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
+      sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
-      sec("Kanji list", [[["j", "k"], "Next / previous kanji"], [["h", "l"], "Previous / next word"], [["y"], "Mark the word Known (again to clear)"], [["n"], "Mark the word Drill me (again to clear)"], [["↵"], "Open word (reveals first when hidden)"], [["space"], "Reveal / hide the row"], [["1", "2", "3", "4"], "English · Kanji · +Reading · All"], [["m"], "Next mode"], [["s"], "Shuffle"], [["u"], "Original order"], [["r"], "Recall this kanji"], [["D"], "Drill this range"], [["o"], "Open on kanjikana"], [["[", "]"], "Previous / next range"]]) +
-      sec("Word page", [[["y"], "Mark Known"], [["n"], "Mark Drill me"], [["j", "k"], "Next / previous sentence"], [["↵"], "Show its English"], [["p"], "Play sentence"], [["a"], "Play all / stop"], [["f"], "Furigana"], [["e"], "All English + grammar"], [["x"], "Speed 0.5 · 0.75 · 1 · 1.25"], [["[", "]"], "Previous / next word"], [[",", "."], "Previous / next kanji in the range"]]) +
+      sec("Kanji list", [[["j", "k"], "Next / previous kanji"], [["h", "l"], "Previous / next word"], [["y"], "Mark the word Known (again to clear)"], [["n"], "Mark the word Drill me (again to clear)"], [["↵"], "Open word (reveals first when hidden)"], [["space"], "Reveal / hide the row"], [["1", "2", "3", "4"], "English · Kanji · +Reading · All"], [["m"], "Next mode"], [["s"], "Shuffle"], [["u"], "Original order"], [["r"], "Recall this kanji"], [["D"], "Drill this level"], [["o"], "Open on kanjikana"], [["[", "]"], "Previous / next level"]]) +
+      sec("Word page", [[["y"], "Mark Known"], [["n"], "Mark Drill me"], [["j", "k"], "Next / previous sentence"], [["↵"], "Show its English"], [["p"], "Play sentence"], [["a"], "Play all / stop"], [["f"], "Furigana"], [["e"], "All English + grammar"], [["x"], "Speed 0.5 · 0.75 · 1 · 1.25"], [["[", "]"], "Previous / next word"], [[",", "."], "Previous / next kanji in the level"]]) +
     '</div></div>';
   helpm.hidden = false;
   document.body.classList.add("locked");
@@ -3242,8 +3218,8 @@ function stepKanji(d) {
   go("#w/" + KANJI[n].words[0] + "/k" + n, true);
 }
 function stepRange(d) {
-  const cs = R.lv.chunks, i = cs.indexOf(R.chunk), n = cs[i + d];
-  if (n) go("#" + n.key);
+  const n = LEVELS[LEVELS.indexOf(R.lv) + d];
+  if (n) go("#" + n.slug);
 }
 let gPending = 0;
 document.addEventListener("keydown", e => {
