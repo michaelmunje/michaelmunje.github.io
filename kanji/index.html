@@ -1941,7 +1941,7 @@ const LEGEND = {
   level: [[["j", "k"], "move"], [["↵"], "open"], [["esc"], "back"], [["d"], "drill me"], [["/"], "search"], [["?"], "keys"]],
   set: [[["j", "k"], "kanji"], [["h", "l"], "word"], [["y"], "known"], [["n"], "drill me"], [["↵"], "open"], [["space"], "reveal"], [["1-4"], "mode"], [["s"], "shuffle"], [["r"], "recall"], [["D"], "drill level"], [["[", "]"], "level"], [["esc"], "back"]],
   word: [[["y"], "known"], [["n"], "drill me"], [["j", "k"], "sentence"], [["↵"], "english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "word"], [["esc"], "back"]],
-  recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
+  recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["e"], "sentences"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
@@ -2563,9 +2563,10 @@ function renderRecall(key) {
     let html = '<div class="wrap narrow" style="max-width:980px"><div class="rhead"><div style="flex:1 1 320px;min-width:0">' +
       '<span class="label">Recall</span>' + title + '<p class="rsub">' + sub + '</p></div>' +
       '<div class="vtools" style="padding:0">' +
+        '<button type="button" class="btn primary" id="rsent" title="Drill-style cards with this kanji\'s example sentences">Sentence recall →<kbd>e</kbd></button>' +
         '<button type="button" class="btn" id="rgenki" aria-pressed="' + recallGenki + '" title="Words from the Genki chapters that are not on the JLPT N5/N4 lists">Genki-only words: ' + (recallGenki ? "on" : "off") + '</button>' +
         '<button type="button" class="btn" id="raudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
-        '<button type="button" class="btn primary" id="again">New round<kbd>r</kbd></button>' +
+        '<button type="button" class="btn" id="again">New round<kbd>r</kbd></button>' +
         '<button type="button" class="btn" id="showall" aria-pressed="false">Show answers<kbd>a</kbd></button>' +
       '</div></div>' +
       '<p class="note">Every word comes up ' + each + ' in each part, in a new random order every round. After flipping a card, tap 👍 or 👎 (keys y / n): a 👎 adds the word to Drill me.</p>';
@@ -2587,6 +2588,7 @@ function renderRecall(key) {
     $("again").addEventListener("click", () => { draw(); window.scrollTo(0, 0); });
     $("showall").addEventListener("click", showAnswers);
     $("raudio").addEventListener("click", toggleRecallAudio);
+    $("rsent").addEventListener("click", () => sentenceRecall(ki, targets));
     $("rgenki").addEventListener("click", () => {
       recallGenki = !recallGenki;
       store.set("kanji-recall-genki", recallGenki ? "on" : "off");
@@ -2671,11 +2673,18 @@ function pickWords(wis, n) {
   const score = wi => { const h = histOf(wi); return (h ? h.missed * 2 - h.got - h.streak : 0) + Math.random() * 3; };
   return wis.map(wi => [wi, score(wi)]).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]);
 }
-function buildCards(wis, len) {
+// opts.types limits the card types (e.g. ["sent"] for sentence recall); opts.maxPer lets a word
+// come up more often when there are few words.
+function buildCards(wis, len, opts) {
+  opts = opts || {};
   wis = Array.from(new Set(wis));
   if (wis.length > len) wis = pickWords(wis, len);
-  const per = Math.min(3, Math.ceil(len / wis.length));
-  const types = new Map(wis.map(wi => [wi, shuffled(TYPES).slice(0, per)]));
+  const per = Math.min(opts.maxPer || 3, Math.ceil(len / wis.length));
+  const pool = opts.types || TYPES;
+  const types = new Map(wis.map(wi => {
+    const t = shuffled(pool);
+    return [wi, Array.from({ length: per }, (_, j) => t[j % t.length])];
+  }));
   const out = [];
   for (let r = 0; r < per; r++) {
     const round = shuffled(wis);
@@ -2684,24 +2693,28 @@ function buildCards(wis, len) {
   }
   return out.slice(0, len);
 }
-async function startDrill(wis, label) {
+async function startDrill(wis, label, opts) {
   stopSpeech();
   if (!wis.length) { S = null; go("#drill"); return; }
   const token = {};
   S = { loading: true, token, label, words: Array.from(new Set(wis)) };
   if (R.type === "drill") render(); else go("#drill");
-  const cards = buildCards(wis, drillLen);
+  const cards = buildCards(wis, drillLen, opts);
   // Preload every sentence file the session needs, so the cards flip instantly.
   const need = Array.from(new Set(cards.filter(c => c.type === "sent").map(c => batchOf(WORDLIST[c.wi]))));
   const loaded = await timeout(Promise.all(need.map(loadBatch)), 15000);
   if (!S || S.token !== token) return;
+  const used = new Map();   // word -> sentence numbers already dealt, so repeats show new sentences
   cards.forEach(c => {
     if (c.type !== "sent") return;
     const w = WORDLIST[c.wi];
     const data = loaded && loaded[need.indexOf(batchOf(w))];
     const rows = data && data[w.id];
     if (!Array.isArray(rows) || !rows.length) { c.type = "word"; return; }
-    const n = Math.floor(Math.random() * rows.length);
+    const u = used.get(c.wi) || new Set();
+    const free = rows.map((_, j) => j).filter(j => !u.has(j));
+    const n = (free.length ? free : rows.map((_, j) => j))[Math.floor(Math.random() * (free.length || rows.length))];
+    u.add(n); used.set(c.wi, u);
     c.s = { jp: String(rows[n][0]), en: String(rows[n][1]), gr: String(rows[n][2] || "") };
     c.clip = n + 1;
   });
@@ -2715,7 +2728,9 @@ function drillMarked() {
   if (!wis.length) { S = null; go("#drill"); return; }
   startDrill(wis, "Drill me words");
 }
-function drillRange(c) { startDrill(c.words, c.lv.name + " " + rng(c)); }
+function drillRange(c) { startDrill(c.words, c.lv.name); }
+// Sentence recall for one kanji: Drill me style, sentence cards only.
+function sentenceRecall(ki, wis) { startDrill(wis, "Sentences · " + KANJI[ki].k, { types: ["sent"], maxPer: 10 }); }
 function drillMissed() { startDrill(mostMissed(60), "Most missed"); }
 // Header button / d: resume an unfinished session, otherwise start one from the Drill me words.
 function drillButton() {
@@ -3125,7 +3140,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
-      sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["r"], "New round"], [["a"], "Show all answers"]]) +
+      sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
       sec("Kanji list", [[["j", "k"], "Next / previous kanji"], [["h", "l"], "Previous / next word"], [["y"], "Mark the word Known (again to clear)"], [["n"], "Mark the word Drill me (again to clear)"], [["↵"], "Open word (reveals first when hidden)"], [["space"], "Reveal / hide the row"], [["1", "2", "3", "4"], "English · Kanji · +Reading · All"], [["m"], "Next mode"], [["s"], "Shuffle"], [["u"], "Original order"], [["r"], "Recall this kanji"], [["D"], "Drill this level"], [["o"], "Open on kanjikana"], [["[", "]"], "Previous / next level"]]) +
       sec("Word page", [[["y"], "Mark Known"], [["n"], "Mark Drill me"], [["j", "k"], "Next / previous sentence"], [["↵"], "Show its English"], [["p"], "Play sentence"], [["a"], "Play all / stop"], [["f"], "Furigana"], [["e"], "All English + grammar"], [["x"], "Speed 0.5 · 0.75 · 1 · 1.25"], [["[", "]"], "Previous / next word"], [[",", "."], "Previous / next kanji in the level"]]) +
@@ -3318,6 +3333,7 @@ document.addEventListener("keydown", e => {
     if (key === "y") { handled(); rateFocused(true); return; }
     if (key === "n") { handled(); rateFocused(false); return; }
     if (key === "s") { handled(); toggleRecallAudio(); return; }
+    if (key === "e") { handled(); if ($("rsent")) $("rsent").click(); return; }
   }
   if (key === "Enter" && (page === "home" || page === "level" || page === "progress") && !(t && t.closest && t.closest("a, button"))) { handled(); moveSel(1); }
 });
