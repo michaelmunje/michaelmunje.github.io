@@ -698,7 +698,7 @@
   footer .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
   footer p { margin: 0 0 10px; }
   footer a { color: var(--accent); }
-  footer .credit { grid-column: 1 / -1; margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--line); color: var(--ink2); }
+  footer .credit { margin: 0; max-width: 760px; color: var(--ink2); }
 
   /* ---------- palette and help ---------- */
   .modal { position: fixed; inset: 0; z-index: 60; background: var(--scrim); backdrop-filter: blur(2px); display: flex; justify-content: center; align-items: flex-start; padding: 11vh 16px 16px; }
@@ -909,17 +909,7 @@
 
   <div class="wrap">
     <footer>
-      <div class="cols">
-        <div>
-          <p>Tap a word for ten example sentences, each with its English and a short grammar note. Recall builds a fresh drill from a kanji's words. Mark words Known or Drill me, then press Drill me for a session of recall cards; your marks and results stay in this browser.</p>
-          <p>Words: every word that contains the kanji in the JLPT N5 and N4 vocabulary lists (tagged N5, N4), plus every such word in the Genki I and II chapter vocabulary (tagged G and the chapter when it is not on those lists). Words Genki writes in kana, such as たくさん, are left out, and so are the long phrasebook sentences.</p>
-        </div>
-        <div>
-          <p>Order: N5 follows the kanji list's order. N4 starts with 86 kanji in a study order (事, 会, 自, 手 …), then the rest in the list's order. N3 is 17 kanji the list tags as N3.</p>
-          <p>Readings: katakana is the on reading, hiragana is the kun reading, with the okurigana in brackets. Only the readings and words worth knowing at this level are shown.</p>
-        </div>
-        <p class="credit" id="credit"></p>
-      </div>
+      <p class="credit" id="credit"></p>
     </footer>
   </div>
 
