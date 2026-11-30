@@ -461,7 +461,18 @@
   .read .lbl { font: 500 9.5px/1 var(--font-mono); color: var(--faint); margin-right: 5px; letter-spacing: 0.06em; vertical-align: 2px; }
   .acts { margin-left: auto; display: flex; gap: 6px; align-items: center; }
   .words { margin-top: 8px; border-top: 1px dashed var(--line2); padding-top: 4px; }
-  .wrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border-radius: 5px; }
+  .wrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; border-radius: 5px; }
+  .say {
+    flex: none; width: 26px; height: 26px; padding: 0 0 0 1px;
+    display: inline-grid; place-items: center;
+    border: 1px solid var(--line2); border-radius: 50%;
+    background: var(--bg2); color: var(--ink2); cursor: pointer;
+    font-size: 9px; line-height: 1;
+  }
+  .say:hover { color: var(--accent); border-color: var(--accent-line); }
+  .say[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .awrow { display: flex; align-items: center; gap: 10px; }
+  .cell .thumbs .say { margin-right: auto; width: 32px; height: 32px; font-size: 10px; }
   .wd {
     display: grid; grid-template-columns: 10px minmax(150px, 0.8fr) minmax(0, 1.4fr) 42px 14px; gap: 12px;
     align-items: center; width: 100%; min-width: 0;
@@ -1936,7 +1947,7 @@ const LEGEND = {
   set: [[["j", "k"], "kanji"], [["h", "l"], "word"], [["y"], "known"], [["n"], "drill me"], [["↵"], "open"], [["space"], "reveal"], [["1-4"], "mode"], [["s"], "shuffle"], [["r"], "recall"], [["D"], "drill range"], [["[", "]"], "range"], [["esc"], "back"]],
   word: [[["y"], "known"], [["n"], "drill me"], [["j", "k"], "sentence"], [["↵"], "english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "word"], [["esc"], "back"]],
   recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
-  drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["x"], "speed"], [["esc"], "back"]],
+  drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
   progress: [[["j", "k"], "move"], [["↵"], "open"], [["d"], "drill me"], [["esc"], "back"], [["/"], "search"]]
@@ -2037,7 +2048,7 @@ function rowHtml(ki) {
       '<button type="button" class="mini" data-recall="k' + ki + '">recall</button>' +
       '<a class="mini ext" href="https://kanjikana.com/en/kanji/' + encodeURIComponent(x.k) + '" target="_blank" rel="noopener" aria-label="Open this kanji on kanjikana">kanjikana ↗</a></span>' +
     '</div><div class="words">' + x.items.map(w =>
-      '<div class="wrow" data-mw="' + w.wi + '"><button type="button" class="wd" data-w="' + w.wi + '"><span class="dot" aria-hidden="true"></span><span class="w" lang="ja">' + toRuby(w.jp) + '</span>' +
+      '<div class="wrow" data-mw="' + w.wi + '">' + sayBtn(w.wi) + '<button type="button" class="wd" data-w="' + w.wi + '"><span class="dot" aria-hidden="true"></span><span class="w" lang="ja">' + toRuby(w.jp) + '</span>' +
       '<span class="g">' + esc(w.gloss) + '</span>' + tagHtml(w.tag) + '<span class="go" aria-hidden="true">›</span></button>' + mkHtml(w.wi) + '</div>').join("") +
     '</div></div></li>';
 }
@@ -2199,6 +2210,29 @@ let playingLine = -1;
 let queue = [];
 let current = null;     // {word, items, clip: [recording number for each item]}
 const player = new Audio();
+const wordPlayer = new Audio();   // single-word recordings: audio/w/WWWW.mp3
+let sayBtnOn = null;
+const sayBtn = wi => '<button type="button" class="say" data-say="' + wi + '" aria-label="Play ' + esc(WORDLIST[wi].plain) + '" aria-pressed="false">▶</button>';
+function playWord(wi, btn) {
+  stopSpeech();
+  if (sayBtnOn) sayBtnOn.setAttribute("aria-pressed", "false");
+  sayBtnOn = btn || null;
+  if (btn) btn.setAttribute("aria-pressed", "true");
+  wordPlayer.src = "audio/w/" + pad(wi, 4) + ".mp3";
+  wordPlayer.playbackRate = rate;
+  const p = wordPlayer.play();
+  if (p && p.catch) p.catch(() => {});
+}
+function sayDone() { if (sayBtnOn) { sayBtnOn.setAttribute("aria-pressed", "false"); sayBtnOn = null; } }
+wordPlayer.addEventListener("ended", sayDone);
+wordPlayer.addEventListener("error", sayDone);
+// Any ▶ next to a word, anywhere on the page; it never opens the word or flips the card.
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-say]");
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  playWord(Number(b.dataset.say), b);
+}, true);
 const clipUrl = (w, n) => "audio/" + pad(Math.floor(w.i / BATCH), 2) + "/" + pad(w.i, 4) + "-" + pad(n, 2) + ".mp3";
 const wpage = () => app.querySelector(".wpage, .dpage");
 
@@ -2284,6 +2318,7 @@ function speechFailed(e) {
 function stopSpeech() {
   playing = null; playingLine = -1; queue = [];
   player.pause();
+  wordPlayer.pause(); sayDone();
   if (tts) { try { Promise.resolve(tts.stop()).catch(() => {}); } catch (e) {} }
 }
 function speak(key, what) {
@@ -2421,7 +2456,7 @@ async function renderWord(r) {
       '<p class="vgloss">' + esc(w.gloss) + '</p>' +
       '<p class="vsub">' + tagHtml(w.tag) + '<span>kanji</span>' + w.kanji.map(c => KANJI_AT.has(c) ? '<a href="' + kanjiHref(KANJI_AT.get(c)) + '" lang="ja" title="' + esc(KANJI[KANJI_AT.get(c)].mean) + '">' + esc(c) + '</a>' : '<span lang="ja">' + esc(c) + '</span>').join("") +
       '<span>w' + pad(wi, 4) + '</span></p></div>' +
-      '<button type="button" class="play audio voice" data-play="head" aria-label="Play the word" aria-pressed="false">▶</button>' +
+      '<button type="button" class="play" data-say="' + w.i + '" aria-label="Play the word" aria-pressed="false">▶</button>' +
     '</div>' +
     '<div class="vmarks" data-mw="' + wi + '">' +
       '<button type="button" class="btn mbtn known" data-mark-set="known" data-wi="' + wi + '" aria-pressed="false"><span class="gl">' + MK.known + '</span> Known<kbd>y</kbd></button>' +
@@ -2558,7 +2593,7 @@ function renderRecall(key) {
           return '<div class="cell nav" role="button" tabindex="0" aria-expanded="false" data-wi="' + wi + '"><span class="ci">' + pad(n, 2) + '</span>' + r.q(w) +
             '<span class="a"><span class="ar"><span class="ak" lang="ja">' + esc(w.kana) + '</span><span class="aw" lang="ja">' + esc(w.plain) + '</span></span>' +
             '<span class="ag">' + esc(w.gloss) + '</span>' +
-            '<span class="thumbs"><button type="button" class="th up" aria-label="Got it" aria-pressed="false">👍</button>' +
+            '<span class="thumbs">' + sayBtn(wi) + '<button type="button" class="th up" aria-label="Got it" aria-pressed="false">👍</button>' +
             '<button type="button" class="th down" aria-label="Missed it, add to Drill me" aria-pressed="false">👎</button></span></span></div>';
         }).join("") + '</div></section>';
     });
@@ -2585,21 +2620,15 @@ function renderRecall(key) {
 }
 // Recall cards: flip (optionally saying the word), then rate with 👍 / 👎.
 let recallAudio = store.get("kanji-recall-audio") === "on";
-const wordPlayer = new Audio();
 function toggleRecallAudio() {
   recallAudio = !recallAudio;
   store.set("kanji-recall-audio", recallAudio ? "on" : "off");
-  const b = $("raudio");
-  if (b) { b.setAttribute("aria-pressed", String(recallAudio)); b.firstChild.nodeValue = "Word audio: " + (recallAudio ? "on" : "off"); }
+  ["raudio", "daudio"].forEach(id => {
+    const b = $(id);
+    if (b) { b.setAttribute("aria-pressed", String(recallAudio)); b.firstChild.nodeValue = "Word audio: " + (recallAudio ? "on" : "off"); }
+  });
   if (!recallAudio) wordPlayer.pause();
   toast("Word audio " + (recallAudio ? "on" : "off"));
-}
-function playWord(wi) {
-  stopSpeech();
-  wordPlayer.src = "audio/w/" + pad(wi, 4) + ".mp3";
-  wordPlayer.playbackRate = rate;
-  const p = wordPlayer.play();
-  if (p && p.catch) p.catch(() => {});
 }
 function flipCell(cc) {
   const on = cc.classList.toggle("on");
@@ -2735,9 +2764,9 @@ function renderDrill() {
       ans = '<div class="dans"><div class="asent"><button type="button" class="play audio" data-play="0" aria-label="Play the sentence" aria-pressed="false">▶</button>' +
         '<div><span class="sjp" lang="ja">' + toRuby(c.s.jp) + '</span><span class="sen">' + esc(c.s.en) + '</span>' +
         (c.s.gr ? '<span class="sgr"><b>grammar</b>' + esc(c.s.gr) + '</span>' : '') + '</div></div>' +
-        '<div class="meta"><span lang="ja" style="font-size:16px;color:var(--ink)">' + toRuby(w.jp) + '</span><span>' + esc(w.gloss) + '</span></div>' + meta + '</div>';
+        '<div class="meta"><span class="awrow">' + sayBtn(c.wi) + '<span lang="ja" style="font-size:16px;color:var(--ink)">' + toRuby(w.jp) + '</span></span><span>' + esc(w.gloss) + '</span></div>' + meta + '</div>';
     } else {
-      ans = '<div class="dans"><span class="aw" lang="ja">' + toRuby(w.jp) + '</span><span class="ag">' + esc(w.gloss) + '</span>' + meta + '</div>';
+      ans = '<div class="dans"><span class="awrow">' + sayBtn(c.wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span><span class="ag">' + esc(w.gloss) + '</span>' + meta + '</div>';
     }
   }
   app.innerHTML = '<div class="wrap"><div class="dpage">' +
@@ -2754,6 +2783,7 @@ function renderDrill() {
       ? '<button type="button" class="btn got" id="dgot">✓ Got it<kbd>y</kbd></button><button type="button" class="btn miss" id="dmiss">✗ Missed<kbd>n</kbd></button>'
       : '<button type="button" class="btn primary big" id="dreveal">Reveal<kbd>space</kbd></button>') + '</div>' +
     '<div class="dfoot"><span>' + plural(S.words.length, "word") + ' in this session</span>' +
+      '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
       (c.type === "sent" && S.revealed ? speedBtn() : '') +
       '<button type="button" class="btn" id="dend">End session</button></div>' +
     '</div></div>';
@@ -2766,6 +2796,7 @@ function renderDrill() {
     const token = viewToken;
     Promise.all([loadRecorded(), readyTts()]).then(() => { if (token === viewToken) refreshAudio(); });
   }
+  if ($("daudio")) $("daudio").addEventListener("click", toggleRecallAudio);
   if ($("dreveal")) { $("dreveal").addEventListener("click", drillReveal); $("dreveal").focus({ preventScroll: true }); }
   if ($("dgot")) $("dgot").addEventListener("click", () => drillAnswer(true));
   if ($("dmiss")) $("dmiss").addEventListener("click", () => drillAnswer(false));
@@ -2776,6 +2807,7 @@ function drillReveal() {
   S.revealed = true;
   viewToken++;
   renderDrill();
+  if (recallAudio) { const b = app.querySelector(".dans [data-say]"); playWord(S.cards[S.i].wi, b); }
   paintMarks();
   paintStatus();
 }
@@ -3100,7 +3132,7 @@ function openHelp() {
     '<div class="cols"><div>' +
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels and ranges", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
-      sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
+      sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
       sec("Kanji list", [[["j", "k"], "Next / previous kanji"], [["h", "l"], "Previous / next word"], [["y"], "Mark the word Known (again to clear)"], [["n"], "Mark the word Drill me (again to clear)"], [["↵"], "Open word (reveals first when hidden)"], [["space"], "Reveal / hide the row"], [["1", "2", "3", "4"], "English · Kanji · +Reading · All"], [["m"], "Next mode"], [["s"], "Shuffle"], [["u"], "Original order"], [["r"], "Recall this kanji"], [["D"], "Drill this range"], [["o"], "Open on kanjikana"], [["[", "]"], "Previous / next range"]]) +
@@ -3224,6 +3256,8 @@ document.addEventListener("keydown", e => {
     if (S.revealed && (key === "y" || key === "1")) { handled(); drillAnswer(true); return; }
     if (S.revealed && (key === "n" || key === "2")) { handled(); drillAnswer(false); return; }
     if (key === "p" && S.revealed && current) { handled(); playSentence(0); return; }
+    if ((key === "p" || key === "w") && S.revealed) { handled(); playWord(S.cards[S.i].wi, app.querySelector(".dans [data-say]")); return; }
+    if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === "x") { handled(); nextSpeed(); return; }
     if (key === " " || key === "Enter") { handled(); return; }
   }
