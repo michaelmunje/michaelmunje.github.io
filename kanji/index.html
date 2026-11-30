@@ -472,6 +472,23 @@
   .say:hover { color: var(--accent); border-color: var(--accent-line); }
   .say[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .awrow { display: flex; align-items: center; gap: 10px; }
+  /* G button: Genki-only words hidden (struck through) or shown */
+  .gbtn {
+    flex: none; position: relative; width: 30px; height: 30px;
+    display: grid; place-items: center; border-radius: 7px;
+    border: 1px solid var(--line2); background: var(--bg2); color: var(--muted);
+    font: 700 14px/1 var(--font-mono); cursor: pointer;
+  }
+  .gbtn::after {
+    content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 2px; border-radius: 2px;
+    background: var(--bad); transform: rotate(-40deg);
+  }
+  .gbtn[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .gbtn[aria-pressed="true"]::after { display: none; }
+  .gbtn:hover { border-color: var(--accent-line); }
+  body.no-genki .wrow[data-g], body.no-genki .wswords li[data-g]:not(.cur) { display: none; }
+  .gnote { display: none; margin: 6px 0; color: var(--muted); font-size: 13px; }
+  body.no-genki .gnote { display: block; }
   .cell .thumbs .say { margin-right: auto; width: 32px; height: 32px; font-size: 10px; }
   .wd {
     display: grid; grid-template-columns: 10px minmax(150px, 0.8fr) minmax(0, 1.4fr) 42px 14px; gap: 12px;
@@ -566,6 +583,14 @@
 
   ol.slist { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
   ol.slist:empty { display: none; }
+  .pcol { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .loop {
+    width: 26px; height: 26px; padding: 0; display: grid; place-items: center;
+    border: 1px solid var(--line2); border-radius: 50%; background: var(--bg2); color: var(--muted);
+    font-size: 13px; line-height: 1; cursor: pointer;
+  }
+  .loop:hover { color: var(--accent); border-color: var(--accent-line); }
+  .loop[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   ol.slist > li {
     position: relative;
     display: grid; grid-template-columns: 22px 30px minmax(0, 1fr); gap: 12px; align-items: start;
@@ -922,6 +947,7 @@
   <header class="top">
     <div class="wrap">
       <a class="brand" href="#" aria-label="All levels"><span class="mark" lang="ja">漢</span><b>Kanji / Vocab</b></a>
+      <button type="button" class="gbtn" id="genkibtn" aria-pressed="false" aria-label="Show Genki-only words" title="Genki-only words are hidden. Click to show them."><span>G</span></button>
       <nav class="path" id="path" aria-label="Breadcrumb"></nav>
       <button type="button" class="search" id="searchbtn" aria-label="Search levels, kanji and words">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4" stroke-linecap="round"/></svg>
@@ -1728,8 +1754,12 @@ const MK = { known: "✓", drill: "◎" };
 const mkHtml = wi => '<span class="mks" data-mw="' + wi + '">' +
   '<button type="button" class="mk known" data-mark-set="known" data-wi="' + wi + '" aria-pressed="false" aria-label="Mark Known" title="Known (y)">' + MK.known + '</button>' +
   '<button type="button" class="mk drill" data-mark-set="drill" data-wi="' + wi + '" aria-pressed="false" aria-label="Mark Drill me" title="Drill me (n)">' + MK.drill + '</button></span>';
+// Genki-only words (tag G…, not on the JLPT lists) are hidden site-wide unless the G button is on.
+let showGenki = store.get("kanji-genki") === "on" || (store.get("kanji-genki") == null && store.get("kanji-recall-genki") === "on");
+const isGenki = wi => /^G/.test(WORDLIST[wi].tag || "");
+const visW = wis => { if (showGenki) return wis; const v = wis.filter(wi => !isGenki(wi)); return v.length ? v : wis; };
 const kanjiProg = ki => {
-  const c = countMarks(KANJI[ki].words);
+  const c = countMarks(visW(KANJI[ki].words));
   return '<b>' + c.known + '</b>/' + c.total + ' known' + (c.drill ? ' · <i>' + c.drill + ' drill</i>' : '');
 };
 const knownPct = wis => { const c = countMarks(wis); return c.total ? c.known / c.total : 0; };
@@ -1740,7 +1770,7 @@ function paintMarks() {
   });
   document.querySelectorAll("[data-kp]").forEach(el => { el.innerHTML = kanjiProg(Number(el.dataset.kp)); });
   document.querySelectorAll("[data-kt]").forEach(el => {
-    const ki = Number(el.dataset.kt), p = knownPct(KANJI[ki].words);
+    const ki = Number(el.dataset.kt), p = knownPct(visW(KANJI[ki].words));
     el.style.setProperty("--kp", Math.round(p * 48) + "%");
     el.classList.toggle("full", p === 1);
     el.classList.toggle("hasdr", KANJI[ki].words.some(wi => markOf(wi) === "drill"));
@@ -1991,11 +2021,11 @@ function renderHome() {
     '</div></section>' +
     '<div class="sechead"><span class="label">Levels</span><span class="legendmarks"><span><i class="dot known"></i>tile tint = share of words known</span><span class="ktip"><i class="dot drill"></i>dot = has Drill me words</span></span></div>' +
     '<div class="levels">' + LEVELS.map(lv => {
-      const lc = countMarks(lv.words);
+      const lc = countMarks(visW(lv.words));
       return '<article class="lvp" data-lv="' + lv.name + '">' +
         '<a class="lvb nav" href="#' + lv.slug + '"><span class="nm">' + lv.name + '</span>' +
-        '<span class="mt1"><b>' + lv.count + '</b> kanji · <b>' + lv.nwords + '</b> words<br>' + '<b>' + lc.known + '</b> known' + (lc.drill ? ' · <b>' + lc.drill + '</b> drill me' : '') +
-          '<span class="bar" aria-hidden="true"><i style="width:' + (lv.nwords ? (lc.known / lv.nwords * 100).toFixed(1) : 0) + '%"></i></span></span>' +
+        '<span class="mt1"><b>' + lv.count + '</b> kanji · <b>' + lc.total + '</b> words<br>' + '<b>' + lc.known + '</b> known' + (lc.drill ? ' · <b>' + lc.drill + '</b> drill me' : '') +
+          '<span class="bar" aria-hidden="true"><i style="width:' + (lc.total ? (lc.known / lc.total * 100).toFixed(1) : 0) + '%"></i></span></span>' +
         '<span class="op">Open ' + lv.name + ' <span aria-hidden="true">→</span></span></a>' +
         '<div><div class="mosaic">' + lv.kis.map(tileHtml).join("") + '</div></div>' +
       '</article>';
@@ -2028,18 +2058,18 @@ function rowHtml(ki) {
       '<span class="acts"><span class="kprog" data-kp="' + ki + '"></span>' +
       '<button type="button" class="mini" data-recall="k' + ki + '">recall</button>' +
       '<a class="mini ext" href="https://kanjikana.com/en/kanji/' + encodeURIComponent(x.k) + '" target="_blank" rel="noopener" aria-label="Open this kanji on kanjikana">kanjikana ↗</a></span>' +
-    '</div><div class="words">' + x.items.map(w =>
-      '<div class="wrow" data-mw="' + w.wi + '">' + sayBtn(w.wi) + '<button type="button" class="wd" data-w="' + w.wi + '"><span class="dot" aria-hidden="true"></span><span class="w" lang="ja">' + toRuby(w.jp) + '</span>' +
+    '</div><div class="words">' + (x.items.every(w => isGenki(w.wi)) ? '<p class="gnote">Only Genki-only words here. Turn on <b>G</b> at the top left to see them.</p>' : '') + x.items.map(w =>
+      '<div class="wrow" data-mw="' + w.wi + '"' + (isGenki(w.wi) ? ' data-g="1"' : '') + '>' + sayBtn(w.wi) + '<button type="button" class="wd" data-w="' + w.wi + '"><span class="dot" aria-hidden="true"></span><span class="w" lang="ja">' + toRuby(w.jp) + '</span>' +
       '<span class="g">' + esc(w.gloss) + '</span>' + tagHtml(w.tag) + '<span class="go" aria-hidden="true">›</span></button>' + mkHtml(w.wi) + '</div>').join("") +
     '</div></div></li>';
 }
 function paintRangeSub() {
   const el = $("rsub");
   if (!el || R.type !== "set") return;
-  const m = countMarks(R.chunk.words);
-  el.innerHTML = R.chunk.kis.length + ' kanji · ' + R.chunk.nwords + ' words<br><b>' + m.known + '</b> known · <i>' + m.drill + '</i> drill me';
+  const m = countMarks(visW(R.chunk.words));
+  el.innerHTML = R.chunk.kis.length + ' kanji · ' + m.total + ' words<br><b>' + m.known + '</b> known · <i>' + m.drill + '</i> drill me';
   const top = $("rtop");
-  if (top) top.textContent = plural(R.chunk.nwords, "word") + " · " + m.known + " known · " + m.drill + " drill me";
+  if (top) top.textContent = plural(m.total, "word") + " · " + m.known + " known · " + m.drill + " drill me";
 }
 function renderSet(r) {
   const c = r.chunk, lv = r.lv;
@@ -2240,6 +2270,7 @@ function paintAudio() {
     b.setAttribute("aria-pressed", String(on));
     b.textContent = on ? "■" : "▶";
   });
+  v.querySelectorAll(".loop").forEach(b => b.setAttribute("aria-pressed", String(looping !== null && String(looping) === b.dataset.loop)));
   v.querySelectorAll("ol.slist > li").forEach((li, i) => {
     li.classList.toggle("now", playing === "all" ? playingLine === i : playing === i);
   });
@@ -2298,6 +2329,7 @@ function speechFailed(e) {
 }
 function stopSpeech() {
   playing = null; playingLine = -1; queue = [];
+  stopLoop();
   player.pause();
   wordPlayer.pause(); sayDone();
   if (tts) { try { Promise.resolve(tts.stop()).catch(() => {}); } catch (e) {} }
@@ -2320,7 +2352,32 @@ function playClip(i) {
   if (p && p.catch) p.catch(() => {});
 }
 function playNext() { playingLine = queue.shift(); paintAudio(); playClip(playingLine); }
+// Loop: play the sentence, wait 3 seconds, play it again, until stopped.
+let looping = null, loopTimer = 0;
+const LOOP_GAP = 3000;
+const loopBtn = i => '<button type="button" class="loop audio" data-loop="' + i + '" aria-pressed="false" aria-label="Loop sentence ' + (i + 1) + ' with a 3 second pause" title="Loop: play, pause 3 s, repeat">⟳</button>';
+function stopLoop() { looping = null; clearTimeout(loopTimer); }
+function toggleLoop(i) {
+  if (!current || !current.items[i]) return;
+  if (looping === i) { stopSpeech(); paintAudio(); return; }
+  stopSpeech();
+  if (!useFiles) { speak(i, plainOf(current.items[i].jp)); return; }
+  looping = i; playing = i; playClip(i); paintAudio();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-loop]");
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  toggleLoop(Number(b.dataset.loop));
+}, true);
 player.addEventListener("ended", () => {
+  if (looping !== null && playing === looping) {
+    const i = looping;
+    playing = null; paintAudio();
+    clearTimeout(loopTimer);
+    loopTimer = setTimeout(() => { if (looping === i && current) { playing = i; playClip(i); paintAudio(); } }, LOOP_GAP);
+    return;
+  }
   if (playing === "all" && queue.length) { playNext(); return; }
   playing = null; playingLine = -1; paintAudio();
 });
@@ -2392,7 +2449,8 @@ function paintSentences(items) {
   ol.innerHTML = items.map((x, i) =>
     '<li data-i="' + i + '">' +
     '<span class="sn">' + pad(i + 1, 2) + '</span>' +
-    '<button type="button" class="play audio" data-play="' + i + '" aria-label="Play sentence ' + (i + 1) + '" aria-pressed="false">▶</button>' +
+    '<span class="pcol"><button type="button" class="play audio" data-play="' + i + '" aria-label="Play sentence ' + (i + 1) + '" aria-pressed="false">▶</button>' +
+    loopBtn(i) + '</span>' +
     '<button type="button" class="sbtn nav" aria-label="Sentence ' + (i + 1) + ': show or hide the English and grammar note">' +
       '<span class="sjp" lang="ja">' + toRuby(x.jp) + '</span>' +
       '<span class="sen">' + esc(x.en) + '</span>' +
@@ -2416,7 +2474,7 @@ function sideHtml(wi, ki) {
       '<span class="kprog" data-kp="' + ki + '"></span></a>' +
     '<div class="label"><span>Words of ' + esc(k.k) + '</span><span class="ktip"><kbd>[</kbd> <kbd>]</kbd></span></div>' +
     '<ul class="wswords">' + k.items.map(it =>
-      '<li><button type="button" data-side-w="' + it.wi + '" data-mw="' + it.wi + '"' + (it.wi === wi ? ' aria-current="true"' : '') + '>' +
+      '<li' + (isGenki(it.wi) ? ' data-g="1"' : '') + (it.wi === wi ? ' class="cur"' : '') + '><button type="button" data-side-w="' + it.wi + '" data-mw="' + it.wi + '"' + (it.wi === wi ? ' aria-current="true"' : '') + '>' +
       '<span class="dot" aria-hidden="true"></span><span lang="ja">' + esc(plainOf(it.jp)) + '</span>' + (it.tag ? '<span class="tag ' + tagClass(it.tag) + '">' + esc(it.tag) + '</span>' : '<span></span>') +
       '<small>' + esc(it.gloss) + '</small></button></li>').join("") +
     '</ul>' +
@@ -2545,7 +2603,7 @@ function renderRecall(key) {
   const entry = KANJI[ki];
   const c = chunkOfKanji(ki);
   // Genki-only words (tagged G…, not on the JLPT lists) are left out unless turned on.
-  const keep = wi => recallGenki || !/^G/.test(WORDLIST[wi].tag || "");
+  const keep = wi => showGenki || !isGenki(wi);
   let targets = entry.words.filter(keep);
   const extras = [];
   const hiddenG = entry.words.length - targets.length;
@@ -2567,7 +2625,6 @@ function renderRecall(key) {
       '<span class="label">Recall</span>' + title + '<p class="rsub">' + sub + '</p></div>' +
       '<div class="vtools" style="padding:0">' +
         '<button type="button" class="btn primary" id="rsent" title="Drill-style cards with this kanji\'s example sentences">Sentence recall →<kbd>e</kbd></button>' +
-        '<button type="button" class="btn" id="rgenki" aria-pressed="' + recallGenki + '" title="Words from the Genki chapters that are not on the JLPT N5/N4 lists">Genki-only words: ' + (recallGenki ? "on" : "off") + '</button>' +
         '<button type="button" class="btn" id="raudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
         '<button type="button" class="btn" id="again">New round<kbd>r</kbd></button>' +
         '<button type="button" class="btn" id="showall" aria-pressed="false">Show answers<kbd>a</kbd></button>' +
@@ -2592,12 +2649,6 @@ function renderRecall(key) {
     $("showall").addEventListener("click", showAnswers);
     $("raudio").addEventListener("click", toggleRecallAudio);
     $("rsent").addEventListener("click", () => sentenceRecall(ki, targets));
-    $("rgenki").addEventListener("click", () => {
-      recallGenki = !recallGenki;
-      store.set("kanji-recall-genki", recallGenki ? "on" : "off");
-      toast("Genki-only words " + (recallGenki ? "on" : "off"));
-      renderRecall(key);
-    });
     const wrap = app.querySelector(".wrap");
     wrap.addEventListener("click", e => {
       const th = e.target.closest(".th");
@@ -2617,7 +2668,6 @@ function renderRecall(key) {
 }
 // Recall cards: flip (optionally saying the word), then rate with 👍 / 👎.
 let recallAudio = store.get("kanji-recall-audio") === "on";
-let recallGenki = store.get("kanji-recall-genki") === "on";
 function toggleRecallAudio() {
   recallAudio = !recallAudio;
   store.set("kanji-recall-audio", recallAudio ? "on" : "off");
@@ -2731,7 +2781,7 @@ function drillMarked() {
   if (!wis.length) { S = null; go("#drill"); return; }
   startDrill(wis, "Drill me words");
 }
-function drillRange(c) { startDrill(c.words, c.lv.name); }
+function drillRange(c) { startDrill(visW(c.words), c.lv.name); }
 // Sentence recall for one kanji: Drill me style, sentence cards only.
 function sentenceRecall(ki, wis) { startDrill(wis, "Sentences · " + KANJI[ki].k, { types: ["sent"], maxPer: 10 }); }
 function drillMissed() { startDrill(mostMissed(60), "Most missed"); }
@@ -2741,6 +2791,22 @@ function drillButton() {
   drillMarked();
 }
 $("drillbtn").addEventListener("click", drillButton);
+function paintGenki() {
+  document.body.classList.toggle("no-genki", !showGenki);
+  const b = $("genkibtn");
+  b.setAttribute("aria-pressed", String(showGenki));
+  b.title = showGenki ? "Genki-only words are shown. Click to hide them and focus on N5 / N4 words." : "Genki-only words are hidden. Click to show them.";
+  b.setAttribute("aria-label", showGenki ? "Hide Genki-only words" : "Show Genki-only words");
+}
+$("genkibtn").addEventListener("click", () => {
+  showGenki = !showGenki;
+  store.set("kanji-genki", showGenki ? "on" : "off");
+  paintGenki();
+  toast(showGenki ? "Genki-only words shown" : "Genki-only words hidden: N5 / N4 only");
+  render();
+  paintMarks();
+});
+paintGenki();
 $("resetbtn").addEventListener("click", resetP);
 
 function highlight(sentPlain, w) {
@@ -2773,7 +2839,7 @@ function renderDrill() {
   if (S.revealed) {
     const meta = '<div class="meta">' + tagHtml(w.tag) + '<span class="mks-wrap">' + mkHtml(c.wi) + '</span><span>' + histText(c.wi).replace(/<\/?b>/g, "") + '</span></div>';
     if (c.type === "sent") {
-      ans = '<div class="dans"><div class="asent"><button type="button" class="play audio" data-play="0" aria-label="Play the sentence" aria-pressed="false">▶</button>' +
+      ans = '<div class="dans"><div class="asent"><span class="pcol"><button type="button" class="play audio" data-play="0" aria-label="Play the sentence" aria-pressed="false">▶</button>' + loopBtn(0) + '</span>' +
         '<div><span class="sjp" lang="ja">' + toRuby(c.s.jp) + '</span><span class="sen">' + esc(c.s.en) + '</span>' +
         (c.s.gr ? '<span class="sgr"><b>grammar</b>' + esc(c.s.gr) + '</span>' : '') + '</div></div>' +
         '<div class="meta"><span class="awrow">' + sayBtn(c.wi) + '<span lang="ja" style="font-size:16px;color:var(--ink)">' + toRuby(w.jp) + '</span></span><span>' + esc(w.gloss) + '</span></div>' + meta + '</div>';
@@ -2851,7 +2917,7 @@ function renderDrillStart() {
     (mine.length ? '' : '<p class="pwarn">No words are marked Drill me yet. Mark words with ' + MK.drill + ' (or <kbd>n</kbd>) on a kanji list or word page, or start from one of these.</p>') +
     '<div class="opts">' +
       opt("o-mine", "Drill me words", mine.length ? "Everything you marked Drill me" : "Nothing marked yet", mine.length, !mine.length) +
-      opt("o-range", "This level: " + c.lv.name, c.kis.slice(0, 20).map(ki => KANJI[ki].k).join(" ") + (c.kis.length > 20 ? " …" : ""), c.nwords, false) +
+      opt("o-range", "This level: " + c.lv.name, c.kis.slice(0, 20).map(ki => KANJI[ki].k).join(" ") + (c.kis.length > 20 ? " …" : ""), visW(c.words).length, false) +
       opt("o-missed", "Most missed", missed.length ? "The words you've missed most often" : "No misses recorded yet", missed.length, !missed.length) +
     '</div>' +
     '<div class="lenrow"><span>Cards per session</span><div class="seg" role="group" aria-label="Cards per session">' +
