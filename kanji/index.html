@@ -1,55 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-pal="indigo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kanji / Vocab Resource for N5 and N4</title>
+<title>Kanji / Vocab Resource for N5 and N4 Tests</title>
+<script>
+  // Apply the saved colour palette and light / dark choice before first paint.
+  try {
+    const t = localStorage.getItem("kanji-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    const p = localStorage.getItem("kanji-palette"); if (/^(indigo|vermilion|teal|forest|plum|amber|sakura|matcha|midnight|sepia|arctic|contrast)$/.test(p || "")) document.documentElement.dataset.pal = p;
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Layout: one column, sticky control bar, sets of ten kanji.
-     Each row: number | large kanji | readings, meaning and common words.
-     A word opens a full-screen sentence page; Recall opens a drill page.
-     Same faces and colors as the Genki vocab list so the two feel like one tool. */
+  /* v11 - keyboard-driven minimal (v05), v04's landing, the original fonts, word marks, a drill mode and colour palettes.
+     Pages live in the hash: #  #n5  #n5/21  #n5/21/34 (kanji selected)  #w/123/k45 (word)  #r/k45 (recall)  #drill  #progress. */
   :root {
-    --bg: #f3f5f9;
-    --surface: #ffffff;
-    --ink: #1a2233;
-    --muted: #667189;
-    --line: #dde2ec;
-    --accent: #2c4a94;
-    --accent-soft: #e4eaf8;
-    --on-accent: #ffffff;
-    --font-jp: "Klee One", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
     --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-jp: "Klee One", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+    --accent-line: color-mix(in srgb, var(--accent) 48%, transparent);
+    --scrim: color-mix(in srgb, var(--bg) 62%, transparent);
+    /* light defaults; the palette blocks below set the neutrals and the accent */
+    --n5: #157a4c; --n4: #2459c2; --n3: #7a48c2; --gk: #9a5a00;
+    --ok: #157a4c; --dr: #b45309; --bad: #c2362f;
+    --on-lv: #ffffff;
+    --shadow: 0 16px 48px rgba(15, 18, 30, 0.18), 0 2px 6px rgba(15, 18, 30, 0.08);
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #11141b;
-      --surface: #191e28;
-      --ink: #e7eaf1;
-      --muted: #97a1b5;
-      --line: #2a3140;
-      --accent: #9db3ee;
-      --accent-soft: #232c44;
-      --on-accent: #11141b;
+      --n5: #4cc38a; --n4: #74a7ff; --n3: #b597ff; --gk: #e3a750;
+      --ok: #4cc38a; --dr: #f59e0b; --bad: #ff6b62;
+      --on-lv: #0a0b0d;
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #11141b;
-    --surface: #191e28;
-    --ink: #e7eaf1;
-    --muted: #97a1b5;
-    --line: #2a3140;
-    --accent: #9db3ee;
-    --accent-soft: #232c44;
-    --on-accent: #11141b;
+    --n5: #4cc38a; --n4: #74a7ff; --n3: #b597ff; --gk: #e3a750;
+    --ok: #4cc38a; --dr: #f59e0b; --bad: #ff6b62;
+    --on-lv: #0a0b0d;
+    --shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
     color-scheme: dark;
   }
+  :root[data-pal="indigo"] { --bg: #fafafb; --bg2: #ffffff; --bg3: #f2f3f5; --line: #e6e7eb; --line2: #d6d8de; --ink: #0d0f13; --ink2: #3a3e47; --muted: #666b75; --faint: #9a9fa8; --accent: #5753d6; --accent-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="indigo"]:not([data-theme="light"]) { --bg: #0a0b0d; --bg2: #111215; --bg3: #17191d; --line: #1d1f24; --line2: #2a2d34; --ink: #f1f2f4; --ink2: #b9bdc5; --muted: #868b95; --faint: #555a63; --accent: #8e8cff; --accent-ink: #0a0b0d; } }
+  :root[data-pal="indigo"][data-theme="dark"] { --bg: #0a0b0d; --bg2: #111215; --bg3: #17191d; --line: #1d1f24; --line2: #2a2d34; --ink: #f1f2f4; --ink2: #b9bdc5; --muted: #868b95; --faint: #555a63; --accent: #8e8cff; --accent-ink: #0a0b0d; }
+  :root[data-pal="vermilion"] { --bg: #f8f6f2; --bg2: #fffdf9; --bg3: #f0ece5; --line: #e6e0d6; --line2: #d6cec1; --ink: #1b1814; --ink2: #443e37; --muted: #6b6258; --faint: #a2988c; --accent: #b8361f; --accent-ink: #ffffff; --dr: #8a5a00; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="vermilion"]:not([data-theme="light"]) { --bg: #0f0d0c; --bg2: #161311; --bg3: #1e1a17; --line: #26211d; --line2: #353029; --ink: #f2ede6; --ink2: #c3bab0; --muted: #938a7f; --faint: #5c544b; --accent: #ff8466; --accent-ink: #160d0a; --dr: #e6b450; } }
+  :root[data-pal="vermilion"][data-theme="dark"] { --bg: #0f0d0c; --bg2: #161311; --bg3: #1e1a17; --line: #26211d; --line2: #353029; --ink: #f2ede6; --ink2: #c3bab0; --muted: #938a7f; --faint: #5c544b; --accent: #ff8466; --accent-ink: #160d0a; --dr: #e6b450; }
+  :root[data-pal="teal"] { --bg: #f6f8f9; --bg2: #ffffff; --bg3: #edf1f3; --line: #dfe5e9; --line2: #cdd5db; --ink: #0e171c; --ink2: #34424b; --muted: #5b6a74; --faint: #93a0a9; --accent: #0a7375; --accent-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="teal"]:not([data-theme="light"]) { --bg: #0a0f12; --bg2: #10171b; --bg3: #162026; --line: #1c272e; --line2: #29363e; --ink: #eef3f5; --ink2: #b2c0c7; --muted: #80909a; --faint: #4f5e66; --accent: #3ccfc6; --accent-ink: #04110f; } }
+  :root[data-pal="teal"][data-theme="dark"] { --bg: #0a0f12; --bg2: #10171b; --bg3: #162026; --line: #1c272e; --line2: #29363e; --ink: #eef3f5; --ink2: #b2c0c7; --muted: #80909a; --faint: #4f5e66; --accent: #3ccfc6; --accent-ink: #04110f; }
+  :root[data-pal="forest"] { --bg: #f7f8f4; --bg2: #fdfefb; --bg3: #eef1e9; --line: #e0e5d9; --line2: #cfd6c5; --ink: #121a12; --ink2: #39443a; --muted: #606b61; --faint: #98a298; --accent: #2b7339; --accent-ink: #ffffff; --ok: #0f766e; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="forest"]:not([data-theme="light"]) { --bg: #0b0e0b; --bg2: #111511; --bg3: #171d17; --line: #1e251e; --line2: #2b352b; --ink: #edf2ec; --ink2: #b6c2b5; --muted: #849183; --faint: #525e52; --accent: #7bd389; --accent-ink: #071108; --ok: #4fd1c5; } }
+  :root[data-pal="forest"][data-theme="dark"] { --bg: #0b0e0b; --bg2: #111511; --bg3: #171d17; --line: #1e251e; --line2: #2b352b; --ink: #edf2ec; --ink2: #b6c2b5; --muted: #849183; --faint: #525e52; --accent: #7bd389; --accent-ink: #071108; --ok: #4fd1c5; }
+  :root[data-pal="plum"] { --bg: #faf8fb; --bg2: #ffffff; --bg3: #f3eff5; --line: #e7e1ea; --line2: #d8cfdc; --ink: #1a121c; --ink2: #433848; --muted: #6a5e6f; --faint: #a296a7; --accent: #86378a; --accent-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="plum"]:not([data-theme="light"]) { --bg: #0e0b0f; --bg2: #151116; --bg3: #1d171f; --line: #251e27; --line2: #342b37; --ink: #f4eef5; --ink2: #c4b8c7; --muted: #928596; --faint: #5d5261; --accent: #e08ee6; --accent-ink: #170b18; } }
+  :root[data-pal="plum"][data-theme="dark"] { --bg: #0e0b0f; --bg2: #151116; --bg3: #1d171f; --line: #251e27; --line2: #342b37; --ink: #f4eef5; --ink2: #c4b8c7; --muted: #928596; --faint: #5d5261; --accent: #e08ee6; --accent-ink: #170b18; }
+  :root[data-pal="amber"] { --bg: #f7f6f3; --bg2: #fffefb; --bg3: #efede8; --line: #e3e0d9; --line2: #d2cec5; --ink: #161513; --ink2: #3d3b37; --muted: #67645e; --faint: #9d9991; --accent: #965300; --accent-ink: #ffffff; --dr: #c0335e; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="amber"]:not([data-theme="light"]) { --bg: #121212; --bg2: #191919; --bg3: #212121; --line: #2a2a2a; --line2: #383838; --ink: #f1f0ed; --ink2: #c0bdb6; --muted: #8f8c85; --faint: #5a5853; --accent: #f4b13e; --accent-ink: #1a1200; --dr: #ff7aa0; } }
+  :root[data-pal="amber"][data-theme="dark"] { --bg: #121212; --bg2: #191919; --bg3: #212121; --line: #2a2a2a; --line2: #383838; --ink: #f1f0ed; --ink2: #c0bdb6; --muted: #8f8c85; --faint: #5a5853; --accent: #f4b13e; --accent-ink: #1a1200; --dr: #ff7aa0; }
 
+  :root[data-pal="sakura"] { --bg: #fcf5f7; --bg2: #fffafb; --bg3: #f6e9ee; --line: #efdde4; --line2: #e3c9d3; --ink: #22141a; --ink2: #4c3640; --muted: #7a6069; --faint: #b39aa4; --accent: #b3245e; --accent-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="sakura"]:not([data-theme="light"]) { --bg: #1a1115; --bg2: #22161c; --bg3: #2c1d24; --line: #35242c; --line2: #47323c; --ink: #f8eef2; --ink2: #d6c1ca; --muted: #a68d98; --faint: #6e5862; --accent: #ff8fb8; --accent-ink: #1f0a12; } }
+  :root[data-pal="sakura"][data-theme="dark"] { --bg: #1a1115; --bg2: #22161c; --bg3: #2c1d24; --line: #35242c; --line2: #47323c; --ink: #f8eef2; --ink2: #d6c1ca; --muted: #a68d98; --faint: #6e5862; --accent: #ff8fb8; --accent-ink: #1f0a12; }
+  :root[data-pal="matcha"] { --bg: #f4f5ea; --bg2: #fbfcf4; --bg3: #e9ecda; --line: #dde2c9; --line2: #cbd3b1; --ink: #1a1d10; --ink2: #40462c; --muted: #666d52; --faint: #9da386; --accent: #4f6f1c; --accent-ink: #ffffff; --ok: #0f766e; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="matcha"]:not([data-theme="light"]) { --bg: #121509; --bg2: #191d0f; --bg3: #212716; --line: #2a311d; --line2: #38412a; --ink: #eef2df; --ink2: #c5cca9; --muted: #959d79; --faint: #5f6748; --accent: #b6d96a; --accent-ink: #121509; --ok: #4fd1c5; } }
+  :root[data-pal="matcha"][data-theme="dark"] { --bg: #121509; --bg2: #191d0f; --bg3: #212716; --line: #2a311d; --line2: #38412a; --ink: #eef2df; --ink2: #c5cca9; --muted: #959d79; --faint: #5f6748; --accent: #b6d96a; --accent-ink: #121509; --ok: #4fd1c5; }
+  :root[data-pal="midnight"] { --bg: #f2f6fc; --bg2: #ffffff; --bg3: #e6edf8; --line: #d8e1ef; --line2: #c2cfe4; --ink: #0b1528; --ink2: #2f3d58; --muted: #56647f; --faint: #8d9ab3; --accent: #1460c4; --accent-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="midnight"]:not([data-theme="light"]) { --bg: #0a1324; --bg2: #0f1a30; --bg3: #15223d; --line: #1c2b4a; --line2: #29395c; --ink: #e9f0fc; --ink2: #b5c3dc; --muted: #8292b0; --faint: #4d5d7c; --accent: #5cc8ff; --accent-ink: #04121f; } }
+  :root[data-pal="midnight"][data-theme="dark"] { --bg: #0a1324; --bg2: #0f1a30; --bg3: #15223d; --line: #1c2b4a; --line2: #29395c; --ink: #e9f0fc; --ink2: #b5c3dc; --muted: #8292b0; --faint: #4d5d7c; --accent: #5cc8ff; --accent-ink: #04121f; }
+  :root[data-pal="sepia"] { --bg: #f3ead7; --bg2: #f9f2e3; --bg3: #eadfc7; --line: #ddd0b3; --line2: #cbbb99; --ink: #2e2416; --ink2: #54452f; --muted: #6c5c44; --faint: #ab9b7f; --accent: #8a3d12; --accent-ink: #ffffff; --dr: #a3245a; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="sepia"]:not([data-theme="light"]) { --bg: #1b1610; --bg2: #231d15; --bg3: #2c251b; --line: #362e22; --line2: #473d2e; --ink: #f1e6d0; --ink2: #cdbd9e; --muted: #9e8f73; --faint: #665a46; --accent: #e0a46a; --accent-ink: #1b1007; --dr: #ff8fb8; } }
+  :root[data-pal="sepia"][data-theme="dark"] { --bg: #1b1610; --bg2: #231d15; --bg3: #2c251b; --line: #362e22; --line2: #473d2e; --ink: #f1e6d0; --ink2: #cdbd9e; --muted: #9e8f73; --faint: #665a46; --accent: #e0a46a; --accent-ink: #1b1007; --dr: #ff8fb8; }
+  :root[data-pal="arctic"] { --bg: #eceff4; --bg2: #f6f8fb; --bg3: #e2e7ef; --line: #d5dce7; --line2: #c0cad9; --ink: #1f2633; --ink2: #3b4557; --muted: #5d687c; --faint: #919bae; --accent: #3b6ea5; --accent-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="arctic"]:not([data-theme="light"]) { --bg: #252b36; --bg2: #2c3340; --bg3: #343c4b; --line: #3c4556; --line2: #4b5568; --ink: #eceff4; --ink2: #cdd4df; --muted: #a1aabb; --faint: #6c768a; --accent: #88c0d0; --accent-ink: #1d232d; } }
+  :root[data-pal="arctic"][data-theme="dark"] { --bg: #252b36; --bg2: #2c3340; --bg3: #343c4b; --line: #3c4556; --line2: #4b5568; --ink: #eceff4; --ink2: #cdd4df; --muted: #a1aabb; --faint: #6c768a; --accent: #88c0d0; --accent-ink: #1d232d; }
+  :root[data-pal="contrast"] { --bg: #ffffff; --bg2: #ffffff; --bg3: #f0f0f0; --line: #bdbdbd; --line2: #8a8a8a; --ink: #000000; --ink2: #1a1a1a; --muted: #3d3d3d; --faint: #6b6b6b; --accent: #0040c0; --accent-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root[data-pal="contrast"]:not([data-theme="light"]) { --bg: #000000; --bg2: #0a0a0a; --bg3: #161616; --line: #4a4a4a; --line2: #777777; --ink: #ffffff; --ink2: #ededed; --muted: #c8c8c8; --faint: #9a9a9a; --accent: #ffd400; --accent-ink: #000000; } }
+  :root[data-pal="contrast"][data-theme="dark"] { --bg: #000000; --bg2: #0a0a0a; --bg3: #161616; --line: #4a4a4a; --line2: #777777; --ink: #ffffff; --ink2: #ededed; --muted: #c8c8c8; --faint: #9a9a9a; --accent: #ffd400; --accent-ink: #000000; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
@@ -57,512 +92,865 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-ui);
-    font-size: 16px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   body.locked { overflow: hidden; }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  [lang="ja"] { font-family: var(--font-jp); }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 860px; }
+  [hidden] { display: none !important; }
 
-  header.top { padding: 28px 0 14px; }
-  h1 {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-  .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
-
-  .bar {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    padding: 10px 0;
-  }
-  .bar .wrap { display: flex; flex-direction: column; gap: 10px; }
-  .seg {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-    padding: 3px;
-  }
-  .seg button {
-    font: inherit;
-    font-size: 0.86rem;
-    font-weight: 500;
-    color: var(--muted);
-    background: transparent;
-    border: 0;
-    border-radius: 7px;
-    padding: 8px 4px;
-    cursor: pointer;
-  }
-  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-  .row2 { display: flex; gap: 8px; align-items: center; }
-  .chips {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 2px;
-  }
-  .chips::-webkit-scrollbar { display: none; }
-  .chips > * { flex: none; }
-  .chips .label {
-    color: var(--ink);
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin: 0 2px 0 6px;
-  }
-  .chips .label:first-child { margin-left: 0; }
-  /* Pages: home (levels) -> level (ranges of twenty) -> range (the kanji). */
-  body:not([data-page="home"]) #hometop, body:not([data-page="home"]) #home,
-  body:not([data-page="level"]) #levelpage,
-  body:not([data-page="set"]) #setpage, body:not([data-page="set"]) .bar { display: none; }
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 10px;
-    margin: 6px 0 28px;
-  }
-  .card {
-    display: block;
-    text-decoration: none;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-  .card:hover { border-color: var(--accent); }
-  .card .t { font-weight: 600; font-size: 1.2rem; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .card .d { color: var(--muted); font-size: 0.85rem; margin-top: 1px; }
-  .card .ks { font-family: var(--font-jp); font-size: 1.1rem; letter-spacing: 0.06em; line-height: 1.55; margin-top: 8px; }
-  .crumbs { flex: 1; min-width: 0; font-size: 0.92rem; font-weight: 500; color: var(--muted); }
-  .crumbs a { color: var(--accent); text-decoration: none; }
-  .crumbs a:hover { text-decoration: underline; }
-  .top-crumbs { padding: 22px 0 6px; }
-  #levelpage h1 { margin-bottom: 12px; }
-  .pager { display: flex; justify-content: space-between; gap: 8px; margin: 24px 0 8px; }
-  a.pill { display: inline-block; text-decoration: none; }
-  .tool {
-    flex: none;
-    font: inherit;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--on-accent);
-    background: var(--accent);
-    border: 0;
-    border-radius: 999px;
-    padding: 7px 14px;
-    cursor: pointer;
-  }
-  .linkish {
-    font: inherit;
-    color: var(--accent);
-    background: none;
-    border: 0;
-    padding: 0;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .chips button, .pill {
-    font: inherit;
-    font-size: 0.88rem;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 0;
-    border-radius: 999px;
-    min-width: 38px;
-    padding: 6px 10px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .pill { padding: 7px 13px; }
-  .pill[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-  .pill:disabled { opacity: 0.5; cursor: default; }
-  .mini {
-    font: inherit;
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 0;
-    border-radius: 999px;
-    padding: 3px 10px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  button:focus-visible, li:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; min-height: 1.3em; }
-
-  section { padding-top: 22px; }
-  h2 {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 0 0 8px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-  h2 .count { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
-  h2 .mini { margin-left: auto; align-self: center; }
-
-  ol.list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  ol.list > li {
-    display: grid;
-    grid-template-columns: 2.1rem 3.5rem minmax(0, 1fr);
-    column-gap: 10px;
-    align-items: start;
-    padding: 12px 12px 10px 10px;
-    border-top: 1px solid var(--line);
-    cursor: default;
-  }
-  ol.list > li:first-child { border-top: 0; }
-  .n {
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    padding: 0.95rem 4px 0 0;
-  }
-  .k {
-    font-family: var(--font-jp);
-    font-size: 2.7rem;
-    font-weight: 600;
-    line-height: 1.15;
+  kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 1px 5px;
+    font: 500 11px/1.5 var(--font-mono);
     text-align: center;
-  }
-  .body { min-width: 0; }
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 14px;
-  }
-  .mean { font-weight: 600; font-size: 1rem; }
-  .read {
-    font-family: var(--font-jp);
-    font-size: 0.98rem;
-    color: var(--muted);
-    overflow-wrap: anywhere;
-  }
-  .read .on { margin-right: 12px; }
-  .acts { margin-left: auto; display: flex; gap: 10px; align-items: center; }
-  .ext {
-    font-size: 0.78rem;
-    color: var(--accent);
-    text-decoration: none;
+    color: var(--ink2);
+    background: var(--bg2);
+    border: 1px solid var(--line2);
+    border-bottom-width: 2px;
+    border-radius: 4px;
     white-space: nowrap;
   }
-  .ext:hover { text-decoration: underline; }
-  .words { margin-top: 2px; }
-  .wd {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 1.9rem auto;
-    column-gap: 8px;
-    align-items: center;
-    width: 100%;
-    margin: 0;
-    padding: 0 2px 0 0;
-    border: 0;
-    border-radius: 6px;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .wd:hover .w { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
-  .wd .go { color: var(--muted); font-size: 1.1rem; line-height: 1; }
-  .wd .tag { color: var(--muted); font-size: 0.68rem; font-variant-numeric: tabular-nums; text-align: right; opacity: 0.85; }
-  .w {
-    font-family: var(--font-jp);
-    font-size: 1.28rem;
-    line-height: 1.95;
-    overflow-wrap: anywhere;
-  }
-  ruby { ruby-position: over; }
-  rt {
-    font-family: var(--font-jp);
-    font-size: 0.5em;
-    font-weight: 400;
-    color: var(--muted);
-    letter-spacing: 0;
-  }
-  .g { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
 
-  body[data-mode="kanji"] ol.list > li,
-  body[data-mode="reading"] ol.list > li,
-  body[data-mode="english"] ol.list > li { cursor: pointer; }
-  body[data-mode="english"] ol.list > li:not(.reveal) :is(.k, .read, .w, .ext),
-  body[data-mode="kanji"] ol.list > li:not(.reveal) :is(.read, .mean, .g, rt),
-  body[data-mode="reading"] ol.list > li:not(.reveal) :is(.mean, .g) { visibility: hidden; }
-  body[data-mode="english"] h2 .count { visibility: hidden; }
-  ol.list > li.reveal { background: var(--accent-soft); }
-  body[data-mode="all"] ol.list > li.reveal { background: transparent; }
-
-  footer { padding: 26px 0 40px; color: var(--muted); font-size: 0.85rem; }
-  footer p { margin: 0 0 8px; }
-  footer a { color: var(--accent); }
-
-  /* ---------- word page and recall page ---------- */
-  .view {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    background: var(--bg);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .view[hidden] { display: none; }
-  .vtop {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background: var(--bg);
+  /* ---------- top bar ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 30;
+    height: 52px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
-    padding: 10px 0;
   }
-  .vtop .wrap { display: flex; align-items: center; gap: 12px; }
-  .vcrumb { color: var(--muted); font-size: 0.88rem; }
-  /* Word page: the kanji's other words on the left (a strip above the sentences on phones). */
-  .view.has-side .wrap { max-width: 1000px; }
-  .wlayout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start; }
-  .wside {
-    position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto;
-    padding: 18px 0 24px; scrollbar-width: thin;
+  .top .wrap { height: 100%; display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; margin-right: 4px; }
+  .mark {
+    width: 26px; height: 26px; border-radius: 6px;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--bg);
+    font: 600 15px/1 var(--font-jp);
   }
-  .wsk { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
-  .wsbig { font-family: var(--font-jp); font-size: 2.6rem; line-height: 1; }
-  .wsmean { color: var(--muted); font-size: 0.9rem; }
-  .wswords { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-  .wswords button, .wskanji button { font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; }
-  .wswords button {
-    width: 100%; text-align: left; padding: 6px 10px; border-radius: 8px;
-    display: flex; flex-direction: column;
+  .brand b { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+  .path {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 2px;
+    font: 400 13px/1 var(--font-mono);
+    color: var(--muted);
+    white-space: nowrap; overflow: hidden;
   }
-  .wswords button span { font-family: var(--font-jp); font-size: 1.08rem; }
-  .wswords button small { color: var(--muted); font-size: 0.78rem; line-height: 1.3; }
-  .wswords button:hover { background: var(--accent-soft); }
-  .wswords button[aria-current="true"] { background: var(--accent); }
-  .wswords button[aria-current="true"] span, .wswords button[aria-current="true"] small { color: var(--on-accent); }
-  .wslabel { margin: 18px 0 6px; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
-  .wskanji { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-  .wskanji button { font-family: var(--font-jp); font-size: 1.3rem; padding: 6px 0; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
-  .wskanji button:hover { border-color: var(--accent); }
-  .wskanji button[aria-current="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-  @media (max-width: 760px) {
-    .wlayout { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .wside { position: static; max-height: none; overflow: visible; padding: 14px 0 4px; border-bottom: 1px solid var(--line); }
-    .wsk { margin-bottom: 8px; }
-    .wsbig { font-size: 2rem; }
-    .wswords { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 6px; scrollbar-width: none; }
-    .wswords li { flex: none; }
-    .wswords button { background: var(--accent-soft); border-radius: 999px; padding: 6px 12px; }
-    .wswords button small { display: none; }
-    .wslabel, .wskanji { display: none; }
+  .path a, .path span { flex: none; text-decoration: none; padding: 5px 4px; border-radius: 4px; }
+  .path .cur { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .path a:hover { color: var(--ink); background: var(--bg3); }
+  .path .sep { color: var(--faint); padding: 0 1px; flex: none; }
+  .path .cur { color: var(--ink); }
+  .path .jp { font-family: var(--font-jp); font-size: 14px; }
+  .search {
+    flex: none;
+    display: flex; align-items: center; gap: 8px;
+    width: 240px; height: 32px; padding: 0 6px 0 10px;
+    border: 1px solid var(--line2); border-radius: 7px;
+    background: var(--bg2); color: var(--muted);
+    font-size: 13px; text-align: left; cursor: pointer;
   }
-  .vhead { padding: 22px 0 6px; display: flex; align-items: flex-start; gap: 12px; }
-  .vword {
-    margin: 0;
-    font-family: var(--font-jp);
-    font-size: 2.3rem;
-    font-weight: 600;
-    line-height: 1.9;
-    overflow-wrap: anywhere;
+  .search:hover { border-color: var(--faint); color: var(--ink2); }
+  .search span { flex: 1; }
+  .search svg, .iconbtn svg, .drillbtn svg { width: 15px; height: 15px; flex: none; }
+  .iconbtn {
+    flex: none; width: 32px; height: 32px;
+    display: grid; place-items: center;
+    border: 1px solid var(--line2); border-radius: 7px;
+    background: var(--bg2); color: var(--ink2); cursor: pointer;
+    font: 600 13px/1 var(--font-mono);
+    text-decoration: none;
   }
-  .vword rt { font-size: 0.42em; }
-  .vgloss { margin: 0; font-size: 1.05rem; font-weight: 600; }
-  .vsub { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
-  .vsub span[lang] { font-family: var(--font-jp); font-size: 1.05rem; color: var(--ink); }
-  .vtools { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 4px; }
-  .status { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; min-height: 1.3em; }
-  .status .pill { margin-left: 8px; }
-  .note { margin: 8px 0 0; color: var(--muted); font-size: 0.82rem; }
+  .iconbtn:hover { color: var(--ink); border-color: var(--faint); }
+  .iconbtn[aria-current="page"], .iconbtn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+  .drillbtn {
+    flex: none; display: inline-flex; align-items: center; gap: 7px;
+    height: 32px; padding: 0 7px 0 10px;
+    border: 1px solid var(--accent); border-radius: 7px;
+    background: var(--accent); color: var(--accent-ink); cursor: pointer;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .drillbtn:hover { filter: brightness(1.08); }
+  .drillbtn .badge {
+    min-width: 20px; height: 18px; padding: 0 5px; border-radius: 9px;
+    display: inline-grid; place-items: center;
+    background: color-mix(in srgb, var(--accent-ink) 22%, transparent);
+    font: 600 11px/1 var(--font-mono);
+  }
+  .drillbtn kbd { font-size: 10px; padding: 0 4px; border-bottom-width: 1px; background: transparent; color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent-ink) 35%, transparent); }
+  .pswatch { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--accent) 0 50%, var(--ink) 50% 100%); box-shadow: 0 0 0 1px var(--line2); }
+
+  /* ---------- appearance popover ---------- */
+  .appear {
+    position: fixed; z-index: 50; top: 58px; right: max(16px, calc((100vw - 1180px) / 2 + 24px));
+    width: 300px; max-width: calc(100vw - 24px);
+    background: var(--bg2); border: 1px solid var(--line2); border-radius: 10px; box-shadow: var(--shadow);
+    padding: 12px 12px 14px;
+  }
+  .appear .label { display: flex; justify-content: space-between; margin: 2px 2px 8px; }
+  .pals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .palbtn {
+    display: flex; align-items: center; gap: 9px; padding: 7px 9px;
+    border: 1px solid var(--line); border-radius: 7px; background: var(--bg); cursor: pointer; text-align: left;
+    font-size: 13px; font-weight: 500;
+  }
+  .palbtn:hover { border-color: var(--line2); }
+  .palbtn[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .palbtn .sw { flex: none; width: 22px; height: 22px; border-radius: 50%; position: relative; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 15%, transparent); }
+  .palbtn .sw i { position: absolute; inset: 0; }
+  .palbtn .sw i + i { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .appear .seg { display: flex; margin-top: 4px; }
+  .appear .seg button { flex: 1; justify-content: center; }
+  .appear .k { margin-top: 10px; font: 400 11.5px/1.4 var(--font-mono); color: var(--muted); }
+
+  /* ---------- shared bits ---------- */
+  .label {
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .label kbd { text-transform: none; letter-spacing: 0; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 32px; padding: 0 10px 0 12px;
+    border: 1px solid var(--line2); border-radius: 7px;
+    background: var(--bg2); color: var(--ink);
+    font-size: 13px; font-weight: 500; white-space: nowrap;
+    cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { border-color: var(--faint); }
+  .btn kbd { font-size: 10px; padding: 0 4px; color: var(--muted); background: transparent; border-bottom-width: 1px; }
+  .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary kbd { color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent-ink) 35%, transparent); }
+  .btn.big { height: 40px; padding: 0 14px 0 16px; font-size: 14px; }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn.danger:hover { border-color: var(--bad); color: var(--bad); }
+  .mini {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 24px; padding: 0 8px;
+    border: 1px solid var(--line2); border-radius: 5px;
+    background: transparent; color: var(--ink2);
+    font: 500 11.5px/1 var(--font-mono);
+    cursor: pointer; white-space: nowrap; text-decoration: none;
+  }
+  .mini:hover { color: var(--accent); border-color: var(--accent-line); }
+  .tag {
+    display: inline-block;
+    font: 500 10.5px/1 var(--font-mono);
+    padding: 3px 5px; border-radius: 4px;
+    color: var(--muted); background: var(--bg3);
+    white-space: nowrap;
+  }
+  .tag.n5 { color: var(--n5); background: color-mix(in srgb, var(--n5) 12%, transparent); }
+  .tag.n4 { color: var(--n4); background: color-mix(in srgb, var(--n4) 12%, transparent); }
+  .tag.g { color: var(--gk); background: color-mix(in srgb, var(--gk) 12%, transparent); font: 500 10.5px/1 var(--font-mono); }
+  ruby { ruby-position: over; }
+  rt { font-family: var(--font-jp); font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .note { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
   .note:empty { display: none; }
 
-  .play {
-    flex: none;
-    width: 2.1rem;
-    height: 2.1rem;
-    border: 0;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 0.8rem;
-    line-height: 1;
-    cursor: pointer;
-    display: inline-grid;
-    place-items: center;
+  /* ---------- word marks ---------- */
+  .mks { display: inline-flex; gap: 3px; flex: none; }
+  .mk {
+    width: 26px; height: 24px; padding: 0;
+    display: inline-grid; place-items: center;
+    border: 1px solid var(--line2); border-radius: 5px; background: transparent;
+    color: var(--muted); cursor: pointer;
+    font: 600 12px/1 var(--font-mono);
   }
-  .play[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-  .view:not(.has-tts) .audio { display: none; }
-  .view.no-voice .voice { display: none; }
+  .mk:hover { color: var(--ink); border-color: var(--faint); }
+  .mk.known[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--on-lv); }
+  .mk.drill[aria-pressed="true"] { background: var(--dr); border-color: var(--dr); color: var(--on-lv); }
+  .mbtn.known[aria-pressed="true"] { background: color-mix(in srgb, var(--ok) 14%, var(--bg2)); border-color: var(--ok); color: var(--ok); }
+  .mbtn.drill[aria-pressed="true"] { background: color-mix(in srgb, var(--dr) 14%, var(--bg2)); border-color: var(--dr); color: var(--dr); }
+  .mbtn .gl { font-family: var(--font-mono); font-weight: 600; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; background: transparent; }
+  [data-mark="known"] .dot, .dot.known { background: var(--ok); }
+  [data-mark="drill"] .dot, .dot.drill { background: var(--dr); }
+  .kprog { font: 400 11.5px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
+  .kprog b { color: var(--ok); font-weight: 600; }
+  .kprog i { font-style: normal; color: var(--dr); }
+  .legendmarks { display: inline-flex; gap: 12px; align-items: center; font: 400 12px/1 var(--font-mono); color: var(--muted); }
+  .legendmarks span { display: inline-flex; gap: 5px; align-items: center; }
 
-  ol.slist {
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 0;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
+  /* ---------- home ---------- */
+  .hero { padding: 52px 0 26px; }
+  .hero h1 {
+    margin: 0; max-width: 760px;
+    font-size: clamp(30px, 4.6vw, 48px); line-height: 1.08;
+    font-weight: 600; letter-spacing: -0.03em;
+    text-wrap: balance;
   }
+  .lede { margin: 14px 0 0; max-width: 62ch; color: var(--ink2); font-size: 15.5px; }
+  .stats { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 13px/1.4 var(--font-mono); color: var(--muted); }
+  .stats b { color: var(--ink); font-weight: 500; }
+  .stats .ok b { color: var(--ok); }
+  .stats .dr b { color: var(--dr); }
+  .totals { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .total { min-width: 112px; padding: 9px 14px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); text-decoration: none; }
+  .total b { display: block; font: 600 22px/1.1 var(--font-mono); letter-spacing: -0.02em; }
+  .total span { font: 400 11.5px/1.3 var(--font-mono); color: var(--muted); }
+  .total.ok b { color: var(--ok); }
+  .total.dr b { color: var(--dr); }
+  a.total:hover { border-color: var(--accent-line); }
+  .sechead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+
+  .levels { display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
+  [data-lv="N5"] { --lv: var(--n5); }
+  [data-lv="N4"] { --lv: var(--n4); }
+  [data-lv="N3"] { --lv: var(--n3); }
+  .lvp {
+    display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 18px;
+    padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2);
+  }
+  .lvp:focus-within { border-color: var(--accent-line); }
+  .lvb {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 12px;
+    padding: 16px 16px 14px; min-height: 160px; border-radius: 7px;
+    background: var(--lv); color: var(--on-lv); text-decoration: none;
+    scroll-margin: 120px 0 60px;
+  }
+  .lvb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .lvb .nm { font: 600 46px/0.9 var(--font-mono); letter-spacing: -0.04em; }
+  .lvb .mt1 { font: 400 12.5px/1.5 var(--font-mono); opacity: 0.92; }
+  .lvb .mt1 b { font-weight: 600; }
+  .lvb .bar { display: block; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--on-lv) 25%, transparent); overflow: hidden; margin-top: 6px; }
+  .lvb .bar i { display: block; height: 100%; background: var(--on-lv); }
+  .lvb .op { margin-top: auto; font: 500 12.5px/1 var(--font-mono); display: inline-flex; gap: 6px; align-items: center; }
+  .lvb:hover .op span { transform: translateX(3px); }
+  .lvb .op span { transition: transform .15s; }
+  .mosaic { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; align-content: start; }
+  .mt {
+    position: relative;
+    aspect-ratio: 1; display: grid; place-items: center; text-decoration: none; border-radius: 5px;
+    background: color-mix(in srgb, var(--ok) var(--kp, 0%), var(--bg3));
+    border: 1px solid transparent;
+    color: var(--ink); font: 400 clamp(14px, 1.45vw, 19px)/1 var(--font-jp);
+    transition: background .12s, color .12s, transform .12s;
+  }
+  .mt.full { border-color: var(--ok); }
+  .mt.hasdr::after { content: ""; position: absolute; top: 3px; right: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--dr); }
+  .mt:hover, .mt:focus-visible { background: var(--lv); color: var(--on-lv); transform: scale(1.1); outline: none; z-index: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .chip {
+    font: 400 11.5px/1 var(--font-mono); color: var(--muted);
+    padding: 5px 7px; border-radius: 5px;
+    border: 1px solid var(--line); background: var(--bg);
+    text-decoration: none;
+  }
+  .chip:hover, .chip:focus-visible { color: var(--accent); border-color: var(--accent-line); outline: none; }
+  .homekeys { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--muted); }
+  .homekeys span { display: inline-flex; gap: 4px; align-items: center; }
+
+  .rows { border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); overflow: hidden; }
+  .rowlink {
+    position: relative;
+    display: grid; align-items: center;
+    text-decoration: none; color: inherit;
+    scroll-margin: 120px 0 60px;
+  }
+  .rowlink::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: transparent; }
+  .rowlink:hover { background: var(--bg3); }
+  .rowlink:focus-visible, .rowlink.sel { outline: none; background: var(--accent-soft); }
+  .rowlink:focus-visible::before, .rowlink.sel::before { background: var(--accent); }
+  .rowlink .go { color: var(--faint); font: 400 13px/1 var(--font-mono); text-align: right; }
+  .rowlink:focus-visible .go, .rowlink:hover .go { color: var(--accent); }
+
+  /* ---------- level page ---------- */
+  .pagehead { padding: 36px 0 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pagehead h1 { margin: 0; font: 600 34px/1 var(--font-mono); letter-spacing: -0.03em; }
+  .pagehead h1 small { font: 400 15px/1 var(--font-ui); color: var(--muted); letter-spacing: 0; margin-left: 10px; }
+  .pagehead .stats { margin-top: 10px; }
+  .rgrow { grid-template-columns: 92px minmax(0, 1fr) 110px 24px; gap: 18px; padding: 14px 18px; border-top: 1px solid var(--line); }
+  .rows > .rgrow:first-child { border-top: 0; }
+  .rgnum { font: 500 14px/1 var(--font-mono); color: var(--ink); }
+  .rgnum small { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); font-weight: 400; }
+  .rgks { font: 400 21px/1.45 var(--font-jp); letter-spacing: 0.14em; color: var(--ink); overflow-wrap: anywhere; }
+  .rgwc { font: 400 12px/1.5 var(--font-mono); color: var(--muted); text-align: right; }
+  .rgwc b { color: var(--ok); font-weight: 500; }
+
+  /* ---------- range page ---------- */
+  .setlayout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: start; }
+  .toc { position: sticky; top: 52px; max-height: calc(100vh - 52px); overflow-y: auto; padding: 24px 0 40px; scrollbar-width: thin; }
+  .toc h2 { margin: 0 0 4px; font: 600 15px/1.2 var(--font-mono); }
+  .toc .sub { font: 400 12px/1.5 var(--font-mono); color: var(--muted); margin: 0 0 12px; }
+  .toc .sub b { color: var(--ok); font-weight: 500; }
+  .toc .sub i { color: var(--dr); font-style: normal; }
+  .toc ul { list-style: none; margin: 0; padding: 0; }
+  .toc li a {
+    display: grid; grid-template-columns: 30px 24px minmax(0, 1fr) auto; align-items: center; gap: 6px;
+    padding: 3px 8px; border-radius: 5px; text-decoration: none; color: var(--ink2);
+    font-size: 12.5px;
+  }
+  .toc li a .mono { font-size: 11px; color: var(--faint); }
+  .toc li a [lang] { font-size: 16px; color: var(--ink); font-weight: 600; }
+  .toc li a .tm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toc li a .tk { font: 400 10px/1 var(--font-mono); color: var(--faint); }
+  .toc li a .tk.all { color: var(--ok); }
+  .toc li a:hover { background: var(--bg3); }
+  .toc li a.on { background: var(--accent-soft); color: var(--ink); }
+  .toc li a.on .mono { color: var(--accent); }
+  .toc .tocdrill { margin-top: 14px; width: 100%; justify-content: center; }
+  body[data-mode="english"] .toc li a [lang],
+  body[data-mode="kanji"] .toc li a .tm,
+  body[data-mode="reading"] .toc li a .tm { visibility: hidden; }
+
+  .toolbar {
+    position: sticky; top: 52px; z-index: 10;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 12px 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg2); }
+  .seg button {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 28px; padding: 0 10px;
+    border: 0; border-radius: 6px; background: transparent;
+    color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  }
+  .seg button kbd { font-size: 10px; padding: 0 4px; border-bottom-width: 1px; background: transparent; color: var(--faint); }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--bg3); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line2); }
+  .seg button[aria-pressed="true"] kbd { color: var(--accent); border-color: var(--accent-line); }
+  .toolbar .spacer { flex: 1; }
+  .hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); min-height: 1.4em; }
+  .hint:empty { display: none; }
+  .linkish { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: inherit; }
+  .rangebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 18px 0 10px; }
+  .rangebar h1 { margin: 0; font: 600 13px/1.2 var(--font-mono); color: var(--ink); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .rangebar h1 .sub { font-weight: 400; color: var(--muted); }
+
+  ol.klist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+  .krow {
+    position: relative;
+    display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 18px;
+    padding: 16px 14px 12px 14px;
+    border-top: 1px solid var(--line);
+    scroll-margin: 130px 0 60px;
+  }
+  .krow:first-child { border-top: 0; border-radius: 10px 10px 0 0; }
+  .krow:last-child { border-radius: 0 0 10px 10px; }
+  .krow::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 2px; background: transparent; border-radius: 2px; }
+  .krow.sel { background: var(--accent-soft); }
+  .krow.sel::before { background: var(--accent); }
+  .krow:focus-visible { outline: none; }
+  .kcol { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .kn { font: 400 11px/1 var(--font-mono); color: var(--faint); align-self: stretch; text-align: left; }
+  .krow.sel .kn { color: var(--accent); }
+  .kc { font: 600 50px/1.1 var(--font-jp); color: var(--ink); }
+  .kbody { min-width: 0; }
+  .khead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-top: 6px; }
+  .mean { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+  .read { font: 400 15px/1.5 var(--font-jp); color: var(--ink2); overflow-wrap: anywhere; }
+  .read .on { margin-right: 12px; }
+  .read .lbl { font: 500 9.5px/1 var(--font-mono); color: var(--faint); margin-right: 5px; letter-spacing: 0.06em; vertical-align: 2px; }
+  .acts { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .words { margin-top: 8px; border-top: 1px dashed var(--line2); padding-top: 4px; }
+  .wrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border-radius: 5px; }
+  .wd {
+    display: grid; grid-template-columns: 10px minmax(150px, 0.8fr) minmax(0, 1.4fr) 42px 14px; gap: 12px;
+    align-items: center; width: 100%; min-width: 0;
+    margin: 0; padding: 0 6px; border: 0; border-radius: 5px; background: none;
+    text-align: left; cursor: pointer;
+    scroll-margin: 130px 0 60px;
+  }
+  .wd:hover { background: var(--bg3); }
+  .wd:focus-visible { outline: none; background: var(--accent); }
+  .wd:focus-visible :is(.w, .g, rt, .go) { color: var(--accent-ink); }
+  .wd:focus-visible .tag { background: color-mix(in srgb, var(--accent-ink) 18%, transparent); color: var(--accent-ink); }
+  .wd:focus-visible .dot { box-shadow: 0 0 0 2px var(--accent-ink); }
+  .w { font: 400 19px/2 var(--font-jp); overflow-wrap: anywhere; }
+  .g { font-size: 13.5px; color: var(--ink2); overflow-wrap: anywhere; line-height: 1.35; }
+  .wd .tag { justify-self: end; }
+  .wd .go { color: var(--faint); font: 400 13px/1 var(--font-mono); }
+  .wrow[data-mark="known"] .w { color: color-mix(in srgb, var(--ink) 70%, var(--ok)); }
+
+  body[data-mode="kanji"] .krow, body[data-mode="reading"] .krow, body[data-mode="english"] .krow { cursor: pointer; }
+  body[data-mode="english"] .krow:not(.reveal) :is(.kc, .read, .w, .ext),
+  body[data-mode="kanji"] .krow:not(.reveal) :is(.read, .mean, .g, rt),
+  body[data-mode="reading"] .krow:not(.reveal) :is(.mean, .g) { visibility: hidden; }
+  .krow.reveal .kn::after { content: " ✓"; color: var(--n5); }
+  body[data-mode="all"] .krow.reveal .kn::after { content: ""; }
+  body[data-mode="english"] .krow:not(.reveal) .kcol {
+    background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px);
+    border-radius: 6px;
+  }
+
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin: 26px 0 8px; }
+
+  /* ---------- word page ---------- */
+  .wlayout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .wside { position: sticky; top: 52px; max-height: calc(100vh - 52px); overflow-y: auto; padding: 24px 0 40px; scrollbar-width: thin; }
+  .wsk {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; align-items: center;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2);
+    text-decoration: none;
+  }
+  .wsk:hover { border-color: var(--accent-line); }
+  .wsbig { grid-row: span 3; font: 600 46px/1 var(--font-jp); }
+  .wsmean { font-weight: 600; font-size: 14px; }
+  .wsmeta { font: 400 11.5px/1.3 var(--font-mono); color: var(--muted); }
+  .wside .label { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 6px; padding: 0 2px; }
+  .wside .label .ktip { flex: none; white-space: nowrap; }
+  .wswords { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+  .wswords button {
+    width: 100%; display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; gap: 0 8px; align-items: center;
+    padding: 5px 8px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer;
+  }
+  .wswords button [lang] { font-size: 16px; }
+  .wswords button small { grid-column: 2 / -1; color: var(--muted); font-size: 12px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wswords button .tag { font-size: 9.5px; padding: 2px 4px; }
+  .wswords button:hover { background: var(--bg3); }
+  .wswords button[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+  .wswords button[aria-current="true"] small { color: var(--ink2); }
+  .wskanji { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .wskanji button {
+    position: relative; font: 400 19px/1 var(--font-jp);
+    padding: 10px 0 8px; border-radius: 6px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ok) var(--kp, 0%), var(--bg2)); cursor: pointer;
+  }
+  .wskanji button:hover { border-color: var(--accent-line); }
+  .wskanji button[aria-current="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .wmain { min-width: 0; padding-top: 8px; }
+  .vhead { display: flex; align-items: flex-start; gap: 16px; padding: 22px 0 4px; }
+  .vword { margin: 0; font: 600 46px/1.75 var(--font-jp); letter-spacing: 0.02em; overflow-wrap: anywhere; }
+  .vword rt { font-size: 0.36em; font-weight: 400; }
+  .vgloss { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .vsub { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font: 400 12.5px/1.4 var(--font-mono); color: var(--muted); }
+  .vsub a { font: 400 17px/1 var(--font-jp); color: var(--ink); text-decoration: none; padding: 3px 6px; border: 1px solid var(--line2); border-radius: 5px; }
+  .vsub a:hover { border-color: var(--accent-line); color: var(--accent); }
+  .vmarks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg2); }
+  .vmarks .hist { font: 400 12px/1.4 var(--font-mono); color: var(--muted); margin-left: auto; }
+  .vmarks .hist b { color: var(--ink2); font-weight: 500; }
+  .vtools { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 6px; }
+  .status { margin: 12px 0 0; color: var(--muted); font-size: 13px; min-height: 1.3em; }
+  .status:empty { display: none; }
+  .play {
+    flex: none; width: 30px; height: 30px;
+    display: inline-grid; place-items: center;
+    border: 1px solid var(--line2); border-radius: 50%;
+    background: var(--bg2); color: var(--ink2); cursor: pointer;
+    font-size: 10px; line-height: 1; padding: 0 0 0 1px;
+  }
+  .play:hover { color: var(--accent); border-color: var(--accent-line); }
+  .play[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .vhead .play { margin-top: 30px; width: 36px; height: 36px; }
+  .wpage:not(.has-tts) .audio, .dpage:not(.has-tts) .audio { display: none; }
+  .wpage.no-voice .voice { display: none; }
+
+  ol.slist { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
   ol.slist:empty { display: none; }
   ol.slist > li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 10px;
-    align-items: start;
-    padding: 8px 12px 10px 10px;
-    border-top: 1px solid var(--line);
+    position: relative;
+    display: grid; grid-template-columns: 22px 30px minmax(0, 1fr); gap: 12px; align-items: start;
+    padding: 10px 16px 12px 14px; border-top: 1px solid var(--line);
   }
   ol.slist > li:first-child { border-top: 0; }
-  ol.slist > li.now { background: var(--accent-soft); }
-  ol.slist .play { margin-top: 0.75rem; }
-  .view:not(.has-tts) ol.slist > li { grid-template-columns: minmax(0, 1fr); }
-  .sbtn {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .sjp {
-    display: block;
-    font-family: var(--font-jp);
-    font-size: 1.3rem;
-    line-height: 2.1;
-    overflow-wrap: anywhere;
-  }
-  .sjp .sn {
-    font-family: var(--font-ui);
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    margin-right: 8px;
-  }
-  .sen, .sgr { display: none; color: var(--muted); font-size: 0.92rem; padding-bottom: 2px; }
-  .sgr { font-size: 0.86rem; padding-bottom: 4px; }
-  .sgr b { font-weight: 600; color: var(--ink); }
-  li.open .sen, .view.show-en .sen, li.open .sgr, .view.show-en .sgr { display: block; }
-  .view.no-furi .slist rt { visibility: hidden; }
+  ol.slist > li::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 2px; }
+  ol.slist > li.now, ol.slist > li:focus-within { background: var(--accent-soft); }
+  ol.slist > li.now::before, ol.slist > li:focus-within::before { background: var(--accent); }
+  .sn { font: 400 11px/1 var(--font-mono); color: var(--faint); padding-top: 20px; }
+  li.now .sn, li:focus-within .sn { color: var(--accent); }
+  ol.slist .play { margin-top: 10px; }
+  .wpage:not(.has-tts) ol.slist > li { grid-template-columns: 22px minmax(0, 1fr); }
+  .sbtn { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; scroll-margin: 130px 0 60px; }
+  .sbtn:focus-visible { outline: none; }
+  .sjp { display: block; font: 400 21px/2.15 var(--font-jp); overflow-wrap: anywhere; }
+  .sen, .sgr { display: none; font-size: 14px; color: var(--ink2); }
+  .sen { padding: 2px 0 2px 10px; border-left: 2px solid var(--line2); }
+  .sgr { margin-top: 6px; font: 400 12.5px/1.5 var(--font-mono); color: var(--muted); }
+  .sgr b { font-weight: 600; color: var(--accent); margin-right: 6px; }
+  li.open .sen, .wpage.show-en .sen, li.open .sgr, .wpage.show-en .sgr { display: block; }
+  .wpage.no-furi .slist rt { visibility: hidden; }
 
-  h3 {
-    margin: 26px 0 2px;
-    font-size: 1rem;
-    font-weight: 600;
-  }
-  .rhelp { margin: 0 0 10px; color: var(--muted); font-size: 0.86rem; }
-  .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
-  .cells.wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  /* ---------- recall page ---------- */
+  .rhead { padding: 34px 0 6px; display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+  .rtitle { margin: 0; font: 600 44px/1.1 var(--font-jp); }
+  .rtitle.mono { font: 600 34px/1.1 var(--font-mono); letter-spacing: -0.02em; }
+  .rsub { margin: 6px 0 0; font: 400 13px/1.5 var(--font-mono); color: var(--muted); }
+  .rsub [lang] { font-size: 15px; color: var(--ink2); letter-spacing: 0.05em; }
+  .round { margin-top: 30px; }
+  .round h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; font: 600 14px/1.2 var(--font-mono); }
+  .round h3 .mono { font-weight: 400; color: var(--muted); font-size: 12px; }
+  .rhelp { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; align-items: start; }
+  .cells.wide { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .cell {
-    display: block;
-    margin: 0;
-    padding: 8px 10px 6px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    min-width: 0;
+    position: relative; display: flex; flex-direction: column; justify-content: flex-start; min-width: 0;
+    margin: 0; padding: 10px 12px 8px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--bg2);
+    text-align: left; cursor: pointer;
+    scroll-margin: 130px 0 60px;
   }
-  .cell.on { background: var(--accent-soft); border-color: transparent; }
-  .cell .q { display: block; font-family: var(--font-jp); font-size: 1.45rem; line-height: 1.5; overflow-wrap: anywhere; }
-  .cell .q.en { font-family: var(--font-ui); font-size: 1rem; line-height: 1.4; padding: 5px 0 6px; }
-  .cell .a { display: block; visibility: hidden; font-size: 0.86rem; color: var(--muted); overflow-wrap: anywhere; }
-  .cell .a .aj { font-family: var(--font-jp); font-size: 1.15rem; line-height: 2; color: var(--ink); margin-right: 6px; }
-  .cell.on .a { visibility: visible; }
-  .vend { height: 48px; }
+  .cell:hover { border-color: var(--line2); }
+  .cell:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cell .ci { position: absolute; top: 6px; right: 8px; font: 400 10px/1 var(--font-mono); color: var(--faint); }
+  .cell .q { display: block; font: 400 24px/1.5 var(--font-jp); overflow-wrap: anywhere; padding-right: 14px; }
+  .cell .q.en { font: 500 15px/1.4 var(--font-ui); padding: 4px 18px 6px 0; }
+  .cell .a { display: none; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; border-top: 1px dashed var(--line2); margin-top: 4px; padding-top: 2px; }
+  .cell .a .aj { font: 400 15px/1.9 var(--font-jp); color: var(--ink); margin-right: 6px; }
+  .cell.on { background: var(--accent-soft); border-color: var(--accent-line); }
+  .cell.on .a { display: block; }
+  .cell.on .ci { color: var(--accent); }
 
-  @media (max-width: 400px) {
-    .k { font-size: 2.3rem; }
-    .w { font-size: 1.18rem; }
-    ol.list > li { grid-template-columns: 1.7rem 2.9rem minmax(0, 1fr); column-gap: 8px; }
+  /* ---------- drill ---------- */
+  .dpage { max-width: 760px; margin: 0 auto; padding: 26px 0 10px; }
+  .dtop { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font: 400 12.5px/1.4 var(--font-mono); color: var(--muted); }
+  .dtop .label { color: var(--accent); }
+  .dtop .score { margin-left: auto; display: flex; gap: 12px; }
+  .dtop .score b { font-weight: 600; }
+  .dtop .g1 { color: var(--ok); }
+  .dtop .m1 { color: var(--bad); }
+  .dprog { display: flex; gap: 2px; margin: 10px 0 0; }
+  .dprog i { flex: 1; height: 4px; border-radius: 2px; background: var(--line2); }
+  .dprog i.g { background: var(--ok); }
+  .dprog i.m { background: var(--bad); }
+  .dprog i.c { background: var(--accent); }
+  .dcard {
+    margin-top: 16px; padding: 22px 26px 22px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--bg2);
+    min-height: 300px; display: flex; flex-direction: column;
+  }
+  .dkind { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .dkind .label { color: var(--muted); }
+  .dkind a { font: 400 12px/1 var(--font-mono); color: var(--muted); text-decoration: none; }
+  .dkind a:hover { color: var(--accent); }
+  .dq { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 22px 0 14px; gap: 6px; }
+  .dq .big { font: 600 58px/1.3 var(--font-jp); overflow-wrap: anywhere; }
+  .dq .en { font: 600 26px/1.3 var(--font-ui); letter-spacing: -0.01em; max-width: 32ch; text-wrap: balance; }
+  .dq .sent { font: 400 25px/1.9 var(--font-jp); text-align: left; overflow-wrap: anywhere; }
+  .dq .sent mark { background: none; color: inherit; border-bottom: 2px solid var(--accent); }
+  .dq .ask { font-size: 13px; color: var(--muted); }
+  .dans { border-top: 1px dashed var(--line2); padding: 14px 0 0; display: grid; gap: 6px; }
+  .dans .aw { font: 400 30px/1.9 var(--font-jp); }
+  .dans .aw rt { font-size: 0.45em; }
+  .dans .ag { font-size: 16px; font-weight: 600; }
+  .dans .asent { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .dpage:not(.has-tts) .dans .asent { grid-template-columns: minmax(0, 1fr); }
+  .dans .asent .play { margin-top: 12px; }
+  .dans .sjp { font-size: 22px; }
+  .dans .sen, .dans .sgr { display: block; }
+  .dans .meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 6px; font: 400 12px/1.4 var(--font-mono); color: var(--muted); }
+  .dacts { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  .dacts .btn { min-width: 150px; justify-content: center; height: 44px; font-size: 15px; }
+  .btn.got { background: var(--ok); border-color: var(--ok); color: var(--on-lv); }
+  .btn.miss { background: var(--bg2); border-color: var(--bad); color: var(--bad); }
+  .btn.got kbd { color: var(--on-lv); border-color: color-mix(in srgb, var(--on-lv) 40%, transparent); }
+  .btn.miss kbd { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+  .dfoot { margin-top: 12px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+  .dfoot .btn { height: 28px; font-size: 12px; }
+  .dstart h1, .dsum h1 { margin: 0; font: 600 34px/1.1 var(--font-mono); letter-spacing: -0.03em; }
+  .dstart .lede, .dsum .lede { font-size: 14.5px; }
+  .opts { margin-top: 20px; display: grid; gap: 8px; }
+  .opt {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center;
+    width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2);
+    text-align: left; cursor: pointer; scroll-margin: 120px 0 60px;
+  }
+  .opt:hover { border-color: var(--line2); }
+  .opt:focus-visible { outline: none; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+  .opt b { font-size: 15px; font-weight: 600; }
+  .opt small { grid-column: 1; color: var(--muted); font-size: 12.5px; }
+  .opt .n { grid-row: span 2; grid-column: 2; font: 600 20px/1 var(--font-mono); color: var(--accent); }
+  .opt:disabled { opacity: 0.5; cursor: default; }
+  .lenrow { margin-top: 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .bigscore { margin: 18px 0 0; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .bigscore b { font: 600 56px/1 var(--font-mono); letter-spacing: -0.04em; }
+  .bigscore span { font: 400 14px/1.4 var(--font-mono); color: var(--muted); }
+  .sumacts { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .wlist { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+  .wlist:empty { display: none; }
+  .wlist li { display: grid; grid-template-columns: 8px minmax(90px, auto) minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); }
+  .wlist li:first-child { border-top: 0; }
+  .wlist a { text-decoration: none; font: 400 19px/1.5 var(--font-jp); }
+  .wlist a:hover { color: var(--accent); }
+  .wlist .wg { font-size: 13px; color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wlist .wn { font: 400 11.5px/1.3 var(--font-mono); color: var(--muted); white-space: nowrap; }
+  .wlist .side { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+  .sec { margin-top: 30px; }
+  .sec > .label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+  /* ---------- progress ---------- */
+  .ptable { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); overflow: hidden; font-size: 13.5px; }
+  .ptable caption { text-align: left; padding: 0 2px 8px; }
+  .ptable th, .ptable td { padding: 10px 14px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .ptable thead th { border-top: 0; font: 500 11px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--bg3); }
+  .ptable th:first-child, .ptable td:first-child { text-align: left; }
+  .ptable td.ok { color: var(--ok); }
+  .ptable td.dr { color: var(--dr); }
+  .ptable td.barc { width: 34%; }
+  .ptable tfoot td { font-weight: 600; }
+  .sbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--line); min-width: 80px; }
+  .sbar i { display: block; height: 100%; }
+  .sbar .k { background: var(--ok); }
+  .sbar .d { background: var(--dr); }
+  .datab { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+  .empty { padding: 16px; border: 1px dashed var(--line2); border-radius: 10px; color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .pwarn { margin-top: 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--dr); color: var(--ink2); font-size: 13px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 46px; z-index: 70; transform: translateX(-50%);
+    max-width: calc(100vw - 32px);
+    padding: 9px 14px; border-radius: 8px; background: var(--ink); color: var(--bg);
+    font-size: 13px; box-shadow: var(--shadow);
+  }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 60px; color: var(--muted); font-size: 13px; }
+  footer .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
+  footer p { margin: 0 0 10px; }
+  footer a { color: var(--accent); }
+  footer .credit { margin: 0; max-width: 760px; color: var(--ink2); }
+
+  /* ---------- palette and help ---------- */
+  .modal { position: fixed; inset: 0; z-index: 60; background: var(--scrim); backdrop-filter: blur(2px); display: flex; justify-content: center; align-items: flex-start; padding: 11vh 16px 16px; }
+  .box { width: 100%; max-width: 640px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; max-height: 76vh; }
+  .pin { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 54px; border-bottom: 1px solid var(--line); }
+  .pin svg { width: 17px; height: 17px; color: var(--muted); flex: none; }
+  .pin input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--ink); font: 400 16px/1 var(--font-ui); outline: none; }
+  .pin input::placeholder { color: var(--faint); }
+  .pres { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; }
+  .pres .ph { padding: 10px 10px 4px; }
+  .pr {
+    display: grid; grid-template-columns: 42px minmax(0, auto) minmax(0, 1fr) auto; gap: 12px; align-items: center;
+    padding: 7px 10px; border-radius: 7px; cursor: pointer; min-height: 40px;
+  }
+  .pr.act { background: var(--bg3); box-shadow: inset 2px 0 0 var(--accent); }
+  .pk { font: 500 10px/1 var(--font-mono); letter-spacing: 0.06em; color: var(--faint); }
+  .pr.act .pk { color: var(--accent); }
+  .pl { font-weight: 500; font-size: 14px; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+  .pl[lang] { font-size: 17px; }
+  .pl.big { font-size: 22px; line-height: 1; }
+  .pl.mono { font: 500 13px/1 var(--font-mono); }
+  .pl .sw { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .ps { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ps[lang] { letter-spacing: 0.06em; }
+  .pm { font: 400 11.5px/1 var(--font-mono); color: var(--faint); white-space: nowrap; }
+  .pm[lang] { font: 400 13px/1 var(--font-jp); }
+  .pempty { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+  .pfoot { display: flex; gap: 16px; align-items: center; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .pfoot span { display: inline-flex; gap: 5px; align-items: center; }
+  .pfoot .cnt { margin-left: auto; font-family: var(--font-mono); }
+  .help { padding: 18px 20px 20px; overflow-y: auto; }
+  .help h2 { margin: 0 0 4px; font: 600 15px/1.2 var(--font-mono); }
+  .help .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+  .help dl { margin: 0; display: grid; grid-template-columns: 74px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
+  .help dt { display: flex; gap: 3px; flex-wrap: wrap; }
+  .help dd { margin: 0; color: var(--ink2); }
+  .help .label { display: block; margin: 16px 0 8px; }
+
+  /* ---------- status line (keyboard legend) ---------- */
+  .statusline {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    height: 30px; display: flex; align-items: center; gap: 14px; padding: 0 14px;
+    background: var(--bg2); border-top: 1px solid var(--line);
+    font: 400 11.5px/1 var(--font-mono); color: var(--muted);
+    white-space: nowrap; overflow: hidden;
+  }
+  .statusline .modebadge { flex: none; padding: 3px 7px; border-radius: 4px; background: var(--accent); color: var(--accent-ink); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 10.5px; }
+  .statusline .where { flex: none; color: var(--ink2); }
+  .statusline .keys { margin-left: auto; display: flex; gap: 14px; overflow: hidden; }
+  .statusline .keys span { display: inline-flex; gap: 4px; align-items: center; }
+  .statusline kbd { font-size: 10px; padding: 0 4px; line-height: 1.45; border-bottom-width: 1px; }
+  body { padding-bottom: 30px; }
+
+  /* ---------- narrower screens ---------- */
+  @media (max-width: 1060px) {
+    .setlayout { grid-template-columns: minmax(0, 1fr); }
+    .toc { display: none; }
+    .search { width: 200px; }
+    .lvp { grid-template-columns: 170px minmax(0, 1fr); }
+    .mosaic { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+    .mt { font-size: clamp(14px, 2vw, 19px); }
+  }
+  @media (max-width: 860px) {
+    .statusline { display: none; }
+    body { padding-bottom: 0; }
+    .search { width: 34px; padding: 0; justify-content: center; }
+    .search span, .search kbd, .drillbtn kbd { display: none; }
+    .brand b { display: none; }
+    .wlayout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .wside { position: static; max-height: none; overflow: visible; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+    .wsk { display: flex; align-items: baseline; gap: 10px; padding: 0; border: 0; background: none; flex-wrap: wrap; }
+    .wsbig { font-size: 24px; }
+    .wsmeta { margin-left: auto; }
+    .wside .label { margin: 14px 0 6px; }
+    .wswords, .wskanji { display: flex; flex-direction: row; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
+    .wswords::-webkit-scrollbar, .wskanji::-webkit-scrollbar { display: none; }
+    .wswords li { flex: none; }
+    .wswords button { display: flex; gap: 6px; align-items: center; padding: 6px 10px; border: 1px solid var(--line2); background: var(--bg2); }
+    .wswords button small, .wswords button .tag { display: none; }
+    .wswords button[aria-current="true"] { box-shadow: none; border-color: var(--accent); }
+    .wskanji button { flex: none; width: 40px; padding: 8px 0 7px; font-size: 17px; }
+    .wmain { padding-top: 0; }
+    .ptip { display: none; }
+    .lvp { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+    .lvb { min-height: 0; flex-direction: row; align-items: center; flex-wrap: wrap; padding: 12px 14px; gap: 6px 14px; }
+    .lvb .nm { font-size: 34px; }
+    .lvb .mt1 { flex: 1; min-width: 150px; }
+    .lvb .op { display: none; }
+    .mosaic { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+    .mt { font-size: clamp(15px, 4.2vw, 21px); }
+    .pgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .top { height: 50px; }
+    .top .wrap { gap: 6px; }
+    .brand { margin-right: 0; }
+    .toc, .toolbar, .wside { top: 50px; }
+    .appear { top: 56px; right: 12px; }
+    .iconbtn.ktip, #themebtn { display: none; }
+    .drillbtn { padding: 0 6px 0 8px; gap: 5px; }
+    .drillbtn .lbl { display: none; }
+    .hero { padding: 30px 0 18px; }
+    .lede { font-size: 14.5px; }
+    .total { min-width: 0; flex: 1 1 28%; padding: 8px 10px; }
+    .total b { font-size: 19px; }
+    .homekeys { display: none; }
+    .pagehead { padding: 26px 0 16px; }
+    .pagehead h1 { font-size: 28px; }
+    .rgrow { grid-template-columns: 70px minmax(0, 1fr) 16px; gap: 12px; padding: 12px 14px; }
+    .rgwc { display: none; }
+    .rgks { font-size: 18px; letter-spacing: 0.1em; }
+    .toolbar { gap: 6px; padding: 10px 0; }
+    .seg { flex: 1; min-width: 0; }
+    .seg button { flex: 1; justify-content: center; padding: 0 4px; font-size: 12.5px; }
+    .seg button kbd, .btn kbd, .ktip { display: none; }
+    .toolbar .spacer { display: none; }
+    .toolbar .btn { padding: 0 10px; }
+    .toolbar .btn .lbl { display: none; }
+    .rangebar { padding: 14px 0 8px; }
+    .krow { grid-template-columns: 46px minmax(0, 1fr); gap: 0 10px; padding: 14px 8px 10px 8px; }
+    .kc { font-size: 38px; }
+    .khead { gap: 2px 10px; padding-top: 2px; }
+    .acts { margin-left: 0; width: 100%; padding-top: 4px; flex-wrap: wrap; }
+    .acts .kprog { flex-basis: 100%; padding: 2px 0 4px; }
+    .sechead .legendmarks { display: none; }
+    .wswords button:not([data-mark="known"]):not([data-mark="drill"]) .dot { display: none; }
+    .wrow { gap: 4px; }
+    .wd { grid-template-columns: 7px minmax(0, 1.05fr) minmax(0, 1fr) 26px; gap: 6px; padding: 0 2px; }
+    .wd .go { display: none; }
+    .wd .tag { font-size: 9px; padding: 2px 3px; }
+    .mk { width: 24px; height: 26px; }
+    .mks { gap: 2px; }
+    .w { font-size: 17px; }
+    .g { font-size: 12.5px; }
+    .vword { font-size: 36px; }
+    .vhead .play { margin-top: 22px; }
+    .vmarks .hist { margin-left: 0; width: 100%; }
+    .vtools .btn { padding: 0 10px; }
+    ol.slist > li { grid-template-columns: 30px minmax(0, 1fr); padding: 8px 12px 10px 10px; gap: 10px; }
+    .wpage:not(.has-tts) ol.slist > li { grid-template-columns: minmax(0, 1fr); }
+    .sn { display: none; }
+    .sjp { font-size: 18.5px; }
+    .rhead { padding-top: 24px; gap: 14px; }
+    .path .mid { display: none; }
+    .rtitle { font-size: 36px; }
+    .rtitle.mono { font-size: 26px; }
     .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cells.wide { grid-template-columns: minmax(0, 1fr); }
+    .dpage { padding-top: 16px; }
+    .dcard { padding: 16px 16px 18px; min-height: 260px; }
+    .dq .big { font-size: 46px; }
+    .dq .en { font-size: 21px; }
+    .dq .sent { font-size: 20px; }
+    .dans .aw { font-size: 26px; }
+    .dans .sjp { font-size: 19px; }
+    .dacts .btn { min-width: 0; flex: 1; }
+    .dstart h1, .dsum h1 { font-size: 28px; }
+    .bigscore b { font-size: 44px; }
+    .wlist li { grid-template-columns: 8px minmax(0, auto) minmax(0, 1fr); gap: 4px 10px; }
+    .wlist .side { grid-column: 2 / -1; justify-content: flex-start; }
+    .ptable th, .ptable td { padding: 8px 8px; font-size: 12px; }
+    .ptable .hidesm { display: none; }
+    footer .cols { grid-template-columns: minmax(0, 1fr); }
+    .modal { padding: 10px 10px; }
+    .box { max-height: 82vh; }
+    .pr { grid-template-columns: 34px minmax(0, auto) minmax(0, 1fr); }
+    .pr .pm { display: none; }
+    .pfoot .k { display: none; }
+    .help .cols { grid-template-columns: minmax(0, 1fr); }
+    .toast { bottom: 16px; }
   }
+  @media (hover: none) and (pointer: coarse) { .ktip, .statusline { display: none; } body { padding-bottom: 0; } .toast { bottom: 16px; } }
 </style>
 </head>
-<body data-mode="all">
-  <div id="page">
+<body data-mode="all" data-page="home">
+  <header class="top">
     <div class="wrap">
-      <header class="top" id="hometop">
-        <h1>Kanji / Vocab Resource for N5 and N4 Tests</h1>
-      </header>
-      <div id="home"><div class="cards" id="levelcards"></div></div>
-      <div id="levelpage">
-        <nav class="crumbs top-crumbs" aria-label="Breadcrumb"><a href="#">All levels</a></nav>
-        <h1 id="levelname"></h1>
-        <div class="cards" id="rangecards"></div>
-      </div>
+      <a class="brand" href="#" aria-label="All levels"><span class="mark" lang="ja">漢</span><b>Kanji / Vocab</b></a>
+      <nav class="path" id="path" aria-label="Breadcrumb"></nav>
+      <button type="button" class="search" id="searchbtn" aria-label="Search levels, ranges, kanji and words">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4" stroke-linecap="round"/></svg>
+        <span>Search kanji, kana, English…</span><kbd>/</kbd>
+      </button>
+      <button type="button" class="drillbtn" id="drillbtn" aria-label="Drill me" title="Drill the words marked Drill me (d)">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.6" fill="currentColor" stroke="none"/></svg>
+        <span class="lbl">Drill me</span><span class="badge" id="drillcount">0</span><kbd>d</kbd>
+      </button>
+      <a class="iconbtn" id="progbtn" href="#progress" aria-label="Progress" title="Progress, export and import (g p)">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round"><path d="M4 16V10M10 16V4M16 16v-8"/></svg>
+      </a>
+      <button type="button" class="iconbtn" id="appearbtn" aria-label="Colour palette and light or dark" aria-expanded="false" aria-controls="appear" title="Colour palette (c cycles)"><span class="pswatch" aria-hidden="true"></span></button>
+      <button type="button" class="iconbtn" id="themebtn" aria-label="Switch light, dark or automatic" title="Light / dark / auto (t)">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="iconbtn ktip" id="helpbtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
     </div>
+  </header>
 
-    <nav class="bar" aria-label="List controls">
-      <div class="wrap">
-        <div class="seg" role="group" aria-label="What each row shows">
-          <button type="button" id="mode-english" data-mode="english" aria-pressed="false">English</button>
-          <button type="button" id="mode-kanji" data-mode="kanji" aria-pressed="false">Kanji</button>
-          <button type="button" id="mode-reading" data-mode="reading" aria-pressed="false">+ Reading</button>
-          <button type="button" id="mode-all" data-mode="all" aria-pressed="true">All</button>
-        </div>
-        <div class="row2">
-          <div class="crumbs" id="setcrumbs"></div>
-          <button type="button" class="tool" id="shuffle">Shuffle</button>
-        </div>
-      </div>
-    </nav>
+  <div class="appear" id="appear" role="dialog" aria-label="Appearance" hidden>
+    <div class="label"><span>Colour</span><span class="ktip"><kbd>c</kbd> next</span></div>
+    <div class="pals" id="pals"></div>
+    <div class="label" style="margin-top:14px"><span>Light / dark</span><span class="ktip"><kbd>t</kbd> next</span></div>
+    <div class="seg" id="themeseg" role="group" aria-label="Light or dark"></div>
+  </div>
 
-    <div class="wrap">
-      <div id="setpage">
-        <p class="hint"><span id="hint"></span> <span id="order-note" hidden>Shuffled within each set. <button type="button" class="linkish" id="unshuffle">Back to original order</button></span></p>
-        <main id="main"></main>
-        <nav class="pager" id="pager" aria-label="Other ranges"></nav>
+  <div id="app"></div>
+
+  <div class="wrap">
+    <footer>
+      <p class="credit" id="credit"></p>
+    </footer>
+  </div>
+
+  <div class="statusline" id="statusline" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="importfile" accept="application/json,.json" hidden>
+
+  <div class="modal" id="pal" hidden>
+    <div class="box" role="dialog" aria-modal="true" aria-label="Jump to">
+      <div class="pin">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4" stroke-linecap="round"/></svg>
+        <input id="pq" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Jump to a level, range, kanji or word…" aria-label="Search" aria-controls="pres" role="combobox" aria-expanded="true">
+        <kbd>esc</kbd>
       </div>
-      <footer>
-        <p>Tap a word for ten example sentences, each with its English and a short grammar note. Recall builds a fresh drill from a kanji's words, or from a whole set.</p>
-        <p>Words: every word that contains the kanji in the JLPT N5 and N4 vocabulary lists (tagged N5, N4), plus every such word in the Genki I and II chapter vocabulary (tagged G and the chapter when it is not on those lists). Words Genki writes in kana, such as たくさん, are left out, and so are the long phrasebook sentences.</p>
-        <p>Order: N5 follows the kanji list's order. N4 starts with 86 kanji in a study order (事, 会, 自, 手 …), then the rest in the list's order. The N3 sets are 17 kanji the list tags as N3.</p>
-        <p>Readings: katakana is the on reading, hiragana is the kun reading, with the okurigana in brackets. Only the readings and words worth knowing at this level are shown.</p>
-        <p id="credit"></p>
-      </footer>
+      <ul class="pres" id="pres" role="listbox"></ul>
+      <div class="pfoot"><span class="k"><kbd>↑</kbd><kbd>↓</kbd> move</span><span class="k"><kbd>↵</kbd> open</span><span>kanji · kana · romaji · English · <span class="mono">n4 53</span> · <span class="mono">colour</span></span><span class="cnt" id="pcnt"></span></div>
     </div>
   </div>
 
-  <div class="view" id="view" hidden>
-    <div class="vtop"><div class="wrap">
-      <button type="button" class="pill" id="back">← Back</button>
-      <span class="vcrumb" id="vcrumb"></span>
-    </div></div>
-    <div class="wrap" id="vbody"></div>
+  <div class="modal" id="helpm" hidden>
+    <div class="box" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" style="max-width:760px">
+      <div class="help" id="helpbody"></div>
+    </div>
   </div>
 
 <script>
@@ -1053,6 +1441,8 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const toRuby = s => esc(s).replace(RUBY, "<ruby>$1<rt>$2</rt></ruby>");
 const plainOf = s => s.replace(/\[[^\]]*\]/g, "");
 const kanaOf = s => s.replace(RUBY, "$2");
+const pad = (n, w) => String(n).padStart(w, "0");
+const $ = id => document.getElementById(id);
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -1066,11 +1456,14 @@ function shuffled(arr) {
   }
   return a;
 }
+const tagClass = t => /^N5/.test(t) ? "n5" : /^N4/.test(t) ? "n4" : /^G/.test(t) ? "g" : "";
+const tagHtml = t => t ? '<span class="tag ' + tagClass(t) + '">' + esc(t) + '</span>' : '<span></span>';
+const plural = (n, one, many) => n + " " + (n === 1 ? one : (many || one + "s"));
 
-/* ---------- index of kanji and words ---------- */
-const KANJI = [];            // {k, mean, level, num, group, words: [word index]}
-const WORDLIST = [];         // {jp, gloss, plain, kana, id, kanji: [kanji char]}
-const wordIndex = new Map(); // jp -> index in WORDLIST
+/* ---------- index of kanji and words (same order as the main site, so audio and sentence files line up) ---------- */
+const KANJI = [];            // {k, on, kun, mean, level, num, group, words: [word index], items: [{wi, jp, gloss, tag}]}
+const WORDLIST = [];         // {i, jp, gloss, tag, plain, kana, id, kanji: [kanji char]}
+const wordIndex = new Map();
 function wordFor(jp, gloss, k, tag) {
   let i = wordIndex.get(jp);
   if (i === undefined) {
@@ -1082,186 +1475,690 @@ function wordFor(jp, gloss, k, tag) {
   if (!WORDLIST[i].kanji.includes(k)) WORDLIST[i].kanji.push(k);
   return i;
 }
-
-const main = document.getElementById("main");
-let total = 0;
-
-function rowHtml(line, num, g, gi) {
-  const [k, on, kun, mean, words] = line.split("|");
-  const none = "—";
-  const ki = KANJI.length;
-  const entry = { k, mean, level: g.level, num, group: gi, words: [] };
-  KANJI.push(entry);
-  const read =
-    (on && on !== none ? '<span class="on">' + esc(on) + '</span>' : '') +
-    (kun && kun !== none ? '<span class="kun">' + esc(kun) + '</span>' : '');
-  const wordHtml = words.split("; ").map(w => {
-    const [jp, gloss, tag] = w.split("=");
-    const wi = wordFor(jp, gloss, k, tag || "");
-    entry.words.push(wi);
-    return '<button type="button" class="wd" data-w="' + wi + '"><span class="w" lang="ja">' + toRuby(jp) +
-      '</span><span class="g">' + esc(gloss) + '</span><span class="tag">' + esc(tag || "") +
-      '</span><span class="go" aria-hidden="true">›</span></button>';
-  }).join("");
-  return '<li tabindex="0"><span class="n">' + num + '</span>' +
-    '<span class="k" lang="ja">' + esc(k) + '</span>' +
-    '<div class="body"><div class="head">' +
-      '<span class="mean">' + esc(mean) + '</span>' +
-      '<span class="read" lang="ja">' + read + '</span>' +
-      '<span class="acts"><button type="button" class="mini" data-recall="k' + ki + '">Recall</button>' +
-      '<a class="ext" href="https://kanjikana.com/en/kanji/' + encodeURIComponent(k) +
-        '" target="_blank" rel="noopener" aria-label="Open this kanji on kanjikana">kanjikana ↗</a></span>' +
-    '</div><div class="words">' + wordHtml + '</div></div></li>';
-}
-
 GROUPS.forEach((g, gi) => {
-  const end = g.start + g.rows.length - 1;
-  const range = g.start + "–" + end;
-  g.name = g.level + " " + range;
-  total += g.rows.length;
-
-  const sec = document.createElement("section");
-  sec.id = g.level.toLowerCase() + "-" + g.start;
-  sec.innerHTML =
-    '<h2>' + g.name + ' <span class="count" lang="ja">' + g.rows.map(r => esc(r.split("|")[0])).join(" ") + '</span>' +
-    '<button type="button" class="mini" data-recall="g' + gi + '">Recall set</button></h2>' +
-    '<ol class="list">' + g.rows.map((r, i) => rowHtml(r, g.start + i, g, gi)).join("") + '</ol>';
-  main.appendChild(sec);
-  g.sec = sec;
-  g.end = end;
+  g.end = g.start + g.rows.length - 1;
+  g.kis = [];
+  g.rows.forEach((line, r) => {
+    const [k, on, kun, mean, words] = line.split("|");
+    const entry = { k, on: on === "—" ? "" : on, kun: kun === "—" ? "" : kun, mean, level: g.level, num: g.start + r, group: gi, words: [], items: [] };
+    g.kis.push(KANJI.length);
+    KANJI.push(entry);
+    words.split("; ").forEach(w => {
+      const [jp, gloss, tag] = w.split("=");
+      const wi = wordFor(jp, gloss, k, tag || "");
+      entry.words.push(wi);
+      entry.items.push({ wi, jp, gloss, tag: tag || "" });
+    });
+  });
 });
+const KANJI_AT = new Map(KANJI.map((x, i) => [x.k, i]));
+const ID_AT = new Map(WORDLIST.map(w => [w.id, w.i]));
 
-// Pages, kept in the address so Back and bookmarks work:
-//   (nothing) -> the levels,  #n5 -> that level's ranges of twenty,  #n5/21 -> kanji 21-40 of N5.
-const LEVELS = [];                 // {name, slug, count, chunks: [{groups, start, end}]}
+// Levels and their ranges of twenty kanji (the pages you study from).
+const LEVELS = [];
 GROUPS.forEach(g => {
   let lv = LEVELS.find(l => l.name === g.level);
-  if (!lv) { lv = { name: g.level, slug: g.level.toLowerCase(), count: 0, chunks: [] }; LEVELS.push(lv); }
+  if (!lv) { lv = { name: g.level, slug: g.level.toLowerCase(), count: 0, kis: [] }; LEVELS.push(lv); }
   lv.count += g.rows.length;
-  const last = lv.chunks[lv.chunks.length - 1];
-  if (last && last.groups.length < 2) { last.groups.push(g); last.end = g.end; }
-  else lv.chunks.push({ groups: [g], start: g.start, end: g.end });
+  lv.kis.push(...g.kis);
 });
-const kanjiOf = gs => gs.flatMap(g => g.rows.map(r => r.split("|")[0]));
-const card = (href, title, desc, ks) =>
-  '<a class="card" href="' + href + '"><div class="t">' + title + '</div>' +
-  (desc ? '<div class="d">' + desc + '</div>' : '') +
-  '<div class="ks" lang="ja">' + esc(ks.join(" ")) + '</div></a>';
-
-document.getElementById("levelcards").innerHTML = LEVELS.map(lv => {
-  const ks = kanjiOf(lv.chunks.flatMap(c => c.groups));
-  return card("#" + lv.slug, lv.name, lv.count + " kanji", ks.slice(0, 12).concat(ks.length > 12 ? ["…"] : []));
-}).join("");
-
-const PAGE_TITLE = document.title;
-function route() {
-  closeView();
-  const [slug, start] = location.hash.slice(1).toLowerCase().split("/");
-  const lv = LEVELS.find(l => l.slug === slug);
-  const chunk = lv && lv.chunks.find(c => String(c.start) === start);
-  document.body.dataset.page = chunk ? "set" : lv ? "level" : "home";
-  if (chunk) {
-    const range = chunk.start + "–" + chunk.end;
-    GROUPS.forEach(g => { g.sec.hidden = !chunk.groups.includes(g); });
-    document.getElementById("setcrumbs").innerHTML =
-      '<a href="#">All levels</a> › <a href="#' + lv.slug + '">' + lv.name + '</a> › ' + range;
-    const i = lv.chunks.indexOf(chunk), prev = lv.chunks[i - 1], next = lv.chunks[i + 1];
-    const link = (c, text) => '<a class="pill" href="#' + lv.slug + '/' + c.start + '">' + text + '</a>';
-    document.getElementById("pager").innerHTML =
-      (prev ? link(prev, "← " + prev.start + "–" + prev.end) : '<a class="pill" href="#' + lv.slug + '">← ' + lv.name + '</a>') +
-      (next ? link(next, next.start + "–" + next.end + " →") : '<a class="pill" href="#' + lv.slug + '">' + lv.name + ' ranges</a>');
-    document.title = lv.name + " " + range + " · " + PAGE_TITLE;
-  } else if (lv) {
-    document.getElementById("levelname").textContent = lv.name + " · " + lv.count + " kanji";
-    document.getElementById("rangecards").innerHTML =
-      lv.chunks.map(c => card("#" + lv.slug + "/" + c.start, c.start + "–" + c.end, "", kanjiOf(c.groups))).join("");
-    document.title = lv.name + " · " + PAGE_TITLE;
-  } else {
-    document.title = PAGE_TITLE;
+LEVELS.forEach(lv => {
+  lv.chunks = [];
+  for (let i = 0; i < lv.kis.length; i += 20) {
+    const kis = lv.kis.slice(i, i + 20);
+    lv.chunks.push({ lv, kis, start: KANJI[kis[0]].num, end: KANJI[kis[kis.length - 1]].num });
   }
-  window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", route);
-
-const HINTS = {
-  english: "Only the English is shown. Tap a row to see the kanji and its words.",
-  kanji: "Readings and English are hidden. Tap a row to check it, then a word to open its sentences.",
-  reading: "English is hidden. Tap a row to check it, then a word to open its sentences.",
-  all: ""
-};
-const hint = document.getElementById("hint");
-const modeButtons = Array.from(document.querySelectorAll(".seg button"));
-
-function setMode(mode) {
-  document.body.dataset.mode = mode;
-  modeButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-  hint.textContent = HINTS[mode];
-  document.querySelectorAll("li.reveal").forEach(li => li.classList.remove("reveal"));
-  store.set("genki-kanji-mode", mode);
-}
-modeButtons.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-
-function toggleRow(li) {
-  if (document.body.dataset.mode === "all") return;
-  li.classList.toggle("reveal");
-}
-main.addEventListener("click", e => {
-  if (e.target.closest("a")) return;
-  const rb = e.target.closest("[data-recall]");
-  if (rb) { openRecall(rb.dataset.recall, rb); return; }
-  const li = e.target.closest("ol.list > li");
-  const wd = e.target.closest(".wd");
-  if (wd) {
-    // In a hidden mode the first tap checks the row; a word opens once the row is showing.
-    if (document.body.dataset.mode !== "all" && li && !li.classList.contains("reveal")) {
-      li.classList.add("reveal");
-      return;
-    }
-    const kb = li && li.querySelector('[data-recall^="k"]');
-    openWord(Number(wd.dataset.w), wd, kb ? Number(kb.dataset.recall.slice(1)) : null);
-    return;
-  }
-  if (li) toggleRow(li);
+  lv.chunks.forEach(c => {
+    c.key = lv.slug + "/" + c.start;
+    c.words = Array.from(new Set(c.kis.flatMap(ki => KANJI[ki].words)));
+    c.nwords = c.words.length;
+  });
+  lv.words = Array.from(new Set(lv.kis.flatMap(ki => KANJI[ki].words)));
+  lv.nwords = lv.words.length;
 });
-main.addEventListener("keydown", e => {
-  if (e.key !== "Enter" && e.key !== " ") return;
-  if (e.target.closest("a, button")) return;
-  const li = e.target.closest("ol.list > li");
-  if (li) { e.preventDefault(); toggleRow(li); }
-});
-
-const lists = Array.from(document.querySelectorAll("ol.list"))
-  .map(ol => ({ ol, original: Array.from(ol.children) }));
-const orderNote = document.getElementById("order-note");
-
-function shuffleAll() {
-  lists.forEach(({ ol, original }) => shuffled(original).forEach(li => ol.appendChild(li)));
-  orderNote.hidden = false;
-}
-function resetOrder() {
-  lists.forEach(({ ol, original }) => original.forEach(li => ol.appendChild(li)));
-  orderNote.hidden = true;
-}
-document.getElementById("shuffle").addEventListener("click", shuffleAll);
-document.getElementById("unshuffle").addEventListener("click", resetOrder);
-
-const savedMode = store.get("genki-kanji-mode");
-setMode(HINTS.hasOwnProperty(savedMode) ? savedMode : "all");
+const CHUNK_OF = new Map();
+LEVELS.forEach(lv => lv.chunks.forEach(c => c.kis.forEach(ki => CHUNK_OF.set(ki, c))));
+const chunkOfKanji = ki => CHUNK_OF.get(ki);
+const rng = c => pad(c.start, 3) + "–" + pad(c.end, 3);
+const kanjiHref = ki => { const c = chunkOfKanji(ki); return "#" + c.key + "/" + KANJI[ki].num; };
 
 /* ---------- credit ---------- */
 function credit() {
-  const el = document.getElementById("credit");
-  if (!el) return;
   const link = (text, href) => '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>';
-  el.innerHTML =
+  $("credit").innerHTML =
     'This content was created with the assistance of AI and may contain mistakes. The example sentences, translations and grammar notes were written and reviewed by multiple Claude models.' +
     ' The audio was generated with ' + link('Kokoro-82M', 'https://huggingface.co/hexgrad/Kokoro-82M') + ' (Apache 2.0).' +
     ' The JLPT N5 and N4 word lists come from ' + link('open-anki-jlpt-decks', 'https://github.com/jamsinclair/open-anki-jlpt-decks') + ' (MIT).' +
     ' I hope you find this page useful and good luck on your studies!';
 }
 
+/* ---------- toast ---------- */
+let toastTimer = 0;
+function toast(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+/* ---------- progress: word marks and drill history, in localStorage ---------- */
+// One versioned key. marks: {word id: {mark: "known" | "drill" | "", at}}  ("" = cleared, kept so an import can't bring it back)
+// hist: {word id: {got, missed, streak, last}}  (streak = right answers in a row, last = time of the latest answer)
+const PKEY = "kanji-progress-v1";
+const storageOK = (() => { try { const k = "__kanji_test"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; } catch (e) { return false; } })();
+const emptyP = () => ({ v: 1, marks: {}, hist: {} });
+function cleanP(d) {
+  const out = emptyP();
+  if (!d || typeof d !== "object") return out;
+  const marks = d.marks && typeof d.marks === "object" ? d.marks : {};
+  const hist = d.hist && typeof d.hist === "object" ? d.hist : {};
+  Object.keys(marks).forEach(id => {
+    const m = marks[id];
+    const mark = typeof m === "string" ? m : m && m.mark;
+    if (mark === "known" || mark === "drill" || mark === "") out.marks[id] = { mark, at: Number(m && m.at) || 0 };
+  });
+  Object.keys(hist).forEach(id => {
+    const h = hist[id];
+    if (!h || typeof h !== "object") return;
+    const n = x => Math.max(0, Math.floor(Number(x) || 0));
+    out.hist[id] = { got: n(h.got), missed: n(h.missed), streak: n(h.streak), last: n(h.last) };
+  });
+  return out;
+}
+function loadP() {
+  try {
+    const raw = localStorage.getItem(PKEY);
+    if (raw) { const d = JSON.parse(raw); if (d && d.v === 1) return cleanP(d); }
+  } catch (e) {}
+  return emptyP();
+}
+let P = loadP();
+function saveP() {
+  P.updated = Date.now();
+  try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) {}
+}
+const markOf = wi => { const m = P.marks[WORDLIST[wi].id]; return m ? m.mark : ""; };
+const histOf = wi => P.hist[WORDLIST[wi].id] || null;
+function putMark(wi, mark) {
+  P.marks[WORDLIST[wi].id] = { mark, at: Date.now() };
+}
+// Click the mark that is on to clear it.
+function toggleMark(wi, mark) {
+  const next = markOf(wi) === mark ? "" : mark;
+  putMark(wi, next);
+  saveP();
+  paintMarks();
+  return next;
+}
+function setMarks(wis, mark) {
+  wis.forEach(wi => putMark(wi, mark));
+  saveP();
+  paintMarks();
+}
+const wordsMarked = mark => WORDLIST.filter(w => { const m = P.marks[w.id]; return m && m.mark === mark; }).map(w => w.i);
+function countMarks(wis) {
+  let known = 0, drill = 0;
+  wis.forEach(wi => { const m = markOf(wi); if (m === "known") known++; else if (m === "drill") drill++; });
+  return { known, drill, none: wis.length - known - drill, total: wis.length };
+}
+function recordResult(wi, got) {
+  const id = WORDLIST[wi].id;
+  const h = P.hist[id] || { got: 0, missed: 0, streak: 0, last: 0 };
+  if (got) { h.got++; h.streak++; } else { h.missed++; h.streak = 0; }
+  h.last = Date.now();
+  P.hist[id] = h;
+  let auto = false;
+  if (!got && !markOf(wi)) { putMark(wi, "drill"); auto = true; }
+  saveP();
+  return auto;
+}
+const attempts = h => h ? h.got + h.missed : 0;
+// Weakest first: lowest accuracy, then most misses. Needs at least two answers.
+function weakWords(limit) {
+  return WORDLIST.map(w => ({ wi: w.i, h: P.hist[w.id] }))
+    .filter(x => x.h && attempts(x.h) >= 2 && x.h.missed > 0)
+    .sort((a, b) => (a.h.got / attempts(a.h)) - (b.h.got / attempts(b.h)) || b.h.missed - a.h.missed || b.h.last - a.h.last)
+    .slice(0, limit).map(x => x.wi);
+}
+function mostMissed(limit) {
+  return WORDLIST.map(w => ({ wi: w.i, h: P.hist[w.id] }))
+    .filter(x => x.h && x.h.missed > 0)
+    .sort((a, b) => b.h.missed - a.h.missed || (a.h.got / attempts(a.h)) - (b.h.got / attempts(b.h)) || b.h.last - a.h.last)
+    .slice(0, limit).map(x => x.wi);
+}
+function recentMissed(limit) {
+  return WORDLIST.map(w => ({ wi: w.i, h: P.hist[w.id] }))
+    .filter(x => x.h && x.h.missed > 0 && x.h.streak === 0)
+    .sort((a, b) => b.h.last - a.h.last)
+    .slice(0, limit).map(x => x.wi);
+}
+function exportP() {
+  const words = {};
+  const ids = new Set(Object.keys(P.marks).concat(Object.keys(P.hist)));
+  ids.forEach(id => { if (ID_AT.has(id)) words[id] = WORDLIST[ID_AT.get(id)].plain; });
+  const data = { app: "kanji-vocab", v: 1, exported: new Date().toISOString(), marks: P.marks, hist: P.hist, words };
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "kanji-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("Exported " + plural(Object.values(P.marks).filter(m => m.mark).length, "mark") + " and " + plural(Object.keys(P.hist).length, "word history", "word histories") + ".");
+}
+// Merge: for a mark the newer one wins; for a history the one with more answers wins (so importing twice changes nothing).
+function mergeP(incoming) {
+  const d = cleanP(incoming);
+  let nm = 0, nh = 0;
+  Object.keys(d.marks).forEach(id => {
+    const a = P.marks[id], b = d.marks[id];
+    if (!a || b.at > a.at) { if (!a || a.mark !== b.mark) nm++; P.marks[id] = b; }
+  });
+  Object.keys(d.hist).forEach(id => {
+    const a = P.hist[id], b = d.hist[id];
+    if (!a || attempts(b) > attempts(a) || (attempts(b) === attempts(a) && b.last > a.last)) { if (!a || attempts(b) !== attempts(a)) nh++; P.hist[id] = b; }
+  });
+  saveP();
+  return { nm, nh };
+}
+function importFile(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    let d = null;
+    try { d = JSON.parse(String(fr.result)); } catch (e) {}
+    if (!d || typeof d !== "object" || (!d.marks && !d.hist)) { toast("That file isn't a progress export."); return; }
+    const r = mergeP(d);
+    paintMarks();
+    if (R.type === "progress" || R.type === "home") render();
+    toast("Imported: " + plural(r.nm, "mark") + " and " + plural(r.nh, "word history", "word histories") + " updated.");
+  };
+  fr.onerror = () => toast("That file couldn't be read.");
+  fr.readAsText(file);
+}
+$("importfile").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) importFile(f);
+  e.target.value = "";
+});
+function resetP() {
+  if (!confirm("Clear every mark and all drill history in this browser? Export first if you want a copy.")) return;
+  P = emptyP();
+  saveP();
+  S = null;
+  paintMarks();
+  render();
+  toast("Progress cleared.");
+}
+// Another tab changed the marks.
+window.addEventListener("storage", e => {
+  if (e.key !== PKEY) return;
+  P = loadP();
+  paintMarks();
+});
+
+// Mark toggles and indicators. Any element with data-mw="word index" gets data-mark; .mk / .mbtn buttons get aria-pressed.
+const MK = { known: "✓", drill: "◎" };
+const mkHtml = wi => '<span class="mks" data-mw="' + wi + '">' +
+  '<button type="button" class="mk known" data-mark-set="known" data-wi="' + wi + '" aria-pressed="false" aria-label="Mark Known" title="Known (y)">' + MK.known + '</button>' +
+  '<button type="button" class="mk drill" data-mark-set="drill" data-wi="' + wi + '" aria-pressed="false" aria-label="Mark Drill me" title="Drill me (n)">' + MK.drill + '</button></span>';
+const kanjiProg = ki => {
+  const c = countMarks(KANJI[ki].words);
+  return '<b>' + c.known + '</b>/' + c.total + ' known' + (c.drill ? ' · <i>' + c.drill + ' drill</i>' : '');
+};
+const knownPct = wis => { const c = countMarks(wis); return c.total ? c.known / c.total : 0; };
+function paintMarks() {
+  document.querySelectorAll("[data-mw]").forEach(el => { el.dataset.mark = markOf(Number(el.dataset.mw)); });
+  document.querySelectorAll("[data-mark-set]").forEach(b => {
+    b.setAttribute("aria-pressed", String(markOf(Number(b.dataset.wi)) === b.dataset.markSet));
+  });
+  document.querySelectorAll("[data-kp]").forEach(el => { el.innerHTML = kanjiProg(Number(el.dataset.kp)); });
+  document.querySelectorAll("[data-kt]").forEach(el => {
+    const ki = Number(el.dataset.kt), p = knownPct(KANJI[ki].words);
+    el.style.setProperty("--kp", Math.round(p * 48) + "%");
+    el.classList.toggle("full", p === 1);
+    el.classList.toggle("hasdr", KANJI[ki].words.some(wi => markOf(wi) === "drill"));
+  });
+  document.querySelectorAll("[data-ck]").forEach(el => {
+    const ki = Number(el.dataset.ck), c = countMarks(KANJI[ki].words);
+    el.textContent = c.known + "/" + c.total;
+    el.classList.toggle("all", c.known === c.total);
+  });
+  const n = wordsMarked("drill").length;
+  $("drillcount").textContent = n;
+  $("drillbtn").title = "Drill me: " + plural(n, "word") + " marked (d)";
+  if (R.type === "set") paintRangeSub();
+}
+// Clicks on any mark toggle, anywhere.
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-mark-set]");
+  if (!b) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const wi = Number(b.dataset.wi);
+  const now = toggleMark(wi, b.dataset.markSet);
+  if (b.classList.contains("mbtn")) toast(WORDLIST[wi].plain + (now ? " marked " + (now === "known" ? "Known" : "Drill me") : " unmarked"));
+}, true);
+
+/* ---------- colour palette and light / dark ---------- */
+const PALETTES = [
+  { id: "indigo", name: "Indigo", l: "#5753d6", d: "#8e8cff", note: "the original accent" },
+  { id: "vermilion", name: "Vermilion & sumi", l: "#b8361f", d: "#ff8466", note: "warm paper and ink" },
+  { id: "teal", name: "Teal & slate", l: "#0a7375", d: "#3ccfc6", note: "cool slate greys" },
+  { id: "forest", name: "Forest", l: "#2b7339", d: "#7bd389", note: "green on moss greys" },
+  { id: "plum", name: "Plum", l: "#86378a", d: "#e08ee6", note: "violet on mauve greys" },
+  { id: "amber", name: "Amber & graphite", l: "#965300", d: "#f4b13e", note: "amber on graphite" },
+  { id: "sakura", name: "Sakura", l: "#b3245e", d: "#ff8fb8", note: "pink on blossom white" },
+  { id: "matcha", name: "Matcha", l: "#4f6f1c", d: "#b6d96a", note: "tea green on cream" },
+  { id: "midnight", name: "Midnight", l: "#1460c4", d: "#5cc8ff", note: "sky blue on deep navy" },
+  { id: "sepia", name: "Sepia", l: "#8a3d12", d: "#e0a46a", note: "old-book paper" },
+  { id: "arctic", name: "Arctic", l: "#3b6ea5", d: "#88c0d0", note: "frosted blue-greys" },
+  { id: "contrast", name: "High contrast", l: "#0040c0", d: "#ffd400", note: "black, white and yellow" }
+];
+const THEMES = ["auto", "light", "dark"];
+const root = document.documentElement;
+const curTheme = () => root.dataset.theme || "auto";
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+function setTheme(t) {
+  if (t === "auto") delete root.dataset.theme; else root.dataset.theme = t;
+  store.set("kanji-theme", t);
+  paintAppear();
+}
+function toggleTheme() {
+  setTheme(THEMES[(THEMES.indexOf(curTheme()) + 1) % THEMES.length]);
+  toast("Theme: " + curTheme() + (curTheme() === "auto" ? " (follows your system)" : ""));
+}
+function setPalette(id, quiet) {
+  if (!PALETTES.some(p => p.id === id)) return;
+  root.dataset.pal = id;
+  store.set("kanji-palette", id);
+  paintAppear();
+  if (!quiet) toast("Colour: " + PALETTES.find(p => p.id === id).name);
+}
+function cyclePalette() {
+  const i = PALETTES.findIndex(p => p.id === root.dataset.pal);
+  setPalette(PALETTES[(i + 1) % PALETTES.length].id);
+}
+function paintAppear() {
+  $("pals").innerHTML = PALETTES.map(p =>
+    '<button type="button" class="palbtn" data-pal="' + p.id + '" aria-pressed="' + (root.dataset.pal === p.id) + '">' +
+    '<span class="sw" aria-hidden="true"><i style="background:' + p.l + '"></i><i style="background:' + p.d + '"></i></span>' + esc(p.name) + '</button>').join("");
+  $("themeseg").innerHTML = THEMES.map(t => '<button type="button" data-theme-set="' + t + '" aria-pressed="' + (curTheme() === t) + '">' + t[0].toUpperCase() + t.slice(1) + '</button>').join("");
+  $("themebtn").title = "Light / dark / auto (t) · now " + curTheme();
+}
+const appear = $("appear");
+function openAppear() { appear.hidden = false; $("appearbtn").setAttribute("aria-expanded", "true"); paintAppear(); }
+function closeAppear() { if (appear.hidden) return; appear.hidden = true; $("appearbtn").setAttribute("aria-expanded", "false"); }
+$("appearbtn").addEventListener("click", e => { e.stopPropagation(); appear.hidden ? openAppear() : closeAppear(); });
+appear.addEventListener("click", e => {
+  const p = e.target.closest("[data-pal]");
+  if (p) { setPalette(p.dataset.pal, true); return; }
+  const t = e.target.closest("[data-theme-set]");
+  if (t) setTheme(t.dataset.themeSet);
+});
+document.addEventListener("click", e => { if (!appear.hidden && !appear.contains(e.target) && e.target !== $("appearbtn")) closeAppear(); });
+$("themebtn").addEventListener("click", toggleTheme);
+if (!PALETTES.some(p => p.id === root.dataset.pal)) root.dataset.pal = "indigo";
+paintAppear();
+
+/* ---------- routing ---------- */
+const app = $("app");
+const SITE = "Kanji / Vocab Resource for N5 and N4 Tests";
+let R = { type: "home" };
+const stack = [];          // the hashes visited in this tab, to make Esc step back where it can
+let replacing = false;
+const lastSel = {};        // page key -> index of the selected row, restored when coming back
+const order = {};          // chunk key -> shuffled kanji indexes
+let lastChunk = null;      // the range seen last, for "drill this range"
+let drillFrom = "#";       // where the drill was opened from, for Esc
+
+function parseHash() {
+  const parts = decodeURIComponent(location.hash.slice(1)).toLowerCase().split("/").filter(Boolean);
+  if (parts[0] === "w" && WORDLIST[Number(parts[1])]) {
+    const k = parts[2] && parts[2][0] === "k" ? Number(parts[2].slice(1)) : null;
+    return { type: "word", wi: Number(parts[1]), ki: KANJI[k] ? k : null };
+  }
+  if (parts[0] === "r" && parts[1] && parts[1][0] === "k" && KANJI[Number(parts[1].slice(1))]) return { type: "recall", key: parts[1] };
+  if (parts[0] === "drill") return { type: "drill" };
+  if (parts[0] === "progress") return { type: "progress" };
+  const lv = LEVELS.find(l => l.slug === parts[0]);
+  const chunk = lv && lv.chunks.find(c => String(c.start) === parts[1]);
+  if (chunk) {
+    const num = Number(parts[2]);
+    const ki = chunk.kis.find(i => KANJI[i].num === num);
+    return { type: "set", lv, chunk, ki: ki == null ? null : ki };
+  }
+  if (lv) return { type: "level", lv };
+  return { type: "home" };
+}
+function go(hash, replace) {
+  if (location.hash === hash || (hash === "#" && !location.hash)) { render(); return; }
+  if (replace) { replacing = true; location.replace(hash); }
+  else location.hash = hash;
+}
+function parentHash(r) {
+  if (r.type === "word" || r.type === "recall") {
+    const ki = r.type === "word" ? sideKanjiFor(r) : Number(r.key.slice(1));
+    return ki == null ? "#" : kanjiHref(ki);
+  }
+  if (r.type === "set") return "#" + r.lv.slug;
+  if (r.type === "drill") return drillFrom || "#";
+  return "#";
+}
+const pageOf = h => h.replace(/^#/, "").split("/").slice(0, 2).join("/");
+function goBack() {
+  if (R.type === "home") return;
+  const p = parentHash(R);
+  const prev = stack[stack.length - 2];
+  if (prev != null && pageOf(prev) === pageOf(p)) history.back();
+  else go(p);
+}
+
+function render() {
+  const h = location.hash || "#";
+  if (replacing && stack.length) stack[stack.length - 1] = h;
+  else if (stack.length > 1 && stack[stack.length - 2] === h) stack.pop();
+  else if (stack[stack.length - 1] !== h) stack.push(h);
+  replacing = false;
+
+  viewToken++;
+  stopSpeech();
+  current = null;
+  const was = R;
+  R = parseHash();
+  if (R.type === "drill" && was.type !== "drill") drillFrom = stack.length > 1 ? stack[stack.length - 2] : "#";
+  document.body.dataset.page = R.type;
+  closeAppear();
+  if (R.type === "set") lastChunk = R.chunk;
+  if (R.type === "word") { const ki = sideKanjiFor(R); if (ki != null) lastChunk = chunkOfKanji(ki); }
+  if (R.type === "home") renderHome();
+  else if (R.type === "level") renderLevel(R.lv);
+  else if (R.type === "set") renderSet(R);
+  else if (R.type === "word") renderWord(R);
+  else if (R.type === "drill") renderDrill();
+  else if (R.type === "progress") renderProgress();
+  else renderRecall(R.key);
+  $("progbtn").setAttribute("aria-current", R.type === "progress" ? "page" : "false");
+  paintMarks();
+  paintPath();
+  paintStatus();
+}
+window.addEventListener("hashchange", render);
+
+function paintPath() {
+  const a = (href, text, cls) => '<a href="' + href + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + text + '</a>';
+  const s = '<span class="sep">/</span>';
+  let html = a("#", "~");
+  const r = R;
+  let title = SITE;
+  if (r.type === "level") { html += s + '<span class="cur">' + r.lv.slug + '</span>'; title = r.lv.name + " · " + SITE; }
+  else if (r.type === "set") {
+    html += s + a("#" + r.lv.slug, r.lv.slug) + s + '<span class="cur">' + rng(r.chunk) + '</span>';
+    title = r.lv.name + " " + r.chunk.start + "–" + r.chunk.end + " · " + SITE;
+  } else if (r.type === "word" || r.type === "recall") {
+    const ki = r.type === "word" ? sideKanjiFor(r) : Number(r.key.slice(1));
+    if (ki != null) {
+      const c = chunkOfKanji(ki);
+      const m = '<span class="sep mid">/</span>';
+      html += m + a("#" + c.lv.slug, c.lv.slug, "mid") + m + a("#" + c.key, rng(c), "mid");
+      html += s + a(kanjiHref(ki), esc(KANJI[ki].k), "jp");
+    }
+    if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
+    else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + SITE; }
+  } else if (r.type === "drill") { html += s + '<span class="cur">drill</span>'; title = "Drill · " + SITE; }
+  else if (r.type === "progress") { html += s + '<span class="cur">progress</span>'; title = "Progress · " + SITE; }
+  $("path").innerHTML = html;
+  document.title = title;
+  // Keep the end of a long path visible on phones.
+  $("path").scrollLeft = 9999;
+}
+
+/* ---------- keyboard legend ---------- */
+const K = (keys, what) => '<span>' + keys.map(k => '<kbd>' + k + '</kbd>').join("") + ' ' + what + '</span>';
+const LEGEND = {
+  home: [[["j", "k"], "move"], [["↵"], "open"], [["/"], "search"], [["d"], "drill me"], [["g", "p"], "progress"], [["c"], "colour"], [["t"], "theme"], [["?"], "keys"]],
+  level: [[["j", "k"], "move"], [["↵"], "open"], [["esc"], "back"], [["d"], "drill me"], [["/"], "search"], [["?"], "keys"]],
+  set: [[["j", "k"], "kanji"], [["h", "l"], "word"], [["y"], "known"], [["n"], "drill me"], [["↵"], "open"], [["space"], "reveal"], [["1-4"], "mode"], [["s"], "shuffle"], [["r"], "recall"], [["D"], "drill range"], [["[", "]"], "range"], [["esc"], "back"]],
+  word: [[["y"], "known"], [["n"], "drill me"], [["j", "k"], "sentence"], [["↵"], "english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "word"], [["esc"], "back"]],
+  recall: [[["j", "k"], "move"], [["↵"], "flip"], [["n"], "new round"], [["a"], "answers"], [["esc"], "back"], [["/"], "search"]],
+  drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["x"], "speed"], [["esc"], "back"]],
+  drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
+  drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
+  progress: [[["j", "k"], "move"], [["↵"], "open"], [["d"], "drill me"], [["esc"], "back"], [["/"], "search"]]
+};
+function legendKey() {
+  if (R.type !== "drill") return R.type;
+  if (!S || S.loading) return "drillstart";
+  return S.done ? "drillsum" : "drill";
+}
+function paintStatus() {
+  const lk = legendKey();
+  const mode = R.type === "set" ? document.body.dataset.mode : R.type;
+  let where = "";
+  if (R.type === "home") where = LEVELS.map(l => l.name + " " + l.count).join(" · ");
+  else if (R.type === "level") where = R.lv.name + " · " + R.lv.chunks.length + " ranges";
+  else if (R.type === "set") where = R.lv.name + " " + rng(R.chunk);
+  else if (R.type === "word") where = "w" + pad(R.wi, 4) + (markOf(R.wi) ? " · " + (markOf(R.wi) === "known" ? "known" : "drill me") : "");
+  else if (R.type === "drill") where = S && S.cards ? (S.done ? "done · " : Math.min(S.i + 1, S.cards.length) + "/" + S.cards.length + " · ") + S.got + " right" : plural(wordsMarked("drill").length, "word") + " marked drill me";
+  else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
+  else where = R.key;
+  $("statusline").innerHTML = '<span class="modebadge">' + esc(mode) + '</span><span class="where">' + esc(where) + '</span>' +
+    '<span class="keys">' + LEGEND[lk].map(x => K(x[0], x[1])).join("") + '</span>';
+}
+
+/* ---------- home ---------- */
+const tileHtml = ki => {
+  const e = KANJI[ki];
+  return '<a class="mt" data-kt="' + ki + '" href="' + kanjiHref(ki) + '" lang="ja" title="' + esc(e.k + " · " + e.mean) + '" aria-label="' + esc(e.k + ", " + e.mean) + '">' + esc(e.k) + '</a>';
+};
+function renderHome() {
+  const all = WORDLIST.map(w => w.i), c = countMarks(all);
+  const LVDESC = { N5: "The first kanji of the JLPT, in the list's order.", N4: "86 study-order kanji first, then the rest of the list.", N3: "17 kanji the list tags as N3." };
+  app.innerHTML =
+    '<div class="wrap">' +
+    '<section class="hero"><h1>Kanji / Vocab Resource for N5 and N4 Tests</h1>' +
+    '<p class="lede">Every kanji on one page. Open one for its readings and words; open a word for ten example sentences with English, a grammar note and audio. Mark words Known or Drill me as you go, then drill what you mark.</p>' +
+    '<div class="totals">' +
+      '<div class="total"><b>' + KANJI.length + '</b><span>kanji</span></div>' +
+      '<div class="total"><b>' + WORDLIST.length.toLocaleString("en") + '</b><span>words</span></div>' +
+      '<div class="total"><b>' + (WORDLIST.length * 10).toLocaleString("en") + '</b><span>sentences</span></div>' +
+      '<a class="total ok" href="#progress"><b>' + c.known + '</b><span>known</span></a>' +
+      '<a class="total dr" href="#drill"><b>' + c.drill + '</b><span>drill me</span></a>' +
+    '</div></section>' +
+    '<div class="sechead"><span class="label">Levels</span><span class="legendmarks"><span><i class="dot known"></i>tile tint = share of words known</span><span class="ktip"><i class="dot drill"></i>dot = has Drill me words</span></span></div>' +
+    '<div class="levels">' + LEVELS.map(lv => {
+      const lc = countMarks(lv.words);
+      return '<article class="lvp" data-lv="' + lv.name + '">' +
+        '<a class="lvb nav" href="#' + lv.slug + '"><span class="nm">' + lv.name + '</span>' +
+        '<span class="mt1"><b>' + lv.count + '</b> kanji · <b>' + lv.nwords + '</b> words<br>' + lv.chunks.length + ' ' + (lv.chunks.length === 1 ? 'range' : 'ranges') + ' of 20<br><b>' + lc.known + '</b> known' + (lc.drill ? ' · <b>' + lc.drill + '</b> drill me' : '') +
+          '<span class="bar" aria-hidden="true"><i style="width:' + (lv.nwords ? (lc.known / lv.nwords * 100).toFixed(1) : 0) + '%"></i></span></span>' +
+        '<span class="op">Open ' + lv.name + ' <span aria-hidden="true">→</span></span></a>' +
+        '<div><div class="mosaic">' + lv.kis.map(tileHtml).join("") + '</div>' +
+        '<div class="chips">' + lv.chunks.map(ch => '<a class="chip" href="#' + ch.key + '">' + rng(ch) + '</a>').join("") + '</div></div>' +
+      '</article>';
+    }).join("") + '</div>' +
+    '<p class="homekeys"><span><kbd>/</kbd> search kanji, kana, romaji or English</span><span><kbd>j</kbd><kbd>k</kbd> move</span><span><kbd>d</kbd> drill me</span><span><kbd>c</kbd> colour</span><span><kbd>?</kbd> every shortcut</span></p>' +
+    '</div>';
+  restoreSel("home");
+}
+
+/* ---------- level ---------- */
+function renderLevel(lv) {
+  app.innerHTML = '<div class="wrap narrow">' +
+    '<div class="pagehead"><div><h1>' + lv.name + '<small>JLPT</small></h1>' +
+    '<p class="stats"><span><b>' + lv.count + '</b> kanji</span><span><b>' + lv.nwords + '</b> words</span><span><b>' + lv.chunks.length + '</b> ' + (lv.chunks.length === 1 ? 'range' : 'ranges') + ' of 20</span></p></div>' +
+    '<a class="btn" href="#">← All levels <kbd>esc</kbd></a></div>' +
+    '<div class="rows">' + lv.chunks.map(c => {
+      const m = countMarks(c.words);
+      return '<a class="rowlink rgrow nav" href="#' + c.key + '">' +
+      '<span class="rgnum">' + rng(c) + '<small>' + c.kis.length + ' kanji</small></span>' +
+      '<span class="rgks" lang="ja">' + esc(c.kis.map(ki => KANJI[ki].k).join("")) + '</span>' +
+      '<span class="rgwc">' + c.nwords + ' words<br><b>' + m.known + '</b> known' + (m.drill ? ' · ' + m.drill + ' drill' : '') + '</span>' +
+      '<span class="go">→</span></a>';
+    }).join("") + '</div></div>';
+  restoreSel(lv.slug);
+}
+
+/* ---------- range of twenty ---------- */
+const MODES = ["english", "kanji", "reading", "all"];
+const MODE_LABEL = { english: "English", kanji: "Kanji", reading: "+ Reading", all: "All" };
+const HINTS = {
+  english: "Only the English is shown. Tap a row (or space) to see the kanji and its words.",
+  kanji: "Readings and English are hidden. Tap a row to check it, then a word to open its sentences.",
+  reading: "English is hidden. Tap a row to check it, then a word to open its sentences.",
+  all: ""
+};
+function rowHtml(ki) {
+  const x = KANJI[ki];
+  const read =
+    (x.on ? '<span class="on"><span class="lbl">ON</span>' + esc(x.on) + '</span>' : '') +
+    (x.kun ? '<span class="kun"><span class="lbl">KUN</span>' + esc(x.kun) + '</span>' : '');
+  return '<li class="krow nav" tabindex="0" data-k="' + ki + '" id="k' + ki + '">' +
+    '<div class="kcol"><span class="kn">' + pad(x.num, 3) + '</span><span class="kc" lang="ja">' + esc(x.k) + '</span></div>' +
+    '<div class="kbody"><div class="khead">' +
+      '<span class="mean">' + esc(x.mean) + '</span>' +
+      '<span class="read" lang="ja">' + read + '</span>' +
+      '<span class="acts"><span class="kprog" data-kp="' + ki + '"></span>' +
+      '<button type="button" class="mini" data-recall="k' + ki + '">recall</button>' +
+      '<a class="mini ext" href="https://kanjikana.com/en/kanji/' + encodeURIComponent(x.k) + '" target="_blank" rel="noopener" aria-label="Open this kanji on kanjikana">kanjikana ↗</a></span>' +
+    '</div><div class="words">' + x.items.map(w =>
+      '<div class="wrow" data-mw="' + w.wi + '"><button type="button" class="wd" data-w="' + w.wi + '"><span class="dot" aria-hidden="true"></span><span class="w" lang="ja">' + toRuby(w.jp) + '</span>' +
+      '<span class="g">' + esc(w.gloss) + '</span>' + tagHtml(w.tag) + '<span class="go" aria-hidden="true">›</span></button>' + mkHtml(w.wi) + '</div>').join("") +
+    '</div></div></li>';
+}
+function paintRangeSub() {
+  const el = $("rsub");
+  if (!el || R.type !== "set") return;
+  const m = countMarks(R.chunk.words);
+  el.innerHTML = R.chunk.kis.length + ' kanji · ' + R.chunk.nwords + ' words<br><b>' + m.known + '</b> known · <i>' + m.drill + '</i> drill me';
+  const top = $("rtop");
+  if (top) top.textContent = plural(R.chunk.nwords, "word") + " · " + m.known + " known · " + m.drill + " drill me";
+}
+function renderSet(r) {
+  const c = r.chunk, lv = r.lv;
+  const mode = document.body.dataset.mode;
+  const i = lv.chunks.indexOf(c), prev = lv.chunks[i - 1], next = lv.chunks[i + 1];
+  const kis = order[c.key] || c.kis;
+  const toc = '<aside class="toc" aria-label="Kanji in this range"><h2>' + lv.name + ' ' + rng(c) + '</h2>' +
+    '<p class="sub" id="rsub"></p>' +
+    '<ul>' + c.kis.map(ki => '<li><a href="' + kanjiHref(ki) + '" data-toc="' + ki + '"><span class="mono">' + pad(KANJI[ki].num, 3) + '</span><span lang="ja">' + esc(KANJI[ki].k) + '</span><span class="tm">' + esc(KANJI[ki].mean) + '</span><span class="tk" data-ck="' + ki + '"></span></a></li>').join("") + '</ul>' +
+    '<button type="button" class="btn tocdrill" data-drill-range>Drill this range <kbd>D</kbd></button>' +
+    '</aside>';
+  const link = (cc, text) => '<a class="btn" href="#' + (cc ? cc.key : lv.slug) + '">' + text + '</a>';
+  app.innerHTML = '<div class="wrap"><div class="setlayout">' + toc + '<div class="setmain">' +
+    '<div class="toolbar">' +
+      '<div class="seg" role="group" aria-label="What each row shows">' + MODES.map((m, j) =>
+        '<button type="button" data-mode="' + m + '" aria-pressed="' + (m === mode) + '">' + MODE_LABEL[m] + '<kbd>' + (j + 1) + '</kbd></button>').join("") + '</div>' +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="btn" data-drill-range aria-label="Drill this range"><span aria-hidden="true">◎</span><span class="lbl"> Drill range</span><kbd>D</kbd></button>' +
+      '<button type="button" class="btn" id="shuffle" aria-label="Shuffle">⇄<span class="lbl"> Shuffle</span><kbd>s</kbd></button>' +
+    '</div>' +
+    '<div class="rangebar"><h1><span>' + lv.name + ' ' + rng(c) + '</span><span class="sub" id="rtop"></span></h1>' +
+      '<span class="legendmarks"><span><kbd>y</kbd> ' + MK.known + ' known</span><span><kbd>n</kbd> ' + MK.drill + ' drill me</span></span></div>' +
+    '<p class="hint" id="hint">' + esc(HINTS[mode]) + '</p>' +
+    '<p class="hint" id="order-note"' + (order[c.key] ? '' : ' hidden') + '>Shuffled. <button type="button" class="linkish" id="unshuffle">Back to original order</button></p>' +
+    '<main id="main"><ol class="klist">' + kis.map(rowHtml).join("") + '</ol></main>' +
+    '<nav class="pager" aria-label="Other ranges">' +
+      (prev ? link(prev, '← ' + rng(prev) + ' <kbd>[</kbd>') : link(null, '← ' + lv.name + ' <kbd>esc</kbd>')) +
+      (next ? link(next, rng(next) + ' → <kbd>]</kbd>') : link(null, lv.name + ' ranges')) +
+    '</nav></div></div></div>';
+
+  app.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  app.querySelectorAll("[data-drill-range]").forEach(b => b.addEventListener("click", () => drillRange(c)));
+  $("shuffle").addEventListener("click", shuffleSet);
+  $("unshuffle").addEventListener("click", resetOrder);
+  $("main").addEventListener("click", onSetClick);
+  app.querySelector(".toc").addEventListener("click", e => {
+    const a = e.target.closest("[data-toc]");
+    if (a) { e.preventDefault(); selectRow($("k" + a.dataset.toc), true); }
+  });
+  const target = r.ki != null ? $("k" + r.ki) : lastSel[c.key] != null ? $("k" + lastSel[c.key]) : null;
+  if (target) selectRow(target, true, r.ki != null ? "center" : "nearest");
+  else window.scrollTo(0, 0);
+}
+function syncToc() {
+  if (R.type !== "set") return;
+  const li = document.activeElement && document.activeElement.closest && document.activeElement.closest(".krow");
+  app.querySelectorAll(".krow.sel").forEach(x => { if (x !== li) x.classList.remove("sel"); });
+  app.querySelectorAll(".toc a.on").forEach(x => x.classList.remove("on"));
+  if (!li) return;
+  li.classList.add("sel");
+  lastSel[R.chunk.key] = Number(li.dataset.k);
+  const t = app.querySelector('[data-toc="' + li.dataset.k + '"]');
+  if (t) t.classList.add("on");
+}
+function selectRow(el, scroll, block) {
+  if (!el) return;
+  el.focus({ preventScroll: true });
+  if (scroll) el.scrollIntoView({ block: block || "nearest" });
+  syncToc();
+}
+function onSetClick(e) {
+  if (e.target.closest("a")) return;
+  const rb = e.target.closest("[data-recall]");
+  if (rb) { go("#r/" + rb.dataset.recall); return; }
+  const li = e.target.closest(".krow");
+  const wd = e.target.closest(".wd");
+  if (wd) {
+    // In a hidden mode the first tap checks the row; a word opens once the row is showing.
+    if (document.body.dataset.mode !== "all" && li && !li.classList.contains("reveal")) { li.classList.add("reveal"); return; }
+    openWord(Number(wd.dataset.w), li ? Number(li.dataset.k) : null);
+    return;
+  }
+  if (li && !e.target.closest(".mks")) toggleRow(li);
+}
+function openWord(wi, ki) {
+  if (ki != null && R.type === "set") lastSel[R.chunk.key] = ki;
+  go("#w/" + wi + (ki != null ? "/k" + ki : ""));
+}
+function toggleRow(li) {
+  if (document.body.dataset.mode === "all") return;
+  li.classList.toggle("reveal");
+}
+function setMode(mode) {
+  document.body.dataset.mode = mode;
+  store.set("genki-kanji-mode", mode);
+  if (R.type !== "set") return;
+  app.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  $("hint").textContent = HINTS[mode];
+  app.querySelectorAll(".krow.reveal").forEach(li => li.classList.remove("reveal"));
+  paintStatus();
+}
+function shuffleSet() {
+  if (R.type !== "set") return;
+  order[R.chunk.key] = shuffled(R.chunk.kis);
+  reorder();
+}
+function resetOrder() {
+  delete order[R.chunk.key];
+  reorder();
+}
+function reorder() {
+  const o = order[R.chunk.key];
+  const ol = app.querySelector("ol.klist");
+  (o || R.chunk.kis).forEach(ki => ol.appendChild($("k" + ki)));
+  $("order-note").hidden = !o;
+  selectRow(app.querySelector(".krow"), true, "center");
+}
+const savedMode = store.get("genki-kanji-mode");
+document.body.dataset.mode = MODES.includes(savedMode) ? savedMode : "all";
+
+/* ---------- selection memory for list pages ---------- */
+function restoreSel(key) {
+  const items = navItems();
+  const i = lastSel[key];
+  if (i != null && items[i]) { items[i].focus({ preventScroll: true }); items[i].scrollIntoView({ block: "nearest" }); }
+  else window.scrollTo(0, 0);
+}
+app.addEventListener("focusin", syncToc);
+app.addEventListener("focusin", e => {
+  if (R.type !== "home" && R.type !== "level") return;
+  const items = navItems();
+  const i = items.indexOf(e.target);
+  if (i >= 0) lastSel[R.type === "home" ? "home" : R.lv.slug] = i;
+});
+
 /* ---------- platform features: the Claude voice ---------- */
-// Each resolves to the feature, or null where this view cannot offer it.
 function cap(name) {
   try {
     if (window.claude && typeof window.claude.use === "function") {
@@ -1272,55 +2169,23 @@ function cap(name) {
 }
 const timeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(undefined), ms))]);
 
-/* ---------- the full-screen view (word page or recall page) ---------- */
-const view = document.getElementById("view");
-const vbody = document.getElementById("vbody");
-const vcrumb = document.getElementById("vcrumb");
-const backBtn = document.getElementById("back");
-let viewToken = 0;      // changes whenever the view's content changes
-let opener = null;      // what to give focus back to
-
-function openView(crumb, from) {
-  viewToken++;
-  stopSpeech();
-  if (view.hidden) opener = from || null;
-  vcrumb.textContent = crumb;
-  view.hidden = false;
-  document.body.classList.add("locked");
-  view.scrollTop = 0;
-  return viewToken;
-}
-function closeView() {
-  if (view.hidden) return;
-  viewToken++;
-  stopSpeech();
-  view.hidden = true;
-  vbody.innerHTML = "";
-  document.body.classList.remove("locked");
-  if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
-  opener = null;
-}
-backBtn.addEventListener("click", closeView);
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !view.hidden) { e.preventDefault(); closeView(); }
-});
-
 /* ---------- audio: recordings where they exist, the Claude voice otherwise ---------- */
+let viewToken = 0;
 const BATCH = 50;       // words per data file and per audio folder, in the order of WORDLIST
-const RATES = [0.7, 0.85, 1, 1.2];
+const RATES = [0.5, 0.75, 1, 1.25];
 let rate = Number(store.get("genki-kanji-rate"));
 if (!RATES.includes(rate)) rate = 1;
 let tts = null, ttsHooked = false, ttsChecked = false;
-let recorded = null, recordedChecked = false;   // word numbers that have recordings
+let recorded = null, recordedChecked = false;
 let recordedPromise = null;
-let useFiles = false;   // the word on screen has recordings
+let useFiles = false;
 let playing = null;     // null, "all", "head" or a sentence number
-let playingLine = -1;   // the sentence being read during "all"
-let queue = [];         // sentences still to play during "all" (recordings)
-let current = null;     // {word, items}
+let playingLine = -1;
+let queue = [];
+let current = null;     // {word, items, clip: [recording number for each item]}
 const player = new Audio();
-const pad = (n, w) => String(n).padStart(w, "0");
 const clipUrl = (w, n) => "audio/" + pad(Math.floor(w.i / BATCH), 2) + "/" + pad(w.i, 4) + "-" + pad(n, 2) + ".mp3";
+const wpage = () => app.querySelector(".wpage, .dpage");
 
 function loadRecorded() {
   if (!recordedPromise) {
@@ -1333,31 +2198,35 @@ function loadRecorded() {
   return recordedPromise;
 }
 function audioNote(text) {
-  const el = document.getElementById("anote");
+  const el = $("anote");
   if (el) el.textContent = text;
 }
 function paintAudio() {
-  view.querySelectorAll(".play").forEach(b => {
+  const v = wpage();
+  if (!v) return;
+  v.querySelectorAll(".play").forEach(b => {
     const key = b.dataset.play;
     const on = playing !== null && (String(playing) === key || (playing === "all" && String(playingLine) === key));
     b.setAttribute("aria-pressed", String(on));
     b.textContent = on ? "■" : "▶";
   });
-  view.querySelectorAll("ol.slist > li").forEach((li, i) => {
+  v.querySelectorAll("ol.slist > li").forEach((li, i) => {
     li.classList.toggle("now", playing === "all" ? playingLine === i : playing === i);
   });
-  const all = document.getElementById("playall");
+  const all = $("playall");
   if (all) {
-    all.textContent = playing === "all" ? "■ Stop" : "▶ Play all";
+    all.innerHTML = (playing === "all" ? "■ Stop" : "▶ Play all") + '<kbd>a</kbd>';
     all.setAttribute("aria-pressed", String(playing === "all"));
   }
 }
 function refreshAudio() {
+  const v = wpage();
+  if (!v) return;
   useFiles = !!(recorded && current && recorded.has(current.word.i));
   const any = useFiles || !!tts;
-  view.classList.toggle("has-tts", any);
-  view.classList.toggle("no-voice", !tts);
-  if (!any && recordedChecked && ttsChecked && current) audioNote("There is no audio for this word here yet.");
+  v.classList.toggle("has-tts", any);
+  v.classList.toggle("no-voice", !tts);
+  if (!any && recordedChecked && ttsChecked && current && v.classList.contains("wpage")) audioNote("There is no audio for this word here yet.");
   paintAudio();
 }
 async function readyTts() {
@@ -1369,7 +2238,7 @@ async function readyTts() {
     try {
       t.onState(e => {
         if (e.state !== "idle" || e.reason === "replaced") return;
-        if (useFiles && playing !== "head") return;        // a recording is playing, not the voice
+        if (useFiles && playing !== "head") return;
         playing = null; playingLine = -1; paintAudio();
         if (e.reason === "not_granted" || e.reason === "unavailable") voiceOff();
       });
@@ -1402,7 +2271,6 @@ function stopSpeech() {
   player.pause();
   if (tts) { try { Promise.resolve(tts.stop()).catch(() => {}); } catch (e) {} }
 }
-// The Claude voice: used for the word itself, and for sentences where there is no recording.
 function speak(key, what) {
   if (!tts) return;
   audioNote("");
@@ -1413,9 +2281,9 @@ function speak(key, what) {
     Promise.resolve(tts.speak(what, { rate, language: "ja" })).catch(speechFailed);
   } catch (e) { speechFailed(e); }
 }
-// Recordings: audio/BB/WWWW-NN.mp3, one clip per sentence.
 function playClip(i) {
-  player.src = clipUrl(current.word, i + 1);
+  const n = current.clip ? current.clip[i] : i + 1;
+  player.src = clipUrl(current.word, n);
   player.playbackRate = rate;
   const p = player.play();
   if (p && p.catch) p.catch(() => {});
@@ -1451,9 +2319,18 @@ function playAll() {
   if (!same) { playing = "all"; queue = current.items.map((_, i) => i); playNext(); }
   else paintAudio();
 }
+function nextSpeed() {
+  rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
+  const b = $("speed");
+  if (b) b.querySelector(".mono").textContent = rate + "×";
+  store.set("genki-kanji-rate", String(rate));
+  player.playbackRate = rate;
+  if (tts && tts.setRate) { try { Promise.resolve(tts.setRate(rate)).catch(() => {}); } catch (err) {} }
+}
+const speedBtn = () => '<button type="button" class="btn audio" id="speed" aria-label="Change audio speed">Speed <span class="mono">' + rate + '×</span><kbd>x</kbd></button>';
 
-/* ---------- word page ---------- */
-// The sentences: s/00.json, s/01.json ... each {word id: [[Japanese, English, grammar note], ...]}.
+/* ---------- sentences ---------- */
+// s/00.json, s/01.json ... each {word id: [[Japanese, English, grammar note], ...]}.
 const batches = new Map();
 function loadBatch(b) {
   if (!batches.has(b)) {
@@ -1464,97 +2341,100 @@ function loadBatch(b) {
   }
   return batches.get(b);
 }
+const batchOf = w => Math.floor(w.i / BATCH);
 async function loadChecked(w) {
-  const data = await timeout(loadBatch(Math.floor(w.i / BATCH)), 12000);
+  const data = await timeout(loadBatch(batchOf(w)), 12000);
   const rows = data && data[w.id];
   if (!Array.isArray(rows) || !rows.length) return null;
   return rows.map(r => ({ jp: String(r[0]), en: String(r[1]), gr: String(r[2] || "") }));
 }
+
+/* ---------- word page ---------- */
+function sideKanjiFor(r) {
+  if (r.ki != null && KANJI[r.ki].words.includes(r.wi)) return r.ki;
+  const f = KANJI.findIndex(x => x.words.includes(r.wi));
+  return f >= 0 ? f : null;
+}
 function paintSentences(items) {
-  const ol = document.getElementById("slist");
+  const ol = $("slist");
   if (!ol) return;
   ol.innerHTML = items.map((x, i) =>
     '<li data-i="' + i + '">' +
+    '<span class="sn">' + pad(i + 1, 2) + '</span>' +
     '<button type="button" class="play audio" data-play="' + i + '" aria-label="Play sentence ' + (i + 1) + '" aria-pressed="false">▶</button>' +
-    '<button type="button" class="sbtn" aria-label="Show or hide the English and grammar note">' +
-      '<span class="sjp" lang="ja"><span class="sn">' + (i + 1) + '</span>' + toRuby(x.jp) + '</span>' +
+    '<button type="button" class="sbtn nav" aria-label="Sentence ' + (i + 1) + ': show or hide the English and grammar note">' +
+      '<span class="sjp" lang="ja">' + toRuby(x.jp) + '</span>' +
       '<span class="sen">' + esc(x.en) + '</span>' +
-      (x.gr ? '<span class="sgr"><b>Grammar</b> ' + esc(x.gr) + '</span>' : '') +
-    '</button></li>').join("");
+      (x.gr ? '<span class="sgr"><b>grammar</b>' + esc(x.gr) + '</span>' : '') +
+    '</button>' +
+    '</li>').join("");
   paintAudio();
 }
-
-let sideKanji = null;   // the kanji whose words the word page lists on its left
-function sideHtml(wi) {
-  const k = KANJI[sideKanji];
-  const g = GROUPS[k.group];
-  const others = KANJI.filter(x => x.group === k.group);
+function sideHtml(wi, ki) {
+  const k = KANJI[ki];
+  const c = chunkOfKanji(ki);
   return '<aside class="wside" aria-label="Other words for this kanji">' +
-    '<div class="wsk"><span class="wsbig" lang="ja">' + esc(k.k) + '</span><span class="wsmean">' + esc(k.mean) + '</span></div>' +
-    '<ul class="wswords">' + k.words.map(j =>
-      '<li><button type="button" data-side-w="' + j + '"' + (j === wi ? ' aria-current="true"' : '') + '>' +
-      '<span lang="ja">' + esc(WORDLIST[j].plain) + '</span><small>' + esc(WORDLIST[j].gloss) + '</small></button></li>').join("") +
+    '<a class="wsk" href="' + kanjiHref(ki) + '" title="Back to the list"><span class="wsbig" lang="ja">' + esc(k.k) + '</span>' +
+      '<span class="wsmean">' + esc(k.mean) + '</span><span class="wsmeta">' + k.level + ' · ' + pad(k.num, 3) + ' · ' + k.words.length + ' words</span>' +
+      '<span class="kprog" data-kp="' + ki + '"></span></a>' +
+    '<div class="label"><span>Words of ' + esc(k.k) + '</span><span class="ktip"><kbd>[</kbd> <kbd>]</kbd></span></div>' +
+    '<ul class="wswords">' + k.items.map(it =>
+      '<li><button type="button" data-side-w="' + it.wi + '" data-mw="' + it.wi + '"' + (it.wi === wi ? ' aria-current="true"' : '') + '>' +
+      '<span class="dot" aria-hidden="true"></span><span lang="ja">' + esc(plainOf(it.jp)) + '</span>' + (it.tag ? '<span class="tag ' + tagClass(it.tag) + '">' + esc(it.tag) + '</span>' : '<span></span>') +
+      '<small>' + esc(it.gloss) + '</small></button></li>').join("") +
     '</ul>' +
-    '<p class="wslabel">' + esc(g.name) + '</p>' +
-    '<div class="wskanji">' + others.map(x => {
-      const xi = KANJI.indexOf(x);
-      return '<button type="button" lang="ja" data-side-k="' + xi + '"' + (xi === sideKanji ? ' aria-current="true"' : '') +
-        ' aria-label="' + esc(x.k + ", " + x.mean) + '">' + esc(x.k) + '</button>';
-    }).join("") + '</div>' +
+    '<div class="label"><span title="' + c.lv.name + ' ' + rng(c) + '">Other kanji in this range</span><span class="ktip"><kbd>,</kbd> <kbd>.</kbd></span></div>' +
+    '<div class="wskanji">' + c.kis.map(xi =>
+      '<button type="button" lang="ja" data-side-k="' + xi + '" data-kt="' + xi + '"' + (xi === ki ? ' aria-current="true"' : '') +
+      ' aria-label="' + esc(KANJI[xi].k + ", " + KANJI[xi].mean) + '" title="' + esc(KANJI[xi].mean) + '">' + esc(KANJI[xi].k) + '</button>').join("") + '</div>' +
   '</aside>';
 }
-
-async function openWord(wi, from, ki) {
-  const w = WORDLIST[wi];
-  if (ki != null) sideKanji = ki;
-  if (sideKanji == null || !KANJI[sideKanji].words.includes(wi)) {
-    const f = KANJI.findIndex(x => x.words.includes(wi));
-    sideKanji = f >= 0 ? f : null;
-  }
-  const token = openView("Example sentences", from);
-  current = null;
-  view.className = "view" + (store.get("genki-kanji-furi") === "off" ? " no-furi" : "") + (sideKanji != null ? " has-side" : "");
-  vbody.innerHTML = (sideKanji != null ? '<div class="wlayout">' + sideHtml(wi) + '<div class="wmain">' : '<div><div>') +
+function histText(wi) {
+  const h = histOf(wi);
+  if (!h || !attempts(h)) return "Not drilled yet";
+  return 'Drilled <b>' + attempts(h) + '×</b> · ' + h.got + ' right · ' + Math.round(h.got / attempts(h) * 100) + '% · streak ' + h.streak;
+}
+async function renderWord(r) {
+  const wi = r.wi, w = WORDLIST[wi];
+  const ki = sideKanjiFor(r);
+  const token = viewToken;
+  const furiOff = store.get("genki-kanji-furi") === "off";
+  app.innerHTML = '<div class="wrap"><div class="wpage' + (furiOff ? " no-furi" : "") + '">' +
+    (ki != null ? '<div class="wlayout">' + sideHtml(wi, ki) : '<div>') + '<div class="wmain">' +
     '<div class="vhead">' +
-      '<button type="button" class="play audio voice" data-play="head" aria-label="Play the word" aria-pressed="false" style="margin-top:1.35rem">▶</button>' +
-      '<div><p class="vword" lang="ja">' + toRuby(w.jp) + '</p>' +
+      '<div style="flex:1;min-width:0"><p class="vword" lang="ja">' + toRuby(w.jp) + '</p>' +
       '<p class="vgloss">' + esc(w.gloss) + '</p>' +
-      '<p class="vsub">Kanji: <span lang="ja">' + esc(w.kanji.join(" ")) + '</span></p></div>' +
+      '<p class="vsub">' + tagHtml(w.tag) + '<span>kanji</span>' + w.kanji.map(c => KANJI_AT.has(c) ? '<a href="' + kanjiHref(KANJI_AT.get(c)) + '" lang="ja" title="' + esc(KANJI[KANJI_AT.get(c)].mean) + '">' + esc(c) + '</a>' : '<span lang="ja">' + esc(c) + '</span>').join("") +
+      '<span>w' + pad(wi, 4) + '</span></p></div>' +
+      '<button type="button" class="play audio voice" data-play="head" aria-label="Play the word" aria-pressed="false">▶</button>' +
+    '</div>' +
+    '<div class="vmarks" data-mw="' + wi + '">' +
+      '<button type="button" class="btn mbtn known" data-mark-set="known" data-wi="' + wi + '" aria-pressed="false"><span class="gl">' + MK.known + '</span> Known<kbd>y</kbd></button>' +
+      '<button type="button" class="btn mbtn drill" data-mark-set="drill" data-wi="' + wi + '" aria-pressed="false"><span class="gl">' + MK.drill + '</span> Drill me<kbd>n</kbd></button>' +
+      '<span class="hist" id="whist">' + histText(wi) + '</span>' +
     '</div>' +
     '<div class="vtools">' +
-      '<button type="button" class="pill" id="furi" aria-pressed="' + (!view.classList.contains("no-furi")) + '">Furigana</button>' +
-      '<button type="button" class="pill" id="allen" aria-pressed="false">English + grammar</button>' +
-      '<button type="button" class="pill audio" id="playall" aria-pressed="false" disabled>▶ Play all</button>' +
-      '<button type="button" class="pill audio" id="speed" aria-label="Change audio speed">Speed ' + rate + '×</button>' +
+      '<button type="button" class="btn" id="furi" aria-pressed="' + !furiOff + '">Furigana<kbd>f</kbd></button>' +
+      '<button type="button" class="btn" id="allen" aria-pressed="false">English + grammar<kbd>e</kbd></button>' +
+      '<button type="button" class="btn audio" id="playall" aria-pressed="false" disabled>▶ Play all<kbd>a</kbd></button>' +
+      speedBtn() +
     '</div>' +
     '<p class="note" id="anote"></p>' +
     '<p class="status" id="sstatus" aria-live="polite"></p>' +
     '<ol class="slist" id="slist"></ol>' +
-    '<p class="note">Tap a sentence to see its English and a short grammar note.</p>' +
-    '<div class="vend"></div></div></div>';
+    '<p class="note">Tap a sentence (or <span class="mono">↵</span>) to see its English and a short grammar note.</p>' +
+    '</div></div></div></div>';
 
-  document.getElementById("furi").addEventListener("click", e => {
-    const off = view.classList.toggle("no-furi");
-    e.currentTarget.setAttribute("aria-pressed", String(!off));
-    store.set("genki-kanji-furi", off ? "off" : "on");
-  });
-  document.getElementById("allen").addEventListener("click", e => {
-    const on = view.classList.toggle("show-en");
-    e.currentTarget.setAttribute("aria-pressed", String(on));
-  });
-  document.getElementById("speed").addEventListener("click", e => {
-    rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
-    e.currentTarget.textContent = "Speed " + rate + "×";
-    store.set("genki-kanji-rate", String(rate));
-    player.playbackRate = rate;
-    if (tts && tts.setRate) { try { Promise.resolve(tts.setRate(rate)).catch(() => {}); } catch (err) {} }
-  });
-  document.getElementById("playall").addEventListener("click", playAll);
-  vbody.onclick = e => {
+  const v = wpage();
+  $("furi").addEventListener("click", toggleFuri);
+  $("allen").addEventListener("click", toggleAllEn);
+  $("speed").addEventListener("click", nextSpeed);
+  $("playall").addEventListener("click", playAll);
+  v.addEventListener("click", e => {
     const sw = e.target.closest("[data-side-w]");
-    if (sw) { openWord(Number(sw.dataset.sideW)); return; }
+    if (sw) { go("#w/" + sw.dataset.sideW + "/k" + ki, true); return; }
     const sk = e.target.closest("[data-side-k]");
-    if (sk) { const k = Number(sk.dataset.sideK); openWord(KANJI[k].words[0], null, k); return; }
+    if (sk) { const k = Number(sk.dataset.sideK); go("#w/" + KANJI[k].words[0] + "/k" + k, true); return; }
     const p = e.target.closest(".play");
     if (p) {
       if (p.dataset.play === "head") speak("head", w.kana.replace(/〜/g, "").replace(/／/g, "、"));
@@ -1563,32 +2443,47 @@ async function openWord(wi, from, ki) {
     }
     const sb = e.target.closest(".sbtn");
     if (sb) sb.parentElement.classList.toggle("open");
-  };
-  backBtn.focus({ preventScroll: true });
+  });
+  window.scrollTo(0, 0);
+  // Keep the current word visible in the side list.
+  const cur = v.querySelector('.wswords [aria-current="true"]');
+  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  window.scrollTo(0, 0);
 
   readyTts().then(() => { if (token === viewToken) refreshAudio(); });
   loadRecorded().then(() => { if (token === viewToken) refreshAudio(); });
 
-  const status = document.getElementById("sstatus");
+  const status = $("sstatus");
   status.textContent = "Loading…";
   const items = await loadChecked(w);
   if (token !== viewToken) return;
   if (!items) {
     status.textContent = "The sentences didn't load. ";
     const b = document.createElement("button");
-    b.type = "button"; b.className = "pill"; b.textContent = "Try again";
-    b.addEventListener("click", () => openWord(wi));
+    b.type = "button"; b.className = "btn"; b.textContent = "Try again";
+    b.addEventListener("click", () => render());
     status.appendChild(b);
     return;
   }
   current = { word: w, items };
   status.textContent = "";
   paintSentences(items);
-  document.getElementById("playall").disabled = false;
+  $("playall").disabled = false;
   refreshAudio();
 }
+function toggleFuri() {
+  const v = wpage(); if (!v) return;
+  const off = v.classList.toggle("no-furi");
+  $("furi").setAttribute("aria-pressed", String(!off));
+  store.set("genki-kanji-furi", off ? "off" : "on");
+}
+function toggleAllEn() {
+  const v = wpage(); if (!v) return;
+  const on = v.classList.toggle("show-en");
+  $("allen").setAttribute("aria-pressed", String(on));
+}
 
-/* ---------- recall page ---------- */
+/* ---------- recall page (one kanji's words) ---------- */
 // Each word comes up several times in each of three rounds: kanji, hiragana, English.
 function drillOrder(words, reps) {
   const out = [];
@@ -1602,85 +2497,732 @@ function drillOrder(words, reps) {
   }
   return out;
 }
-function mixIn(order, extras) {
-  const out = order.slice();
+function mixIn(o, extras) {
+  const out = o.slice();
   shuffled(extras).forEach(x => out.splice(Math.floor(Math.random() * (out.length + 1)), 0, x));
   return out;
 }
-function openRecall(key, from) {
-  let title, sub, targets, extras = [], reps;
-  if (key[0] === "k") {
-    const entry = KANJI[Number(key.slice(1))];
-    const g = GROUPS[entry.group];
-    targets = entry.words.slice();
-    reps = targets.length <= 8 ? 5 : targets.length <= 16 ? 3 : 2;
-    title = entry.k;
-    sub = entry.mean + " · " + entry.level + " " + entry.num;
-    if (targets.length < 3) {
-      const seen = new Set(targets);
-      KANJI.filter(x => x.group === entry.group).forEach(x => x.words.forEach(wi => {
-        if (!seen.has(wi)) { seen.add(wi); extras.push(wi); }
-      }));
-      sub += ". Only " + targets.length + (targets.length === 1 ? " word" : " words") +
-        " here, so a few words from the rest of " + g.name + " are mixed in.";
-    }
-  } else {
-    const gi = Number(key.slice(1));
-    const g = GROUPS[gi];
-    const seen = new Set();
-    targets = [];
-    KANJI.filter(x => x.group === gi).forEach(x => x.words.forEach(wi => {
-      if (!seen.has(wi)) { seen.add(wi); targets.push(wi); }
+let redraw = null;
+function renderRecall(key) {
+  const ki = Number(key.slice(1));
+  const entry = KANJI[ki];
+  const c = chunkOfKanji(ki);
+  const targets = entry.words.slice(), extras = [];
+  const reps = targets.length <= 8 ? 5 : targets.length <= 16 ? 3 : 2;
+  const title = '<h1 class="rtitle" lang="ja">' + esc(entry.k) + '</h1>';
+  let sub = esc(entry.mean) + " · " + entry.level + " " + pad(entry.num, 3) + " · " + plural(targets.length, "word");
+  if (targets.length < 3) {
+    const seen = new Set(targets);
+    c.kis.forEach(xi => KANJI[xi].words.forEach(wi => {
+      if (!seen.has(wi)) { seen.add(wi); extras.push(wi); }
     }));
-    reps = targets.length <= 40 ? 3 : 2;
-    title = g.name;
-    sub = g.rows.map(r => r.split("|")[0]).join(" ") + " · " + targets.length + " words";
+    sub += ". Only " + plural(targets.length, "word") + " here, so a few words from the rest of " + entry.level + " " + rng(c) + " are mixed in.";
   }
-  openView("Recall", from);
-  view.className = "view";
-
   const ROUNDS = [
-    { name: "1. Kanji", help: "Say the reading and the meaning, then tap to check.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.plain) + '</span>' },
-    { name: "2. Hiragana", help: "Read it on sight and say the meaning.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.kana) + '</span>' },
-    { name: "3. English", help: "Say the Japanese word.", cls: " wide", q: w => '<span class="q en">' + esc(w.gloss) + '</span>' }
+    { name: "Kanji", help: "Say the reading and the meaning, then tap to check.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.plain) + '</span>' },
+    { name: "Hiragana", help: "Read it on sight and say the meaning.", cls: "", q: w => '<span class="q" lang="ja">' + esc(w.kana) + '</span>' },
+    { name: "English", help: "Say the Japanese word.", cls: " wide", q: w => '<span class="q en">' + esc(w.gloss) + '</span>' }
   ];
   function draw() {
     const each = reps + (reps === 1 ? " time" : " times");
-    let html =
-      '<div class="vhead"><div><p class="vword" lang="ja" style="line-height:1.4">' + esc(title) + '</p>' +
-      '<p class="vsub">' + esc(sub) + '</p></div></div>' +
-      '<div class="vtools">' +
-        '<button type="button" class="pill" id="again">New round</button>' +
-        '<button type="button" class="pill" id="showall" aria-pressed="false">Show answers</button>' +
-      '</div>' +
-      '<p class="note">Every word comes up ' + each + ' in each part, in a new random order every round.</p>';
-    ROUNDS.forEach(r => {
-      const order = mixIn(drillOrder(targets, reps), shuffled(extras).slice(0, 5));
-      html += '<h3>' + r.name + '</h3><p class="rhelp">' + r.help + '</p><div class="cells' + r.cls + '">' +
-        order.map(wi => {
+    let html = '<div class="wrap narrow" style="max-width:980px"><div class="rhead"><div style="flex:1 1 320px;min-width:0">' +
+      '<span class="label">Recall</span>' + title + '<p class="rsub">' + sub + '</p></div>' +
+      '<div class="vtools" style="padding:0">' +
+        '<button type="button" class="btn primary" id="again">New round<kbd>n</kbd></button>' +
+        '<button type="button" class="btn" id="showall" aria-pressed="false">Show answers<kbd>a</kbd></button>' +
+      '</div></div>' +
+      '<p class="note">Every word comes up ' + each + ' in each part, in a new random order every round. To track what you get right, use Drill me instead.</p>';
+    let n = 0;
+    ROUNDS.forEach((r, ri) => {
+      const o = mixIn(drillOrder(targets, reps), shuffled(extras).slice(0, 5));
+      html += '<section class="round"><h3><span>' + (ri + 1) + '. ' + r.name + '</span><span class="mono">' + o.length + ' cards</span></h3><p class="rhelp">' + r.help + '</p><div class="cells' + r.cls + '">' +
+        o.map(wi => {
           const w = WORDLIST[wi];
-          return '<button type="button" class="cell">' + r.q(w) +
+          n++;
+          return '<button type="button" class="cell nav"><span class="ci">' + pad(n, 2) + '</span>' + r.q(w) +
             '<span class="a"><span class="aj" lang="ja">' + toRuby(w.jp) + '</span>' + esc(w.gloss) + '</span></button>';
-        }).join("") + '</div>';
+        }).join("") + '</div></section>';
     });
-    vbody.innerHTML = html + '<div class="vend"></div>';
-    document.getElementById("again").addEventListener("click", () => { draw(); view.scrollTop = 0; });
-    document.getElementById("showall").addEventListener("click", e => {
-      const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
-      e.currentTarget.setAttribute("aria-pressed", String(on));
-      vbody.querySelectorAll(".cell").forEach(c => c.classList.toggle("on", on));
+    app.innerHTML = html + '</div>';
+    $("again").addEventListener("click", () => { draw(); window.scrollTo(0, 0); });
+    $("showall").addEventListener("click", showAnswers);
+    app.querySelector(".wrap").addEventListener("click", e => {
+      const cc = e.target.closest(".cell");
+      if (cc) cc.classList.toggle("on");
     });
   }
-  vbody.onclick = e => {
-    const c = e.target.closest(".cell");
-    if (c) c.classList.toggle("on");
-  };
+  redraw = () => { draw(); window.scrollTo(0, 0); };
   draw();
-  backBtn.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 }
+function showAnswers() {
+  const b = $("showall"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", String(on));
+  app.querySelectorAll(".cell").forEach(c => c.classList.toggle("on", on));
+}
+
+/* ---------- drill sessions ---------- */
+// S = {label, words, cards: [{wi, type, s, clip}], i, revealed, got, results: [{wi, got}], auto: Set, done, loading}
+const TYPES = ["word", "sent", "mean"];
+const TYPE_LABEL = { word: "Word → reading + meaning", sent: "Sentence → meaning", mean: "Meaning → word" };
+const TYPE_ASK = { word: "Say the reading and the meaning, then reveal.", sent: "Read it and say what it means, then reveal.", mean: "Say the Japanese word, then reveal." };
+const LENGTHS = [10, 20, 40];
+let drillLen = Number(store.get("kanji-drill-len"));
+if (!LENGTHS.includes(drillLen)) drillLen = 20;
+let S = null;
+// Weaker words first when there are more words than cards; a little randomness keeps sessions varied.
+function pickWords(wis, n) {
+  const score = wi => { const h = histOf(wi); return (h ? h.missed * 2 - h.got - h.streak : 0) + Math.random() * 3; };
+  return wis.map(wi => [wi, score(wi)]).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]);
+}
+function buildCards(wis, len) {
+  wis = Array.from(new Set(wis));
+  if (wis.length > len) wis = pickWords(wis, len);
+  const per = Math.min(3, Math.ceil(len / wis.length));
+  const types = new Map(wis.map(wi => [wi, shuffled(TYPES).slice(0, per)]));
+  const out = [];
+  for (let r = 0; r < per; r++) {
+    const round = shuffled(wis);
+    if (out.length && round.length > 1 && round[0] === out[out.length - 1].wi) round.push(round.shift());
+    round.forEach(wi => out.push({ wi, type: types.get(wi)[r] }));
+  }
+  return out.slice(0, len);
+}
+async function startDrill(wis, label) {
+  stopSpeech();
+  if (!wis.length) { S = null; go("#drill"); return; }
+  const token = {};
+  S = { loading: true, token, label, words: Array.from(new Set(wis)) };
+  if (R.type === "drill") render(); else go("#drill");
+  const cards = buildCards(wis, drillLen);
+  // Preload every sentence file the session needs, so the cards flip instantly.
+  const need = Array.from(new Set(cards.filter(c => c.type === "sent").map(c => batchOf(WORDLIST[c.wi]))));
+  const loaded = await timeout(Promise.all(need.map(loadBatch)), 15000);
+  if (!S || S.token !== token) return;
+  cards.forEach(c => {
+    if (c.type !== "sent") return;
+    const w = WORDLIST[c.wi];
+    const data = loaded && loaded[need.indexOf(batchOf(w))];
+    const rows = data && data[w.id];
+    if (!Array.isArray(rows) || !rows.length) { c.type = "word"; return; }
+    const n = Math.floor(Math.random() * rows.length);
+    c.s = { jp: String(rows[n][0]), en: String(rows[n][1]), gr: String(rows[n][2] || "") };
+    c.clip = n + 1;
+  });
+  Object.assign(S, { loading: false, cards, i: 0, revealed: false, got: 0, results: [], auto: new Set(), done: false });
+  loadRecorded();
+  readyTts();
+  if (R.type === "drill") render();
+}
+function drillMarked() {
+  const wis = wordsMarked("drill");
+  if (!wis.length) { S = null; go("#drill"); return; }
+  startDrill(wis, "Drill me words");
+}
+function drillRange(c) { startDrill(c.words, c.lv.name + " " + rng(c)); }
+function drillMissed() { startDrill(mostMissed(60), "Most missed"); }
+// Header button / d: resume an unfinished session, otherwise start one from the Drill me words.
+function drillButton() {
+  if (S && (S.loading || (!S.done && S.cards))) { if (R.type !== "drill") go("#drill"); return; }
+  drillMarked();
+}
+$("drillbtn").addEventListener("click", drillButton);
+
+function highlight(sentPlain, w) {
+  const stem = w.plain.replace(/[〜～]/g, "");
+  let html = esc(sentPlain);
+  // Mark the word where it appears as written; conjugated verbs match on their kanji stem.
+  const tries = [stem, stem.replace(/[ぁ-ん]+$/, "")].filter(s => s && /[一-鿿]/.test(s));
+  for (const t of tries) {
+    const i = sentPlain.indexOf(t);
+    if (i >= 0) return esc(sentPlain.slice(0, i)) + '<mark>' + esc(t) + '</mark>' + esc(sentPlain.slice(i + t.length));
+  }
+  return html;
+}
+function renderDrill() {
+  window.scrollTo(0, 0);
+  if (!S) { renderDrillStart(); return; }
+  if (S.loading) {
+    app.innerHTML = '<div class="wrap"><div class="dpage"><div class="dtop"><span class="label">Drill</span><span>' + esc(S.label) + '</span></div>' +
+      '<div class="dcard"><div class="dq"><p class="ask">Getting ' + plural(S.words.length, "word") + ' ready…</p></div></div></div></div>';
+    return;
+  }
+  if (S.done) { renderDrillSummary(); return; }
+  const c = S.cards[S.i], w = WORDLIST[c.wi];
+  const prog = S.cards.map((x, j) => '<i class="' + (j < S.results.length ? (S.results[j].got ? "g" : "m") : j === S.i ? "c" : "") + '"></i>').join("");
+  let q = "";
+  if (c.type === "word") q = '<span class="big" lang="ja">' + esc(w.plain) + '</span>';
+  else if (c.type === "mean") q = '<span class="en">' + esc(w.gloss) + '</span>';
+  else q = '<span class="sent" lang="ja">' + highlight(plainOf(c.s.jp), w) + '</span>';
+  let ans = "";
+  if (S.revealed) {
+    const meta = '<div class="meta">' + tagHtml(w.tag) + '<span class="mks-wrap">' + mkHtml(c.wi) + '</span><span>' + histText(c.wi).replace(/<\/?b>/g, "") + '</span></div>';
+    if (c.type === "sent") {
+      ans = '<div class="dans"><div class="asent"><button type="button" class="play audio" data-play="0" aria-label="Play the sentence" aria-pressed="false">▶</button>' +
+        '<div><span class="sjp" lang="ja">' + toRuby(c.s.jp) + '</span><span class="sen">' + esc(c.s.en) + '</span>' +
+        (c.s.gr ? '<span class="sgr"><b>grammar</b>' + esc(c.s.gr) + '</span>' : '') + '</div></div>' +
+        '<div class="meta"><span lang="ja" style="font-size:16px;color:var(--ink)">' + toRuby(w.jp) + '</span><span>' + esc(w.gloss) + '</span></div>' + meta + '</div>';
+    } else {
+      ans = '<div class="dans"><span class="aw" lang="ja">' + toRuby(w.jp) + '</span><span class="ag">' + esc(w.gloss) + '</span>' + meta + '</div>';
+    }
+  }
+  app.innerHTML = '<div class="wrap"><div class="dpage">' +
+    '<div class="dtop"><span class="label">Drill</span><span>' + esc(S.label) + '</span>' +
+      '<span class="score"><span>' + (S.i + 1) + ' / ' + S.cards.length + '</span><span class="g1"><b>' + S.got + '</b> right</span><span class="m1"><b>' + (S.results.length - S.got) + '</b> missed</span></span></div>' +
+    '<div class="dprog" aria-hidden="true">' + prog + '</div>' +
+    '<div class="dcard">' +
+      '<div class="dkind"><span class="label">' + TYPE_LABEL[c.type] + '</span>' + (S.revealed ? '<a href="#w/' + c.wi + '">word page ↗</a>' : '') + '</div>' +
+      '<div class="dq">' + q + (S.revealed ? '' : '<p class="ask">' + TYPE_ASK[c.type] + '</p>') + '</div>' +
+      ans +
+      '<p class="note" id="anote"></p>' +
+    '</div>' +
+    '<div class="dacts">' + (S.revealed
+      ? '<button type="button" class="btn got" id="dgot">✓ Got it<kbd>y</kbd></button><button type="button" class="btn miss" id="dmiss">✗ Missed<kbd>n</kbd></button>'
+      : '<button type="button" class="btn primary big" id="dreveal">Reveal<kbd>space</kbd></button>') + '</div>' +
+    '<div class="dfoot"><span>' + plural(S.words.length, "word") + ' in this session</span>' +
+      (c.type === "sent" && S.revealed ? speedBtn() : '') +
+      '<button type="button" class="btn" id="dend">End session</button></div>' +
+    '</div></div>';
+  const v = wpage();
+  if (c.type === "sent" && S.revealed) {
+    current = { word: w, items: [c.s], clip: [c.clip] };
+    refreshAudio();
+    $("speed").addEventListener("click", nextSpeed);
+    v.addEventListener("click", e => { if (e.target.closest(".play")) playSentence(0); });
+    const token = viewToken;
+    Promise.all([loadRecorded(), readyTts()]).then(() => { if (token === viewToken) refreshAudio(); });
+  }
+  if ($("dreveal")) { $("dreveal").addEventListener("click", drillReveal); $("dreveal").focus({ preventScroll: true }); }
+  if ($("dgot")) $("dgot").addEventListener("click", () => drillAnswer(true));
+  if ($("dmiss")) $("dmiss").addEventListener("click", () => drillAnswer(false));
+  $("dend").addEventListener("click", () => { stopSpeech(); S.cards = S.cards.slice(0, S.results.length); S.done = true; if (!S.cards.length) S = null; render(); });
+}
+function drillReveal() {
+  if (!S || S.loading || S.done || S.revealed) return;
+  S.revealed = true;
+  viewToken++;
+  renderDrill();
+  paintMarks();
+  paintStatus();
+}
+function drillAnswer(got) {
+  if (!S || S.loading || S.done || !S.revealed) return;
+  stopSpeech();
+  current = null;
+  const c = S.cards[S.i];
+  if (recordResult(c.wi, got)) S.auto.add(c.wi);
+  S.results.push({ wi: c.wi, got });
+  if (got) S.got++;
+  S.i++;
+  S.revealed = false;
+  if (S.i >= S.cards.length) S.done = true;
+  viewToken++;
+  renderDrill();
+  paintMarks();
+  paintStatus();
+}
+function renderDrillStart() {
+  const mine = wordsMarked("drill");
+  const c = lastChunk || LEVELS[0].chunks[0];
+  const missed = mostMissed(60);
+  const opt = (id, title, sub, n, dis) => '<button type="button" class="opt nav" id="' + id + '"' + (dis ? ' disabled' : '') + '><b>' + title + '</b><small>' + sub + '</small><span class="n">' + n + '</span></button>';
+  app.innerHTML = '<div class="wrap"><div class="dpage dstart">' +
+    '<span class="label">Drill</span><h1>Recall cards</h1>' +
+    '<p class="lede">Each card shows a word, a sentence or a meaning. Say the answer, reveal it, then mark whether you got it. ' +
+    'Misses are marked Drill me for you; three right in a row and the word can be marked Known.</p>' +
+    (mine.length ? '' : '<p class="pwarn">No words are marked Drill me yet. Mark words with ' + MK.drill + ' (or <kbd>n</kbd>) on a range or word page, or start from one of these.</p>') +
+    '<div class="opts">' +
+      opt("o-mine", "Drill me words", mine.length ? "Everything you marked Drill me" : "Nothing marked yet", mine.length, !mine.length) +
+      opt("o-range", "This range: " + c.lv.name + " " + rng(c), c.kis.map(ki => KANJI[ki].k).join(" "), c.nwords, false) +
+      opt("o-missed", "Most missed", missed.length ? "The words you've missed most often" : "No misses recorded yet", missed.length, !missed.length) +
+    '</div>' +
+    '<div class="lenrow"><span>Cards per session</span><div class="seg" role="group" aria-label="Cards per session">' +
+      LENGTHS.map((n, j) => '<button type="button" data-len="' + n + '" aria-pressed="' + (n === drillLen) + '">' + n + '<kbd>' + (j + 1) + '</kbd></button>').join("") +
+    '</div></div>' +
+    '</div></div>';
+  $("o-mine").addEventListener("click", drillMarked);
+  $("o-range").addEventListener("click", () => drillRange(c));
+  $("o-missed").addEventListener("click", drillMissed);
+  app.querySelectorAll("[data-len]").forEach(b => b.addEventListener("click", () => setDrillLen(Number(b.dataset.len))));
+  const first = app.querySelector(".opt:not(:disabled)");
+  if (first) first.focus({ preventScroll: true });
+}
+function setDrillLen(n) {
+  drillLen = n;
+  store.set("kanji-drill-len", String(n));
+  app.querySelectorAll("[data-len]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.len) === n)));
+}
+const wlistRow = (wi, side) => {
+  const w = WORDLIST[wi], h = histOf(wi);
+  return '<li data-mw="' + wi + '"><span class="dot" aria-hidden="true"></span><a href="#w/' + wi + '" lang="ja">' + esc(w.plain) + '</a>' +
+    '<span class="wg">' + esc(w.gloss) + '</span><span class="side">' + (side || '') +
+    (h && attempts(h) ? '<span class="wn">' + h.got + '/' + attempts(h) + ' · ' + Math.round(h.got / attempts(h) * 100) + '%</span>' : '') + mkHtml(wi) + '</span></li>';
+};
+function renderDrillSummary() {
+  const total = S.results.length, pct = total ? Math.round(S.got / total * 100) : 0;
+  const missed = Array.from(new Set(S.results.filter(r => !r.got).map(r => r.wi)));
+  const ready = S.words.filter(wi => { const h = histOf(wi); return h && h.streak >= 3 && markOf(wi) !== "known"; });
+  app.innerHTML = '<div class="wrap"><div class="dpage dsum">' +
+    '<span class="label">Drill · ' + esc(S.label) + '</span><h1>Session done</h1>' +
+    '<div class="bigscore"><b>' + S.got + ' / ' + total + '</b><span>' + pct + '% right · ' + plural(new Set(S.results.map(r => r.wi)).size, "word") + '</span></div>' +
+    '<div class="dprog" aria-hidden="true">' + S.results.map(r => '<i class="' + (r.got ? "g" : "m") + '"></i>').join("") + '</div>' +
+    '<div class="sumacts">' +
+      (missed.length ? '<button type="button" class="btn primary" id="sagain">Drill missed again (' + missed.length + ')<kbd>r</kbd></button>' : '') +
+      '<button type="button" class="btn" id="snew">New Drill me session<kbd>d</kbd></button>' +
+      '<a class="btn" href="#progress">Progress<kbd>g p</kbd></a>' +
+    '</div>' +
+    (ready.length ? '<section class="sec"><div class="label"><span>Right 3 times in a row · mark as Known?</span>' + (ready.length > 1 ? '<button type="button" class="mini" id="sallknown">Mark all ' + ready.length + ' Known</button>' : '') + '</div>' +
+      '<ul class="wlist">' + ready.map(wi => wlistRow(wi, '<button type="button" class="mini" data-known-one="' + wi + '">Mark as Known</button>')).join("") + '</ul></section>' : '') +
+    '<section class="sec"><div class="label"><span>Missed this session</span><span>' + missed.length + '</span></div>' +
+      (missed.length ? '<ul class="wlist">' + missed.map(wi => wlistRow(wi, S.auto.has(wi) ? '<span class="wn" style="color:var(--dr)">now Drill me</span>' : '')).join("") + '</ul>'
+        : '<p class="empty">Nothing missed. Nice.</p>') + '</section>' +
+    '</div></div>';
+  if ($("sagain")) $("sagain").addEventListener("click", () => startDrill(missed, "Missed again"));
+  $("snew").addEventListener("click", drillMarked);
+  if ($("sallknown")) $("sallknown").addEventListener("click", () => { setMarks(ready, "known"); toast(plural(ready.length, "word") + " marked Known"); render(); });
+  app.querySelectorAll("[data-known-one]").forEach(b => b.addEventListener("click", () => {
+    const wi = Number(b.dataset.knownOne);
+    setMarks([wi], "known");
+    b.textContent = "Known ✓"; b.disabled = true;
+    toast(WORDLIST[wi].plain + " marked Known");
+  }));
+}
+
+/* ---------- progress page ---------- */
+function renderProgress() {
+  const all = WORDLIST.map(w => w.i);
+  const tot = countMarks(all);
+  let got = 0, missed = 0, drilled = 0;
+  Object.keys(P.hist).forEach(id => { if (!ID_AT.has(id)) return; const h = P.hist[id]; got += h.got; missed += h.missed; if (attempts(h)) drilled++; });
+  const acc = got + missed ? Math.round(got / (got + missed) * 100) + "%" : "—";
+  const row = (name, wis, cls) => {
+    const c = countMarks(wis);
+    const pk = c.total ? c.known / c.total * 100 : 0, pd = c.total ? c.drill / c.total * 100 : 0;
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + name + '</td><td>' + c.total + '</td><td class="ok">' + c.known + '</td><td class="dr">' + c.drill + '</td><td>' + c.none + '</td>' +
+      '<td class="hidesm">' + (pk > 0 && pk < 1 ? "<1" : Math.round(pk)) + '%</td><td class="barc hidesm"><div class="sbar" title="' + c.known + ' known, ' + c.drill + ' drill me"><i class="k" style="width:' + pk.toFixed(1) + '%"></i><i class="d" style="width:' + pd.toFixed(1) + '%"></i></div></td></tr>';
+  };
+  const weak = weakWords(12), recent = recentMissed(12);
+  app.innerHTML = '<div class="wrap narrow">' +
+    '<div class="pagehead"><div><h1>Progress</h1>' +
+    '<p class="stats"><span class="ok"><b>' + tot.known + '</b> known</span><span class="dr"><b>' + tot.drill + '</b> drill me</span><span><b>' + tot.none + '</b> unmarked</span>' +
+    '<span><b>' + acc + '</b> drill accuracy (' + got + ' / ' + (got + missed) + ')</span><span><b>' + drilled + '</b> words drilled</span></p></div>' +
+    '<button type="button" class="btn primary" id="pdrill">Drill me (' + tot.drill + ')<kbd>d</kbd></button></div>' +
+    (storageOK ? '' : '<p class="pwarn">This browser isn\'t letting the page save anything, so marks and results last only until the tab closes. Export before you leave.</p>') +
+    '<div class="label" style="margin:0 0 8px">Words by level: marks</div><table class="ptable"><thead><tr><th>Level</th><th>Words</th><th>Known</th><th>Drill me</th><th>Unmarked</th><th class="hidesm">Known %</th><th class="hidesm">Known / drill me</th></tr></thead><tbody>' +
+      LEVELS.map(lv => row(lv.name, lv.words)).join("") + '</tbody><tfoot>' + row("All", all) + '</tfoot></table>' +
+    '<p class="note">A word that uses kanji from two levels counts in both rows; "All" counts each word once.</p>' +
+    '<div class="pgrid">' +
+      '<section class="sec"><div class="label"><span>Focus on these · weakest words</span><span>' + weak.length + '</span></div>' +
+        (weak.length ? '<ul class="wlist">' + weak.map(wi => wlistRow(wi)).join("") + '</ul>' + '<div class="datab"><button type="button" class="btn" id="pweak">Drill these ' + weak.length + '</button></div>'
+          : '<p class="empty">Words you\'ve answered at least twice and missed show up here, lowest accuracy first.</p>') + '</section>' +
+      '<section class="sec"><div class="label"><span>Recently missed</span><span>' + recent.length + '</span></div>' +
+        (recent.length ? '<ul class="wlist">' + recent.map(wi => wlistRow(wi)).join("") + '</ul>' : '<p class="empty">Words whose last answer was a miss show up here.</p>') + '</section>' +
+    '</div>' +
+    '<section class="sec"><div class="label"><span>Your data</span><span>' + (storageOK ? 'saved in this browser' : 'not saved') + '</span></div>' +
+      '<p class="note" style="font-size:13px">Marks and drill results are kept in this browser\'s local storage under <span class="mono">' + PKEY + '</span>. Export a file to back them up or move them to another device; importing merges with what is here (newer marks win).</p>' +
+      '<div class="datab"><button type="button" class="btn" id="pexport">Export JSON</button><button type="button" class="btn" id="pimport">Import JSON…</button><button type="button" class="btn danger" id="preset">Reset all progress…</button></div>' +
+    '</section></div>';
+  $("pdrill").addEventListener("click", drillMarked);
+  if ($("pweak")) $("pweak").addEventListener("click", () => startDrill(weak, "Weakest words"));
+  $("pexport").addEventListener("click", exportP);
+  $("pimport").addEventListener("click", () => $("importfile").click());
+  $("preset").addEventListener("click", resetP);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- command palette ---------- */
+const kataToHira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const ROMA = (() => {
+  const t = {};
+  const rows = { "": "あいうえお", k: "かきくけこ", s: "さしすせそ", t: "たちつてと", n: "なにぬねの", h: "はひふへほ", m: "まみむめも", y: "や-ゆ-よ", r: "らりるれろ", w: "わ---を", g: "がぎぐげご", z: "ざじずぜぞ", d: "だぢづでど", b: "ばびぶべぼ", p: "ぱぴぷぺぽ" };
+  Object.keys(rows).forEach(c => Array.from(rows[c]).forEach((ch, i) => { if (ch !== "-") t[c + "aiueo"[i]] = ch; }));
+  Object.assign(t, { shi: "し", chi: "ち", tsu: "つ", fu: "ふ", ji: "じ", si: "し", ti: "ち", tu: "つ", hu: "ふ", zi: "じ", di: "ぢ", du: "づ", "-": "ー" });
+  const y = { ky: "き", sh: "し", ch: "ち", ny: "に", hy: "ひ", my: "み", ry: "り", gy: "ぎ", j: "じ", by: "び", py: "ぴ", sy: "し", ty: "ち", zy: "じ", jy: "じ", dy: "ぢ" };
+  Object.keys(y).forEach(c => { t[c + "a"] = y[c] + "ゃ"; t[c + "u"] = y[c] + "ゅ"; t[c + "o"] = y[c] + "ょ"; });
+  t.she = "しぇ"; t.je = "じぇ"; t.che = "ちぇ";
+  return t;
+})();
+function romaji(s) {
+  let out = "", i = 0;
+  s = s.replace(/\s+/g, "");
+  while (i < s.length) {
+    const c = s[i], n = s[i + 1];
+    if (c === n && /[bcdfghjkmpqrstwyz]/.test(c)) { out += "っ"; i++; continue; }
+    if (c === "n") {
+      if (n === "'") { out += "ん"; i += 2; continue; }
+      if (n === "n" && (i + 2 >= s.length || !/[aiueoy]/.test(s[i + 2]))) { out += "ん"; i += 2; continue; }
+      if (n === undefined || !/[aiueoy]/.test(n)) { out += "ん"; i++; continue; }
+    }
+    let hit = false;
+    for (let L = 3; L >= 1; L--) {
+      const p = s.substr(i, L);
+      if (ROMA[p]) { out += ROMA[p]; i += L; hit = true; break; }
+    }
+    if (!hit) return null;
+  }
+  return out;
+}
+const INDEX = [];
+LEVELS.forEach(lv => {
+  INDEX.push({ kind: "LVL", label: lv.name, cls: "mono", sub: lv.count + " kanji · " + lv.nwords + " words", meta: lv.chunks.length + " ranges", href: "#" + lv.slug, lv: lv.slug, rank: 4 });
+  lv.chunks.forEach(c => INDEX.push({ kind: "RNG", label: lv.name + " " + rng(c), cls: "mono", sub: c.kis.map(ki => KANJI[ki].k).join(""), subJa: true, meta: c.nwords + " words", href: "#" + c.key, lv: lv.slug, chunk: c, rank: 3 }));
+});
+KANJI.forEach((x, ki) => {
+  const reads = (kataToHira(x.on) + "、" + x.kun).split(/[、,]/).map(s => s.replace(/[()（）.\s]/g, "")).filter(Boolean);
+  INDEX.push({ kind: "KAN", label: x.k, cls: "big", ja: true, sub: x.mean, meta: x.level + " · " + pad(x.num, 3), href: kanjiHref(ki), k: x.k, en: x.mean.toLowerCase(), kana: reads, lv: x.level.toLowerCase(), num: x.num, ki, rank: 2 });
+});
+WORDLIST.forEach(w => {
+  INDEX.push({ kind: "WRD", label: w.plain, ja: true, sub: w.gloss, meta: w.kana !== w.plain ? w.kana : "", metaJa: true, href: "#w/" + w.i, plain: w.plain, en: w.gloss.toLowerCase(), kana: [kataToHira(w.kana.replace(/[〜～]/g, ""))], wi: w.i, rank: 1 });
+});
+const COMMANDS = [
+  { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
+  { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
+  { kind: "CMD", label: "Export progress", sub: "download a JSON file", meta: "", run: exportP, rank: 0 },
+  { kind: "CMD", label: "Import progress", sub: "merge a JSON file", meta: "", run: () => $("importfile").click(), rank: 0 },
+  { kind: "CMD", label: "Switch light / dark / auto", sub: "theme", meta: "t", run: toggleTheme, rank: 0 },
+  { kind: "CMD", label: "Next colour palette", sub: "colour theme palette", meta: "c", run: cyclePalette, rank: 0 }
+].concat(PALETTES.map(p => ({ kind: "CMD", label: "Colour: " + p.name, sub: "colour theme palette · " + p.note, meta: "", run: () => setPalette(p.id), sw: p, rank: 0 })))
+ .concat(THEMES.map(t => ({ kind: "CMD", label: "Theme: " + t, sub: "theme light dark", meta: "", run: () => setTheme(t), rank: 0 })))
+ .concat([
+  { kind: "CMD", label: "Keyboard shortcuts", sub: "help", meta: "?", run: () => openHelp(), rank: 0 },
+  { kind: "CMD", label: "All levels", sub: "home", meta: "", href: "#", rank: 0 }
+]);
+
+function scoreText(f, q, exact, pre, inc) {
+  if (!f || !q) return 0;
+  if (f === q) return exact;
+  if (f.startsWith(q)) return pre;
+  return inc && f.includes(q) ? inc : 0;
+}
+function scoreEn(f, q) {
+  if (!f) return 0;
+  if (f === q) return 95;
+  const parts = f.split(/[,;]\s*|\s*\(|\)\s*/).map(s => s.trim()).filter(Boolean);
+  if (parts.includes(q) || parts.includes("to " + q)) return 85;
+  if (f.startsWith(q) || f.startsWith("to " + q)) return 62;
+  if (new RegExp("\\b" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(f)) return 50;
+  return q.length >= 3 && f.includes(q) ? 18 : 0;
+}
+const BASE_CMDS = ["Drill me", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
+function search(raw) {
+  const q = raw.trim().toLowerCase();
+  if (!q) {
+    const lvSlug = R.type === "set" ? R.lv.slug : R.type === "level" ? R.lv.slug : null;
+    return INDEX.filter(x => x.kind === "LVL" || (lvSlug && x.kind === "RNG" && x.lv === lvSlug)).concat(COMMANDS.filter(c => BASE_CMDS.includes(c.label)));
+  }
+  const res = [];
+  const lvm = q.match(/^n\s*([345])(?:\s*[\/ ]?\s*(\d{1,3}))?$/);
+  const qk = kataToHira(q);
+  const qr = /^[a-z' -]+$/.test(q) ? romaji(q) : null;
+  const latin = /^[a-z0-9' .,:\/&-]+$/.test(q);
+  INDEX.forEach(x => {
+    let s = 0;
+    if (lvm) {
+      const slug = "n" + lvm[1], n = lvm[2] ? Number(lvm[2]) : null;
+      if (x.lv !== slug) return;
+      if (n == null) s = x.kind === "LVL" ? 100 : x.kind === "RNG" ? 60 : 0;
+      else if (x.kind === "RNG" && n >= x.chunk.start && n <= x.chunk.end) s = 98;
+      else if (x.kind === "KAN" && x.num === n) s = 100;
+      else if (x.kind === "KAN" && String(x.num).startsWith(String(n))) s = 40;
+    } else if (x.kind === "LVL" || x.kind === "RNG") {
+      s = scoreText(x.label.toLowerCase(), q, 90, 50, 0);
+    } else {
+      if (x.kind === "KAN") s = Math.max(s, x.k === q ? 120 : q.includes(x.k) && q.length <= 4 ? 70 : 0);
+      if (x.kind === "WRD") s = Math.max(s, scoreText(x.plain, q, 110, 66, q.length >= 1 && !latin ? 34 : 0));
+      x.kana.forEach(k => { s = Math.max(s, scoreText(k, qk, 88, 54, qk.length >= 2 && !latin ? 22 : 0)); });
+      if (qr) x.kana.forEach(k => { s = Math.max(s, scoreText(k, qr, 80, 46, 0)); });
+      if (latin) s = Math.max(s, scoreEn(x.en, q));
+    }
+    if (s > 0) res.push({ x, s: s + x.rank * 0.5 - (x.kind === "WRD" ? x.label.length * 0.2 : 0) });
+  });
+  res.sort((a, b) => b.s - a.s);
+  const cmds = COMMANDS.filter(c => latin && q.length >= 2 && (c.label.toLowerCase().includes(q) || c.sub.includes(q)));
+  return cmds.concat(res.slice(0, 80).map(r => r.x));
+}
+const pal = $("pal"), pq = $("pq"), pres = $("pres");
+let pItems = [], pAct = 0, palOpener = null;
+function openPal() {
+  if (!pal.hidden) { pq.select(); return; }
+  closeHelp();
+  closeAppear();
+  palOpener = document.activeElement;
+  pal.hidden = false;
+  document.body.classList.add("locked");
+  pq.value = "";
+  paintPal();
+  pq.focus();
+}
+function closePal(restore) {
+  if (pal.hidden) return;
+  pal.hidden = true;
+  document.body.classList.remove("locked");
+  if (restore !== false && palOpener && document.contains(palOpener)) palOpener.focus({ preventScroll: true });
+}
+function palMeta(x) {
+  if (x.kind === "WRD") {
+    const m = markOf(x.wi);
+    return (m ? '<span class="dot ' + m + '" title="' + (m === "known" ? "Known" : "Drill me") + '"></span>' : '');
+  }
+  if (x.kind === "KAN") { const c = countMarks(KANJI[x.ki].words); return c.known ? c.known + "/" + c.total + " known · " : ""; }
+  return "";
+}
+function paintPal() {
+  pItems = search(pq.value);
+  pAct = 0;
+  const q = pq.value.trim();
+  $("pcnt").textContent = q ? pItems.length + (pItems.length >= 80 ? "+" : "") + " results" : "";
+  if (!pItems.length) { pres.innerHTML = '<li class="pempty">Nothing matches “' + esc(q) + '”. Try kanji, kana, romaji or English.</li>'; return; }
+  pres.innerHTML = (q ? "" : '<li class="ph label" role="presentation">Go to</li>') + pItems.map((x, i) =>
+    '<li class="pr" role="option" data-i="' + i + '" id="po' + i + '">' +
+      '<span class="pk">' + x.kind + '</span>' +
+      '<span class="pl ' + (x.cls || "") + '"' + (x.ja ? ' lang="ja"' : '') + '>' + (x.sw ? '<span class="sw" style="background:' + (isDark() ? x.sw.d : x.sw.l) + '"></span>' : '') + esc(x.label) + (x.kind === "WRD" ? palMeta(x) : '') + '</span>' +
+      '<span class="ps"' + (x.subJa ? ' lang="ja"' : '') + '>' + esc(x.sub) + '</span>' +
+      '<span class="pm"' + (x.metaJa ? ' lang="ja"' : '') + '>' + (x.kind === "KAN" ? palMeta(x) : '') + (x.kind === "CMD" && x.meta ? '<kbd>' + esc(x.meta) + '</kbd>' : esc(x.meta || "")) + '</span>' +
+    '</li>').join("");
+  paintAct();
+}
+function paintAct() {
+  pres.querySelectorAll(".pr").forEach(li => li.classList.toggle("act", Number(li.dataset.i) === pAct));
+  const a = $("po" + pAct);
+  if (a) { a.scrollIntoView({ block: "nearest" }); pq.setAttribute("aria-activedescendant", a.id); }
+}
+function runItem(x) {
+  if (!x) return;
+  closePal(false);
+  if (x.run) { x.run(); return; }
+  go(x.href);
+}
+pq.addEventListener("input", paintPal);
+pq.addEventListener("keydown", e => {
+  const down = e.key === "ArrowDown" || (e.ctrlKey && (e.key === "n" || e.key === "j")) || (e.key === "Tab" && !e.shiftKey);
+  const up = e.key === "ArrowUp" || (e.ctrlKey && (e.key === "p" || e.key === "k")) || (e.key === "Tab" && e.shiftKey);
+  if (down || up) {
+    e.preventDefault();
+    if (!pItems.length) return;
+    pAct = (pAct + (down ? 1 : -1) + pItems.length) % pItems.length;
+    paintAct();
+  } else if (e.key === "Enter") { e.preventDefault(); runItem(pItems[pAct]); }
+  else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closePal(); }
+});
+pres.addEventListener("mousemove", e => {
+  const li = e.target.closest(".pr");
+  if (li && Number(li.dataset.i) !== pAct) { pAct = Number(li.dataset.i); paintAct(); }
+});
+pres.addEventListener("click", e => {
+  const li = e.target.closest(".pr");
+  if (li) runItem(pItems[Number(li.dataset.i)]);
+});
+pal.addEventListener("mousedown", e => { if (e.target === pal) closePal(); });
+$("searchbtn").addEventListener("click", openPal);
+
+/* ---------- help ---------- */
+const helpm = $("helpm");
+function openHelp() {
+  closePal(false);
+  closeAppear();
+  const sec = (title, rows) => '<span class="label">' + title + '</span><dl>' + rows.map(r =>
+    '<dt>' + r[0].map(k => '<kbd>' + k + '</kbd>').join("") + '</dt><dd>' + r[1] + '</dd>').join("") + '</dl>';
+  $("helpbody").innerHTML = '<h2>Keyboard shortcuts</h2><p class="note" style="margin:2px 0 0">Everything here also works by tap. <kbd>esc</kbd> closes this.</p>' +
+    '<div class="cols"><div>' +
+      sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
+      sec("Levels and ranges", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
+      sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
+      sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["n"], "New round"], [["a"], "Show all answers"]]) +
+    '</div><div>' +
+      sec("Kanji list", [[["j", "k"], "Next / previous kanji"], [["h", "l"], "Previous / next word"], [["y"], "Mark the word Known (again to clear)"], [["n"], "Mark the word Drill me (again to clear)"], [["↵"], "Open word (reveals first when hidden)"], [["space"], "Reveal / hide the row"], [["1", "2", "3", "4"], "English · Kanji · +Reading · All"], [["m"], "Next mode"], [["s"], "Shuffle"], [["u"], "Original order"], [["r"], "Recall this kanji"], [["D"], "Drill this range"], [["o"], "Open on kanjikana"], [["[", "]"], "Previous / next range"]]) +
+      sec("Word page", [[["y"], "Mark Known"], [["n"], "Mark Drill me"], [["j", "k"], "Next / previous sentence"], [["↵"], "Show its English"], [["p"], "Play sentence"], [["a"], "Play all / stop"], [["f"], "Furigana"], [["e"], "All English + grammar"], [["x"], "Speed 0.5 · 0.75 · 1 · 1.25"], [["[", "]"], "Previous / next word"], [[",", "."], "Previous / next kanji in the range"]]) +
+    '</div></div>';
+  helpm.hidden = false;
+  document.body.classList.add("locked");
+}
+function closeHelp() {
+  if (helpm.hidden) return;
+  helpm.hidden = true;
+  document.body.classList.remove("locked");
+}
+helpm.addEventListener("mousedown", e => { if (e.target === helpm) closeHelp(); });
+$("helpbtn").addEventListener("click", openHelp);
+
+/* ---------- keyboard ---------- */
+function navItems() {
+  return Array.from(app.querySelectorAll(".nav")).filter(el => el.offsetParent !== null && !el.disabled);
+}
+function moveSel(d) {
+  const items = navItems();
+  if (!items.length) return;
+  const a = document.activeElement;
+  let i = items.indexOf(a);
+  if (i < 0 && a && a.closest) { const host = a.closest(".nav"); i = items.indexOf(host); }
+  if (i < 0) i = d > 0 ? -1 : items.length;
+  const n = Math.max(0, Math.min(items.length - 1, i + d));
+  const el = items[n];
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: "nearest" });
+  if (R.type === "set") syncToc();
+}
+function selEdge(last) {
+  const items = navItems();
+  if (!items.length) return;
+  const el = items[last ? items.length - 1 : 0];
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: "nearest" });
+  if (R.type === "set") syncToc();
+}
+function curRow() {
+  const a = document.activeElement;
+  return a && a.closest ? a.closest(".krow") : null;
+}
+function moveWord(d) {
+  let li = curRow();
+  if (!li) { moveSel(1); li = curRow(); if (!li) return; }
+  if (document.body.dataset.mode !== "all" && !li.classList.contains("reveal")) li.classList.add("reveal");
+  const ws = Array.from(li.querySelectorAll(".wd"));
+  const a = document.activeElement;
+  const host = a && a.closest ? a.closest(".wrow") : null;
+  const i = host ? ws.indexOf(host.querySelector(".wd")) : -1;
+  let n = i + d;
+  if (i < 0) n = d > 0 ? 0 : -1;
+  if (n < 0) { li.focus({ preventScroll: true }); li.scrollIntoView({ block: "nearest" }); return; }
+  n = Math.min(ws.length - 1, n);
+  ws[n].focus({ preventScroll: true });
+  ws[n].scrollIntoView({ block: "nearest" });
+}
+// y / n on a range page mark the focused word; on a kanji row they hint at h / l.
+function keyMark(mark) {
+  let wi = null;
+  if (R.type === "word") wi = R.wi;
+  else if (R.type === "set") {
+    const a = document.activeElement, row = a && a.closest ? a.closest(".wrow") : null;
+    if (row) wi = Number(row.dataset.mw);
+  }
+  if (wi == null) { toast("Pick a word first: h / l moves through a kanji's words."); return; }
+  const now = toggleMark(wi, mark);
+  toast(WORDLIST[wi].plain + (now ? " marked " + (now === "known" ? "Known" : "Drill me") : " unmarked"));
+  if (R.type === "word") paintStatus();
+}
+function focusedSentence() {
+  const a = document.activeElement;
+  const li = a && a.closest ? a.closest("ol.slist > li") : null;
+  return li ? Number(li.dataset.i) : 0;
+}
+function stepWord(d) {
+  const ki = sideKanjiFor(R);
+  if (ki == null) return;
+  const ws = KANJI[ki].words, i = ws.indexOf(R.wi);
+  const n = ws[(i + d + ws.length) % ws.length];
+  go("#w/" + n + "/k" + ki, true);
+}
+function stepKanji(d) {
+  const ki = sideKanjiFor(R);
+  if (ki == null) return;
+  const kis = chunkOfKanji(ki).kis, i = kis.indexOf(ki);
+  const n = kis[(i + d + kis.length) % kis.length];
+  go("#w/" + KANJI[n].words[0] + "/k" + n, true);
+}
+function stepRange(d) {
+  const cs = R.lv.chunks, i = cs.indexOf(R.chunk), n = cs[i + d];
+  if (n) go("#" + n.key);
+}
+let gPending = 0;
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
+  if (!pal.hidden) return;   // the input handles its own keys
+  if (!helpm.hidden) { if (e.key === "Escape" || e.key === "?") { e.preventDefault(); closeHelp(); } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  const key = e.key;
+  const page = R.type;
+  const handled = () => e.preventDefault();
+  if (!appear.hidden && key === "Escape") { handled(); closeAppear(); return; }
+
+  if (gPending && Date.now() - gPending < 800) {
+    gPending = 0;
+    if (key === "g") { handled(); selEdge(false); return; }
+    if (key === "h") { handled(); go("#"); return; }
+    if (key === "p") { handled(); go("#progress"); return; }
+  }
+  gPending = 0;
+
+  // Drill cards take their own keys first.
+  if (page === "drill" && S && !S.loading && !S.done && S.cards) {
+    if (!S.revealed && (key === " " || key === "Enter")) { handled(); drillReveal(); return; }
+    if (S.revealed && (key === "y" || key === "1")) { handled(); drillAnswer(true); return; }
+    if (S.revealed && (key === "n" || key === "2")) { handled(); drillAnswer(false); return; }
+    if (key === "p" && S.revealed && current) { handled(); playSentence(0); return; }
+    if (key === "x") { handled(); nextSpeed(); return; }
+    if (key === " " || key === "Enter") { handled(); return; }
+  }
+  if (page === "drill" && !S) {
+    if (/^[1-3]$/.test(key)) { handled(); setDrillLen(LENGTHS[Number(key) - 1]); return; }
+  }
+  if (page === "drill" && S && S.done) {
+    if (key === "r") { handled(); if ($("sagain")) $("sagain").click(); return; }
+  }
+
+  if (key === "/") { handled(); openPal(); return; }
+  if (key === "?") { handled(); openHelp(); return; }
+  if (key === "Escape") { handled(); goBack(); return; }
+  if (key === "t") { handled(); toggleTheme(); return; }
+  if (key === "c") { handled(); cyclePalette(); return; }
+  if (key === "d") { handled(); drillButton(); return; }
+  if (key === "g") { gPending = Date.now(); return; }
+  if (key === "G") { handled(); selEdge(true); return; }
+  if (key === "j" || key === "ArrowDown") { handled(); moveSel(1); return; }
+  if (key === "k" || key === "ArrowUp") { handled(); moveSel(-1); return; }
+
+  if (page === "set") {
+    const li = curRow();
+    if (key === "y") { handled(); keyMark("known"); return; }
+    if (key === "n") { handled(); keyMark("drill"); return; }
+    if (key === "D") { handled(); drillRange(R.chunk); return; }
+    if (key === "l" || key === "ArrowRight") { handled(); moveWord(1); return; }
+    if (key === "h" || key === "ArrowLeft") { handled(); moveWord(-1); return; }
+    if (/^[1-4]$/.test(key)) { handled(); setMode(MODES[Number(key) - 1]); return; }
+    if (key === "m") { handled(); setMode(MODES[(MODES.indexOf(document.body.dataset.mode) + 1) % 4]); return; }
+    if (key === "s") { handled(); shuffleSet(); return; }
+    if (key === "u") { handled(); if (order[R.chunk.key]) resetOrder(); return; }
+    if (key === "[") { handled(); stepRange(-1); return; }
+    if (key === "]") { handled(); stepRange(1); return; }
+    if (key === "r") {
+      handled();
+      const ki = li ? Number(li.dataset.k) : R.chunk.kis[0];
+      lastSel[R.chunk.key] = ki;
+      go("#r/k" + ki);
+      return;
+    }
+    if (key === "o" && li) { handled(); window.open("https://kanjikana.com/en/kanji/" + encodeURIComponent(KANJI[li.dataset.k].k), "_blank", "noopener"); return; }
+    if (li && t === li && (key === " " || key === "Enter")) {
+      handled();
+      if (key === " ") { toggleRow(li); return; }
+      if (document.body.dataset.mode !== "all" && !li.classList.contains("reveal")) { li.classList.add("reveal"); return; }
+      openWord(KANJI[li.dataset.k].words[0], Number(li.dataset.k));
+      return;
+    }
+    if (key === "Enter" && !li) { handled(); moveSel(1); return; }
+  } else if (page === "word") {
+    if (key === "y") { handled(); keyMark("known"); return; }
+    if (key === "n") { handled(); keyMark("drill"); return; }
+    if (key === "p") { handled(); playSentence(focusedSentence()); return; }
+    if (key === "a") { handled(); if (current) playAll(); return; }
+    if (key === "f") { handled(); toggleFuri(); return; }
+    if (key === "e") { handled(); toggleAllEn(); return; }
+    if (key === "x") { handled(); nextSpeed(); return; }
+    if (key === "[") { handled(); stepWord(-1); return; }
+    if (key === "]") { handled(); stepWord(1); return; }
+    if (key === ",") { handled(); stepKanji(-1); return; }
+    if (key === ".") { handled(); stepKanji(1); return; }
+  } else if (page === "recall") {
+    if (key === "n") { handled(); if (redraw) redraw(); return; }
+    if (key === "a") { handled(); showAnswers(); return; }
+  }
+  if (key === "Enter" && (page === "home" || page === "level" || page === "progress") && !(t && t.closest && t.closest("a, button"))) { handled(); moveSel(1); }
+});
+
 credit();
 loadRecorded();
-route();
+render();
 </script>
 </body>
 </html>
