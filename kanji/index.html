@@ -2557,14 +2557,22 @@ function renderRecall(key) {
   const ki = Number(key.slice(1));
   const entry = KANJI[ki];
   const c = chunkOfKanji(ki);
-  const targets = entry.words.slice(), extras = [];
+  // Genki-only words (tagged G…, not on the JLPT lists) are left out unless turned on.
+  const keep = wi => recallGenki || !/^G/.test(WORDLIST[wi].tag || "");
+  let targets = entry.words.filter(keep);
+  const extras = [];
+  const hiddenG = entry.words.length - targets.length;
+  let allGenki = false;
+  if (!targets.length) { targets = entry.words.slice(); allGenki = true; }
   const reps = targets.length <= 8 ? 5 : targets.length <= 16 ? 3 : 2;
   const title = '<h1 class="rtitle" lang="ja">' + esc(entry.k) + '</h1>';
   let sub = esc(entry.mean) + " · " + entry.level + " " + pad(entry.num, 3) + " · " + plural(targets.length, "word");
+  if (allGenki) sub += " (all Genki-only, so they're shown anyway)";
+  else if (hiddenG) sub += " · " + hiddenG + " Genki-only hidden";
   if (targets.length < 3) {
     const seen = new Set(targets);
     c.kis.forEach(xi => KANJI[xi].words.forEach(wi => {
-      if (!seen.has(wi)) { seen.add(wi); extras.push(wi); }
+      if (!seen.has(wi) && keep(wi)) { seen.add(wi); extras.push(wi); }
     }));
     sub += ". Only " + plural(targets.length, "word") + " here, so a few words from the rest of " + entry.level + " " + rng(c) + " are mixed in.";
   }
@@ -2578,6 +2586,7 @@ function renderRecall(key) {
     let html = '<div class="wrap narrow" style="max-width:980px"><div class="rhead"><div style="flex:1 1 320px;min-width:0">' +
       '<span class="label">Recall</span>' + title + '<p class="rsub">' + sub + '</p></div>' +
       '<div class="vtools" style="padding:0">' +
+        '<button type="button" class="btn" id="rgenki" aria-pressed="' + recallGenki + '" title="Words from the Genki chapters that are not on the JLPT N5/N4 lists">Genki-only words: ' + (recallGenki ? "on" : "off") + '</button>' +
         '<button type="button" class="btn" id="raudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
         '<button type="button" class="btn primary" id="again">New round<kbd>r</kbd></button>' +
         '<button type="button" class="btn" id="showall" aria-pressed="false">Show answers<kbd>a</kbd></button>' +
@@ -2601,6 +2610,12 @@ function renderRecall(key) {
     $("again").addEventListener("click", () => { draw(); window.scrollTo(0, 0); });
     $("showall").addEventListener("click", showAnswers);
     $("raudio").addEventListener("click", toggleRecallAudio);
+    $("rgenki").addEventListener("click", () => {
+      recallGenki = !recallGenki;
+      store.set("kanji-recall-genki", recallGenki ? "on" : "off");
+      toast("Genki-only words " + (recallGenki ? "on" : "off"));
+      renderRecall(key);
+    });
     const wrap = app.querySelector(".wrap");
     wrap.addEventListener("click", e => {
       const th = e.target.closest(".th");
@@ -2620,6 +2635,7 @@ function renderRecall(key) {
 }
 // Recall cards: flip (optionally saying the word), then rate with 👍 / 👎.
 let recallAudio = store.get("kanji-recall-audio") === "on";
+let recallGenki = store.get("kanji-recall-genki") === "on";
 function toggleRecallAudio() {
   recallAudio = !recallAudio;
   store.set("kanji-recall-audio", recallAudio ? "on" : "off");
