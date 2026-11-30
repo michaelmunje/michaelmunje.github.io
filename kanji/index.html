@@ -602,10 +602,25 @@
   .cell .ci { position: absolute; top: 6px; right: 8px; font: 400 10px/1 var(--font-mono); color: var(--faint); }
   .cell .q { display: block; font: 400 24px/1.5 var(--font-jp); overflow-wrap: anywhere; padding-right: 14px; }
   .cell .q.en { font: 500 15px/1.4 var(--font-ui); padding: 4px 18px 6px 0; }
-  .cell .a { display: none; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; border-top: 1px dashed var(--line2); margin-top: 4px; padding-top: 2px; }
-  .cell .a .aj { font: 400 15px/1.9 var(--font-jp); color: var(--ink); margin-right: 6px; }
+  .cell .a { display: none; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; border-top: 1px dashed var(--line2); margin-top: 6px; padding-top: 6px; }
+  .cell .ar { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+  .cell .ak { font: 500 17px/1.4 var(--font-jp); color: var(--accent); }
+  .cell .aw { font: 400 17px/1.4 var(--font-jp); color: var(--ink); }
+  .cell .ag { display: block; margin-top: 2px; }
+  .cell .thumbs { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+  .cell .th {
+    width: 38px; height: 32px; border-radius: 8px; border: 1px solid var(--line2); background: var(--bg2);
+    font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+  }
+  .cell .th:hover { border-color: var(--accent); }
+  .cell .th:disabled { cursor: default; opacity: 0.35; }
+  .cell .th[aria-pressed="true"] { opacity: 1; border-color: transparent; }
+  .cell .th.up[aria-pressed="true"] { background: color-mix(in srgb, var(--ok) 22%, var(--bg2)); }
+  .cell .th.down[aria-pressed="true"] { background: color-mix(in srgb, var(--bad) 22%, var(--bg2)); }
   .cell.on { background: var(--accent-soft); border-color: var(--accent-line); }
   .cell.on .a { display: block; }
+  .cell.got { border-color: color-mix(in srgb, var(--ok) 60%, transparent); }
+  .cell.miss { border-color: color-mix(in srgb, var(--bad) 60%, transparent); }
   .cell.on .ci { color: var(--accent); }
 
   /* ---------- drill ---------- */
@@ -1920,7 +1935,7 @@ const LEGEND = {
   level: [[["j", "k"], "move"], [["↵"], "open"], [["esc"], "back"], [["d"], "drill me"], [["/"], "search"], [["?"], "keys"]],
   set: [[["j", "k"], "kanji"], [["h", "l"], "word"], [["y"], "known"], [["n"], "drill me"], [["↵"], "open"], [["space"], "reveal"], [["1-4"], "mode"], [["s"], "shuffle"], [["r"], "recall"], [["D"], "drill range"], [["[", "]"], "range"], [["esc"], "back"]],
   word: [[["y"], "known"], [["n"], "drill me"], [["j", "k"], "sentence"], [["↵"], "english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "word"], [["esc"], "back"]],
-  recall: [[["j", "k"], "move"], [["↵"], "flip"], [["n"], "new round"], [["a"], "answers"], [["esc"], "back"], [["/"], "search"]],
+  recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["x"], "speed"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
@@ -2528,10 +2543,11 @@ function renderRecall(key) {
     let html = '<div class="wrap narrow" style="max-width:980px"><div class="rhead"><div style="flex:1 1 320px;min-width:0">' +
       '<span class="label">Recall</span>' + title + '<p class="rsub">' + sub + '</p></div>' +
       '<div class="vtools" style="padding:0">' +
-        '<button type="button" class="btn primary" id="again">New round<kbd>n</kbd></button>' +
+        '<button type="button" class="btn" id="raudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
+        '<button type="button" class="btn primary" id="again">New round<kbd>r</kbd></button>' +
         '<button type="button" class="btn" id="showall" aria-pressed="false">Show answers<kbd>a</kbd></button>' +
       '</div></div>' +
-      '<p class="note">Every word comes up ' + each + ' in each part, in a new random order every round. To track what you get right, use Drill me instead.</p>';
+      '<p class="note">Every word comes up ' + each + ' in each part, in a new random order every round. After flipping a card, tap 👍 or 👎 (keys y / n): a 👎 adds the word to Drill me.</p>';
     let n = 0;
     ROUNDS.forEach((r, ri) => {
       const o = mixIn(drillOrder(targets, reps), shuffled(extras).slice(0, 5));
@@ -2539,27 +2555,84 @@ function renderRecall(key) {
         o.map(wi => {
           const w = WORDLIST[wi];
           n++;
-          return '<button type="button" class="cell nav"><span class="ci">' + pad(n, 2) + '</span>' + r.q(w) +
-            '<span class="a"><span class="aj" lang="ja">' + toRuby(w.jp) + '</span>' + esc(w.gloss) + '</span></button>';
+          return '<div class="cell nav" role="button" tabindex="0" aria-expanded="false" data-wi="' + wi + '"><span class="ci">' + pad(n, 2) + '</span>' + r.q(w) +
+            '<span class="a"><span class="ar"><span class="ak" lang="ja">' + esc(w.kana) + '</span><span class="aw" lang="ja">' + esc(w.plain) + '</span></span>' +
+            '<span class="ag">' + esc(w.gloss) + '</span>' +
+            '<span class="thumbs"><button type="button" class="th up" aria-label="Got it" aria-pressed="false">👍</button>' +
+            '<button type="button" class="th down" aria-label="Missed it, add to Drill me" aria-pressed="false">👎</button></span></span></div>';
         }).join("") + '</div></section>';
     });
     app.innerHTML = html + '</div>';
     $("again").addEventListener("click", () => { draw(); window.scrollTo(0, 0); });
     $("showall").addEventListener("click", showAnswers);
-    app.querySelector(".wrap").addEventListener("click", e => {
+    $("raudio").addEventListener("click", toggleRecallAudio);
+    const wrap = app.querySelector(".wrap");
+    wrap.addEventListener("click", e => {
+      const th = e.target.closest(".th");
+      if (th) { rateCell(th.closest(".cell"), th.classList.contains("up")); return; }
       const cc = e.target.closest(".cell");
-      if (cc) cc.classList.toggle("on");
+      if (cc) flipCell(cc);
+    });
+    wrap.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("cell")) {
+        e.preventDefault(); e.stopPropagation(); flipCell(e.target);
+      }
     });
   }
   redraw = () => { draw(); window.scrollTo(0, 0); };
   draw();
   window.scrollTo(0, 0);
 }
+// Recall cards: flip (optionally saying the word), then rate with 👍 / 👎.
+let recallAudio = store.get("kanji-recall-audio") === "on";
+const wordPlayer = new Audio();
+function toggleRecallAudio() {
+  recallAudio = !recallAudio;
+  store.set("kanji-recall-audio", recallAudio ? "on" : "off");
+  const b = $("raudio");
+  if (b) { b.setAttribute("aria-pressed", String(recallAudio)); b.firstChild.nodeValue = "Word audio: " + (recallAudio ? "on" : "off"); }
+  if (!recallAudio) wordPlayer.pause();
+  toast("Word audio " + (recallAudio ? "on" : "off"));
+}
+function playWord(wi) {
+  stopSpeech();
+  wordPlayer.src = "audio/w/" + pad(wi, 4) + ".mp3";
+  wordPlayer.playbackRate = rate;
+  const p = wordPlayer.play();
+  if (p && p.catch) p.catch(() => {});
+}
+function flipCell(cc) {
+  const on = cc.classList.toggle("on");
+  cc.setAttribute("aria-expanded", String(on));
+  if (on && recallAudio) playWord(Number(cc.dataset.wi));
+}
+function rateCell(cc, got) {
+  if (!cc || cc.classList.contains("got") || cc.classList.contains("miss")) return;
+  const wi = Number(cc.dataset.wi);
+  if (!cc.classList.contains("on")) flipCell(cc);
+  recordResult(wi, got);
+  let note = got ? "Got it" : "Missed";
+  if (!got && markOf(wi) !== "drill") { putMark(wi, "drill"); saveP(); }
+  paintMarks();
+  if (!got) note += " · " + WORDLIST[wi].plain + " is in Drill me";
+  cc.classList.add(got ? "got" : "miss");
+  cc.querySelectorAll(".th").forEach(b => {
+    const mine = b.classList.contains("up") === got;
+    b.setAttribute("aria-pressed", String(mine));
+    b.disabled = true;
+  });
+  toast(note);
+}
+function rateFocused(got) {
+  const a = document.activeElement;
+  const cc = a && a.closest ? a.closest(".cell") : null;
+  if (cc) rateCell(cc, got);
+}
 function showAnswers() {
   const b = $("showall"); if (!b) return;
   const on = b.getAttribute("aria-pressed") !== "true";
   b.setAttribute("aria-pressed", String(on));
-  app.querySelectorAll(".cell").forEach(c => c.classList.toggle("on", on));
+  app.querySelectorAll(".cell").forEach(c => { c.classList.toggle("on", on); c.setAttribute("aria-expanded", String(on)); });
 }
 
 /* ---------- drill sessions ---------- */
@@ -3028,7 +3101,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels and ranges", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
-      sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["n"], "New round"], [["a"], "Show all answers"]]) +
+      sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
       sec("Kanji list", [[["j", "k"], "Next / previous kanji"], [["h", "l"], "Previous / next word"], [["y"], "Mark the word Known (again to clear)"], [["n"], "Mark the word Drill me (again to clear)"], [["↵"], "Open word (reveals first when hidden)"], [["space"], "Reveal / hide the row"], [["1", "2", "3", "4"], "English · Kanji · +Reading · All"], [["m"], "Next mode"], [["s"], "Shuffle"], [["u"], "Original order"], [["r"], "Recall this kanji"], [["D"], "Drill this range"], [["o"], "Open on kanjikana"], [["[", "]"], "Previous / next range"]]) +
       sec("Word page", [[["y"], "Mark Known"], [["n"], "Mark Drill me"], [["j", "k"], "Next / previous sentence"], [["↵"], "Show its English"], [["p"], "Play sentence"], [["a"], "Play all / stop"], [["f"], "Furigana"], [["e"], "All English + grammar"], [["x"], "Speed 0.5 · 0.75 · 1 · 1.25"], [["[", "]"], "Previous / next word"], [[",", "."], "Previous / next kanji in the range"]]) +
@@ -3214,8 +3287,11 @@ document.addEventListener("keydown", e => {
     if (key === ",") { handled(); stepKanji(-1); return; }
     if (key === ".") { handled(); stepKanji(1); return; }
   } else if (page === "recall") {
-    if (key === "n") { handled(); if (redraw) redraw(); return; }
+    if (key === "r") { handled(); if (redraw) redraw(); return; }
     if (key === "a") { handled(); showAnswers(); return; }
+    if (key === "y") { handled(); rateFocused(true); return; }
+    if (key === "n") { handled(); rateFocused(false); return; }
+    if (key === "s") { handled(); toggleRecallAudio(); return; }
   }
   if (key === "Enter" && (page === "home" || page === "level" || page === "progress") && !(t && t.closest && t.closest("a, button"))) { handled(); moveSel(1); }
 });
