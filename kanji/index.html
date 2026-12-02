@@ -754,6 +754,14 @@
   .sppips i.on { background: var(--ok); }
   .spacts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
   .spacts .btn { height: 64px; font-size: 18px; justify-content: center; }
+  .spacts.picked .btn { height: 44px; font-size: 15px; }
+  .spacts.picked .btn[aria-pressed="false"] { background: var(--bg2); color: var(--muted); border-color: var(--line2); opacity: 0.8; }
+  .spacts.picked .btn[aria-pressed="false"] kbd { color: var(--muted); border-color: var(--line2); }
+  .spacts.picked .btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px currentColor; }
+  .spacts.picked .btn.got[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ok); }
+  .spans .asent { margin-top: 8px; border-top: 1px dashed var(--line2); padding-top: 10px; }
+  .spans .meta a { color: var(--muted); text-decoration: none; }
+  .sphint { text-align: center; margin-top: 8px; }
   .spans .meta .g1 { color: var(--ok); }
   .spans .meta .m1 { color: var(--bad); }
   @media (max-width: 640px) { .sphead { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sphead b { font-size: 21px; } }
@@ -2755,7 +2763,7 @@ const LEGEND = {
   recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["e"], "sentences"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
-  speed: [[["←"], "know"], [["→"], "don't know"], [["space"], "next"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
+  speed: [[["←"], "know"], [["→"], "don't know"], [["space"], "next"], [["e"], "sentence"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
   words: [[["j", "k"], "move"], [["↵"], "open"], [["y"], "known"], [["n"], "drill me"], [["r"], "recall"], [["D"], "drill list"], [["S"], "sentence drill"], [["esc"], "back"]],
@@ -4053,12 +4061,13 @@ function renderReview(r) {
 }
 
 /* ---------- timed recall: a pool of 20, scored by reaction time ---------- */
-// Every word in the site's kanji order (N5 kanji, N4, N3), then the other words (N5, then N4).
+// Every word in the site's kanji order, N4 kanji first (事, 会 → こと, 会う…), then N5, N3, then the
+// other words (N4, then N5).
 // The pool holds SP_POOL words; a word answered "Know" in under SP_FAST ms SP_NEED times is learned
 // (marked Known) and the next word in order joins. "Don't know" counts as SP_PENALTY in the average.
-const SKEY = "kanji-speed-v1", SP_POOL = 20, SP_FAST = 2000, SP_NEED = 5, SP_PENALTY = 5000;
+const SKEY = "kanji-speed-v1", SP_ORD = "n4-n5-n3", SP_POOL = 20, SP_FAST = 2000, SP_NEED = 5, SP_PENALTY = 5000;
 const SP = (() => {
-  const d = { pool: [], w: {}, all: { n: 0, sum: 0 }, best: null, runs: 0 };
+  const d = { pool: [], at: 0, w: {}, all: { n: 0, sum: 0 }, best: null, runs: 0 };
   try {
     const s = JSON.parse(store.get(SKEY) || "null");
     if (s && Array.isArray(s.pool)) {
@@ -4067,22 +4076,26 @@ const SP = (() => {
       if (s.all) d.all = { n: Number(s.all.n) || 0, sum: Number(s.all.sum) || 0 };
       d.best = Number(s.best) || null;
       d.runs = Number(s.runs) || 0;
+      d.at = Number(s.at) || 0;
+      // The order changed to N4 first: start the pool again (word progress is kept).
+      if (s.ord !== SP_ORD) { d.pool = []; d.at = 0; }
     }
   } catch (e) {}
   return d;
 })();
-const saveSP = () => store.set(SKEY, JSON.stringify(SP));
-let spRun = null;       // this visit: {n, sum, times: [last answers]}
-let spCard = null;      // {wi, t0, answered: null | {know, ms}}
-let spRaf = 0, spAuto = 0;
+const saveSP = () => store.set(SKEY, JSON.stringify(Object.assign({ ord: SP_ORD }, SP)));
+let spRun = null;       // this visit: {n, sum}
+let spCard = null;      // {wi, t0, answered: null | {know, ms}, sent, showSent, committed}
+let spRaf = 0;
 const spStat = wi => SP.w[wi] || (SP.w[wi] = { fast: 0, n: 0, sum: 0 });
 const spLearned = wi => (SP.w[wi] && SP.w[wi].fast >= SP_NEED);
 function spOrder() {
   const keep = wi => showGenki || !isGenki(wi);
   const seen = new Set(), out = [];
   const add = wi => { if (!seen.has(wi) && keep(wi)) { seen.add(wi); out.push(wi); } };
-  KANJI.forEach(e => e.words.forEach(add));
-  ["n5", "n4", "g", "x"].forEach(l => EXTRA_WIS.filter(wi => wordLv(wi) === l).forEach(add));
+  ["N4", "N5", "N3"].forEach(name => { const lv = LEVELS.find(l => l.name === name); if (lv) lv.kis.forEach(ki => KANJI[ki].words.forEach(add)); });
+  LEVELS.forEach(lv => lv.kis.forEach(ki => KANJI[ki].words.forEach(add)));
+  ["n4", "n5", "g", "x"].forEach(l => EXTRA_WIS.filter(wi => wordLv(wi) === l).forEach(add));
   return out;
 }
 function spFill() {
@@ -4095,52 +4108,81 @@ function spFill() {
   }
 }
 const fmtS = ms => ms == null ? "—" : (ms / 1000).toFixed(2) + "s";
+// Cards go through the pool in order (SP.at = position of the next card), wrapping at the end.
 function spNextCard() {
   const p = SP.pool;
   if (!p.length) { spCard = null; return; }
-  const recent = spRun.recent.slice(-Math.min(3, p.length - 1));
-  const opts = p.length > 1 ? p.filter(wi => !recent.includes(wi)) : p;
-  // Words with fewer fast answers come up a little more often.
-  const weight = wi => 1 + (SP_NEED - Math.min(SP_NEED, (SP.w[wi] || {}).fast || 0)) / 2;
-  let x = Math.random() * opts.reduce((t, wi) => t + weight(wi), 0), wi = opts[opts.length - 1];
-  for (const o of opts) { x -= weight(o); if (x < 0) { wi = o; break; } }
-  spCard = { wi, t0: 0, answered: null };
+  const i = (SP.at || 0) % p.length;
+  SP.at = i + 1;
+  spCard = { wi: p[i], t0: 0, answered: null, sent: null, showSent: false, committed: false };
 }
+// First click stops the clock. Until Next, the answer can still be switched (the time is kept).
 function spAnswer(know) {
-  if (!spCard || spCard.answered || !spCard.t0) return;
-  const ms = Math.min(performance.now() - spCard.t0, SP_PENALTY);
+  if (!spCard || !spCard.t0) return;
+  const first = !spCard.answered;
+  if (first) {
+    spCard.answered = { know, ms: Math.min(performance.now() - spCard.t0, SP_PENALTY) };
+    cancelAnimationFrame(spRaf);
+  } else if (spCard.answered.know === know) return;
+  else spCard.answered.know = know;
+  if (!know) spShowSent();
+  renderSpeed();
+  if (first && recallAudio) playWord(spCard.wi, app.querySelector(".spans [data-say]"));
+}
+function spShowSent() {
+  const c = spCard;
+  if (!c || !c.answered) return;
+  c.showSent = true;
+  if (c.sent) { renderSpeed(); return; }
+  c.sent = "loading";
+  const w = WORDLIST[c.wi];
+  loadBatch(batchOf(w)).then(data => {
+    const rows = data && data[w.id];
+    if (!Array.isArray(rows) || !rows.length) c.sent = "none";
+    else {
+      const n = Math.floor(Math.random() * rows.length);
+      c.sent = { jp: String(rows[n][0]), en: String(rows[n][1]), gr: String(rows[n][2] || ""), clip: n + 1 };
+    }
+    if (spCard === c && R.type === "speed") renderSpeed();
+  });
+}
+// The answer counts when you move on (or leave the page).
+function spCommit() {
+  const c = spCard;
+  if (!c || !c.answered || c.committed) return;
+  c.committed = true;
+  const { know, ms } = c.answered;
   const score = know ? ms : SP_PENALTY;
-  const wi = spCard.wi, st = spStat(wi);
+  const wi = c.wi, st = spStat(wi);
   st.n++; st.sum += score;
-  let learned = false;
+  spRun.n++; spRun.sum += score;
+  SP.all.n++; SP.all.sum += score;
+  if (spRun.n >= 20) { const avg = spRun.sum / spRun.n; if (SP.best == null || avg < SP.best) SP.best = avg; }
   if (know && ms < SP_FAST) {
     st.fast++;
-    if (st.fast >= SP_NEED) { learned = true; putMark(wi, "known"); saveP(); }
-  }
-  spRun.n++; spRun.sum += score; spRun.recent.push(wi); spRun.times.push({ wi, ms: score, know, fast: know && ms < SP_FAST });
-  SP.all.n++; SP.all.sum += score;
-  if (spRun.n >= 20) { const avg = spRun.sum / spRun.n; if (SP.best == null || avg < SP.best) { SP.best = avg; spRun.newBest = true; } }
-  spCard.answered = { know, ms, learned };
-  if (learned) {
-    spFill();
-    toast(WORDLIST[wi].plain + " learned · Known" + (SP.pool.length ? " · next word joins the pool" : ""));
+    if (st.fast >= SP_NEED) {
+      putMark(wi, "known");
+      saveP();
+      const idx = SP.pool.indexOf(wi);
+      spFill();
+      if (idx >= 0 && idx < SP.at) SP.at--;
+      toast(WORDLIST[wi].plain + " learned · Known" + (SP.pool.length ? " · next word joins the pool" : ""));
+      paintMarks();
+    }
   }
   saveSP();
-  cancelAnimationFrame(spRaf);
-  renderSpeed();
-  if (recallAudio) playWord(wi, app.querySelector(".spans [data-say]"));
-  paintMarks();
-  paintStatus();
-  // A quick "Know" moves on by itself; after "Don't know" the answer stays until you go on.
-  clearTimeout(spAuto);
-  if (know) { const c = spCard; spAuto = setTimeout(() => { if (spCard === c && R.type === "speed") spGo(); }, 900); }
 }
 function spGo() {
-  clearTimeout(spAuto);
   if (!spCard || !spCard.answered) return;
+  stopSpeech();
+  current = null;
+  spCommit();
   spNextCard();
   renderSpeed();
+  paintStatus();
 }
+window.addEventListener("hashchange", () => { if (R.type !== "speed" && spCard && spCard.answered) { spCommit(); spCard = null; } });
+window.addEventListener("pagehide", () => { if (spCard && spCard.answered) spCommit(); });
 function spTick() {
   const el = $("sptimer");
   if (!el || !spCard || spCard.answered) return;
@@ -4150,47 +4192,72 @@ function spTick() {
 }
 function renderSpeed() {
   window.scrollTo(0, 0);
-  if (!spRun) spRun = { n: 0, sum: 0, recent: [], times: [] };
+  if (!spRun) spRun = { n: 0, sum: 0 };
   spFill();
-  if (!spCard || (spCard.answered && !SP.pool.includes(spCard.wi) && !spCard.answered.learned)) spNextCard();
+  if (!spCard || (!spCard.answered && !SP.pool.includes(spCard.wi))) spNextCard();
   const avg = spRun.n ? spRun.sum / spRun.n : null;
   const allAvg = SP.all.n ? SP.all.sum / SP.all.n : null;
   const learnedN = Object.keys(SP.w).filter(k => SP.w[k].fast >= SP_NEED).length;
-  const order = spOrder();
+  const a = spCard && spCard.answered;
   const head = '<div class="sphead">' +
-    '<div class="sptime"><span class="label">Time</span><b id="sptimer">' + (spCard && spCard.answered ? fmtS(spCard.answered.know ? spCard.answered.ms : SP_PENALTY) : "0.00s") + '</b></div>' +
+    '<div class="sptime"><span class="label">Time</span><b id="sptimer">' + (a ? fmtS(a.ms) : "0.00s") + '</b></div>' +
     '<div class="spscore"><span class="label">Score · avg this run</span><b>' + fmtS(avg) + '</b><small>' + plural(spRun.n, "answer") + '</small></div>' +
     '<div class="spscore"><span class="label">Best run (20+)</span><b>' + fmtS(SP.best) + '</b><small>all-time avg ' + fmtS(allAvg) + '</small></div>' +
-    '<div class="spscore"><span class="label">Learned</span><b>' + learnedN + '</b><small>of ' + order.length + ' words</small></div></div>';
+    '<div class="spscore"><span class="label">Learned</span><b>' + learnedN + '</b><small>of ' + spOrder().length + ' words</small></div></div>';
   if (!spCard) {
     app.innerHTML = '<div class="wrap"><div class="dpage">' + head + '<p class="empty">Every word is learned or marked Known. Clear some Known marks (Progress, or Reset &amp; review) to play again.</p></div></div>';
     return;
   }
-  const wi = spCard.wi, w = WORDLIST[wi], st = SP.w[wi] || { fast: 0, n: 0, sum: 0 }, a = spCard.answered;
+  const wi = spCard.wi, w = WORDLIST[wi], st = SP.w[wi] || { fast: 0, n: 0, sum: 0 };
   const pips = Array.from({ length: SP_NEED }, (_, j) => '<i class="' + (j < st.fast ? "on" : "") + '"></i>').join("");
   const pool = SP.pool.map(x => { const f = (SP.w[x] || {}).fast || 0; return '<i style="--n:' + f + '"' + (x === wi ? ' class="c"' : '') + '></i>'; }).join("");
   let res = "";
   if (a) {
     const verdict = !a.know ? '<span class="m1">Don\'t know · counts ' + fmtS(SP_PENALTY) + '</span>'
-      : a.ms < SP_FAST ? '<span class="g1">' + fmtS(a.ms) + ' · fast</span>' : '<span>' + fmtS(a.ms) + ' · over 2s, doesn\'t count toward learned</span>';
+      : a.ms < SP_FAST ? '<span class="g1">' + fmtS(a.ms) + ' · fast' + (st.fast + 1 >= SP_NEED ? ' · learned when you go on' : ' · ' + (st.fast + 1) + ' / ' + SP_NEED) + '</span>'
+      : '<span>' + fmtS(a.ms) + ' · over 2s, doesn\'t count toward learned</span>';
+    let sent = "";
+    const sv = spCard.showSent ? spCard.sent : null;
+    if (sv === "loading") sent = '<p class="ask">Getting an example sentence…</p>';
+    else if (sv === "none") sent = '<p class="ask">No example sentence for this word.</p>';
+    else if (sv) sent = '<div class="asent"><span class="pcol"><button type="button" class="play audio" data-play="0" aria-label="Play the sentence" aria-pressed="false">▶</button>' + loopBtn(0) + '</span>' +
+      '<div><span class="sjp" lang="ja">' + toRuby(sv.jp) + '</span><span class="sen">' + esc(sv.en) + '</span>' + (sv.gr ? '<span class="sgr"><b>grammar</b>' + esc(sv.gr) + '</span>' : '') + '</div></div>';
     res = '<div class="dans spans"><span class="awrow">' + sayBtn(wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span><span class="ag">' + esc(w.gloss) + '</span>' +
-      '<div class="meta">' + verdict + (a.learned ? '<span class="g1">learned · marked Known</span>' : '') + '</div></div>';
+      '<div class="meta">' + verdict + '<a href="#w/' + wi + '">word page ↗</a></div>' + sent + '</div>';
   }
   app.innerHTML = '<div class="wrap"><div class="dpage sppage">' + head +
-    '<div class="rvpips sppool" title="The pool: each bar fills as a word gets fast answers (5 to learn it)">' + pool + '</div>' +
+    '<div class="rvpips sppool" title="The pool, in order: each bar fills as a word gets fast answers (5 to learn it)">' + pool + '</div>' +
     '<div class="dcard">' +
       '<div class="dkind"><span class="label">Timed recall · know it?</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
       '<div class="dq"><span class="big" lang="ja">' + esc(w.plain) + '</span>' + (a ? '' : '<p class="ask">Do you know its reading and meaning? Answer as fast as you can.</p>') + '</div>' + res +
     '</div>' +
-    (a ? '<div class="dacts"><button type="button" class="btn primary big" id="spnext">Next<kbd>space</kbd></button></div>'
-       : '<div class="spacts"><button type="button" class="btn got" id="spknow">✓ Know<kbd>←</kbd></button><button type="button" class="btn miss" id="spdont">✗ Don\'t know<kbd>→</kbd></button></div>') +
+    '<div class="spacts' + (a ? ' picked' : '') + '">' +
+      '<button type="button" class="btn got" id="spknow" aria-pressed="' + !!(a && a.know) + '">✓ Know<kbd>←</kbd></button>' +
+      '<button type="button" class="btn miss" id="spdont" aria-pressed="' + !!(a && !a.know) + '">✗ Don\'t know<kbd>→</kbd></button></div>' +
+    (a ? '<div class="dacts">' + (spCard.showSent ? '' : '<button type="button" class="btn" id="spsent">Example sentence<kbd>e</kbd></button>') +
+      '<button type="button" class="btn primary big" id="spnext">Next<kbd>space</kbd></button></div>' +
+      '<p class="note sphint">Got it wrong after all? Switch your answer before going on; the time is kept.</p>' : '') +
     '<div class="dfoot"><span>Pool of ' + SP.pool.length + ' · learned = ' + SP_NEED + ' answers under ' + SP_FAST / 1000 + 's · Don\'t know counts ' + SP_PENALTY / 1000 + 's</span>' +
-      '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button></div>' +
+      '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
+      (a && spCard.sent && spCard.sent.jp ? speedBtn() : '') + '</div>' +
     '</div></div>';
   $("daudio").addEventListener("click", toggleRecallAudio);
-  if (a) { $("spnext").addEventListener("click", spGo); if (!a.know) $("spnext").focus({ preventScroll: true }); return; }
   $("spknow").addEventListener("click", () => spAnswer(true));
   $("spdont").addEventListener("click", () => spAnswer(false));
+  if (a) {
+    $("spnext").addEventListener("click", spGo);
+    $("spnext").focus({ preventScroll: true });
+    if ($("spsent")) $("spsent").addEventListener("click", spShowSent);
+    if (spCard.showSent && spCard.sent && spCard.sent.jp) {
+      current = { word: w, items: [spCard.sent], clip: [spCard.sent.clip] };
+      refreshAudio();
+      $("speed").addEventListener("click", nextSpeed);
+      wpage().addEventListener("click", e => { if (e.target.closest(".play")) playSentence(0); });
+      const token = viewToken;
+      Promise.all([loadRecorded(), readyTts()]).then(() => { if (token === viewToken) refreshAudio(); });
+    }
+    return;
+  }
   // The clock starts once the card is on screen.
   requestAnimationFrame(() => { if (spCard && !spCard.answered && spCard.wi === wi) { spCard.t0 = performance.now(); spTick(); } });
 }
@@ -4443,7 +4510,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
-      sec("Timed recall", [[["←", "f", "1"], "Know"], [["→", "j", "2"], "Don't know"], [["space"], "Next card"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
+      sec("Timed recall", [[["←", "f", "1"], "Know (or switch to Know)"], [["→", "j", "2"], "Don't know (or switch to it)"], [["space"], "Next card"], [["e"], "Example sentence"], [["p"], "Play the sentence"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (first try, or 3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
@@ -4578,9 +4645,12 @@ document.addEventListener("keydown", e => {
     if (key === " " || key === "Enter") { handled(); return; }
   }
   if (page === "speed" && spCard) {
-    if (!spCard.answered && (key === "ArrowLeft" || key === "1" || key === "f")) { handled(); spAnswer(true); return; }
-    if (!spCard.answered && (key === "ArrowRight" || key === "2" || key === "j")) { handled(); spAnswer(false); return; }
-    if (spCard.answered && (key === " " || key === "Enter" || key === "ArrowLeft" || key === "ArrowRight")) { handled(); spGo(); return; }
+    if (key === "ArrowLeft" || key === "1" || key === "f" || (spCard.answered && key === "y")) { handled(); spAnswer(true); return; }
+    if (key === "ArrowRight" || key === "2" || key === "j" || (spCard.answered && key === "n")) { handled(); spAnswer(false); return; }
+    if (spCard.answered && (key === " " || key === "Enter")) { handled(); spGo(); return; }
+    if (spCard.answered && key === "e") { handled(); spShowSent(); return; }
+    if (spCard.answered && key === "p" && current) { handled(); playSentence(0); return; }
+    if (spCard.answered && key === "x" && current) { handled(); nextSpeed(); return; }
     if ((key === "p" || key === "w") && spCard.answered) { handled(); playWord(spCard.wi, app.querySelector(".spans [data-say]")); return; }
     if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === " " || key === "Enter" || key === "k") { handled(); return; }
