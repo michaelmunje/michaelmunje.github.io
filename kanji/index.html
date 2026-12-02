@@ -735,6 +735,12 @@
   .wlist .side { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
   .sec { margin-top: 30px; }
   .sec > .label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .rvbar { margin-top: 10px; height: 6px; }
+  .dsum .rvbar { margin-top: 14px; }
+  .rvpips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .rvpips i { width: 24px; height: 5px; border-radius: 3px; background: linear-gradient(to right, var(--ok) calc(var(--n) * 33.34%), var(--line2) 0); }
+  .rvpips i.c { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .herobtns { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
 
   /* ---------- progress ---------- */
   .ptable { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); overflow: hidden; font-size: 13.5px; }
@@ -2610,6 +2616,7 @@ function parseHash() {
   if (parts[0] === "r" && parts[1] && parts[1][0] === "k" && KANJI[Number(parts[1].slice(1))]) return { type: "recall", key: parts[1] };
   if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
   if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
+  if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
   if (parts[0] === "drill") return { type: "drill" };
   if (parts[0] === "progress") return { type: "progress" };
   const lv = LEVELS.find(l => l.slug === parts[0]);
@@ -2627,7 +2634,7 @@ function go(hash, replace) {
   else location.hash = hash;
 }
 function parentHash(r) {
-  if (r.type === "recall" && r.f) return wordsHash(r.f);
+  if ((r.type === "recall" || r.type === "review") && r.f) return wordsHash(r.f);
   if (r.type === "word" && sideKanjiFor(r) == null) return wordsHash(listFor(r.wi).f);
   if (r.type === "word" || r.type === "recall") {
     const ki = r.type === "word" ? sideKanjiFor(r) : Number(r.key.slice(1));
@@ -2669,6 +2676,7 @@ function render() {
   else if (R.type === "drill") renderDrill();
   else if (R.type === "progress") renderProgress();
   else if (R.type === "words") renderWords(R);
+  else if (R.type === "review") renderReview(R);
   else renderRecall(R);
   $("progbtn").setAttribute("aria-current", R.type === "progress" ? "page" : "false");
   paintMarks();
@@ -2706,6 +2714,9 @@ function paintPath() {
     }
     if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
     else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + SITE; }
+  } else if (r.type === "review") {
+    html += s + a("#words", "words") + s + a(wordsHash(r.f), esc(wordsTitle(r.f).toLowerCase()), "mid") + s + '<span class="cur">review</span>';
+    title = "Review · " + wordsTitle(r.f) + " · " + SITE;
   } else if (r.type === "drill") { html += s + '<span class="cur">drill</span>'; title = "Drill · " + SITE; }
   else if (r.type === "progress") { html += s + '<span class="cur">progress</span>'; title = "Progress · " + SITE; }
   $("path").innerHTML = html;
@@ -2723,6 +2734,7 @@ const LEGEND = {
   word: [[["y"], "known"], [["n"], "drill me"], [["j", "k"], "sentence"], [["↵"], "english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "word"], [["esc"], "back"]],
   recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["e"], "sentences"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
+  review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
   words: [[["j", "k"], "move"], [["↵"], "open"], [["y"], "known"], [["n"], "drill me"], [["r"], "recall"], [["D"], "drill list"], [["S"], "sentence drill"], [["esc"], "back"]],
@@ -2744,6 +2756,7 @@ function paintStatus() {
   else if (R.type === "drill") where = S && S.cards ? (S.done ? "done · " : Math.min(S.i + 1, S.cards.length) + "/" + S.cards.length + " · ") + S.got + " right" : plural(wordsMarked("drill").length, "word") + " marked drill me";
   else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
   else if (R.type === "words") where = wordsTitle(R.f) + " · " + plural(wordsOf(R.f).length, "word");
+  else if (R.type === "review") { const rs = reviewFor(R.f); where = wordsTitle(R.f) + (rs ? " · " + rs.known + " / " + rs.total + " known" + (rs.cur ? " · " + rs.active.length + " in the set" : " · done") : ""); }
   else where = R.f ? wordsTitle(R.f) : R.key;
   $("statusline").innerHTML = '<span class="modebadge">' + esc(mode) + '</span><span class="where">' + esc(where) + '</span>' +
     '<span class="keys">' + LEGEND[lk].map(x => K(x[0], x[1])).join("") + '</span>';
@@ -2767,7 +2780,7 @@ function renderHome() {
       '<div class="total"><b>' + (WORDLIST.length * 10).toLocaleString("en") + '</b><span>sentences</span></div>' +
       '<a class="total ok" href="#progress"><b>' + c.known + '</b><span>known</span></a>' +
       '<a class="total dr" href="#drill"><b>' + c.drill + '</b><span>drill me</span></a>' +
-    '</div></section>' +
+    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a></div></section>' +
     '<div class="sechead"><span class="label">Levels</span><span class="legendmarks"><span><i class="dot known"></i>tile tint = share of words known</span><span class="ktip"><i class="dot drill"></i>dot = has Drill me words</span></span></div>' +
     '<div class="levels">' + LEVELS.map(lv => {
       const lc = countMarks(visW(lv.words));
@@ -2870,6 +2883,7 @@ function renderWords(r) {
     '<div class="toolbar"><a class="btn primary" href="#r' + wordsHash(f).slice(1) + '">Recall<kbd>r</kbd></a>' +
       '<button type="button" class="btn" id="ldrill">◎ Drill this list<kbd>D</kbd></button>' +
       '<button type="button" class="btn" id="lsent">Sentence drill<kbd>S</kbd></button>' +
+      '<a class="btn" href="' + reviewHash(f) + '">' + reviewLabel(f) + '</a>' +
       '<span class="spacer"></span><span class="legendmarks"><span><kbd>y</kbd> ' + MK.known + ' known</span><span><kbd>n</kbd> ' + MK.drill + ' drill me</span></span></div>';
   if (!list.length) html += '<p class="empty">No words here' + (showGenki ? '' : ' (Genki-only words are hidden: <b>G</b> at the top left)') + '.</p>';
   LV_GROUPS.forEach(([k, name]) => {
@@ -3859,6 +3873,161 @@ function renderDrillSummary() {
   }));
 }
 
+/* ---------- reset & review: recall a list until every word has been right REVIEW_NEED times ---------- */
+// Sessions are saved per list (localStorage), so a long review can be continued later and reviewing
+// one list doesn't lose another. REVIEWS = {"#review/…": session}; a session is
+// {scope, title, total, queue: [words not dealt yet], active: [the current set], n: {wi: right answers},
+//  miss: {wi: misses}, recent: [last words shown], cur: {wi, type} | null (null = finished), known, right, wrong}
+const RKEY = "kanji-review-v2", REVIEW_SET = 20, REVIEW_NEED = 3;
+const REVIEWS = (() => {
+  const out = {};
+  try {
+    const d = JSON.parse(store.get(RKEY) || "{}");
+    const ok = wi => Number.isInteger(wi) && WORDLIST[wi];
+    Object.keys(d || {}).forEach(k => {
+      const v = d[k];
+      if (!v || !Array.isArray(v.active) || !Array.isArray(v.queue)) return;
+      v.active = v.active.filter(ok); v.queue = v.queue.filter(ok);
+      if (v.cur && !ok(v.cur.wi)) v.cur = null;
+      out[k] = v;
+    });
+  } catch (e) {}
+  return out;
+})();
+let RV = null;   // the session on screen
+let rvRevealed = false;
+const saveRV = () => store.set(RKEY, JSON.stringify(REVIEWS));
+const reviewHash = f => "#review" + wordsHash(f).slice(6);
+const reviewFor = f => REVIEWS[reviewHash(f)] || null;
+const reviewLabel = f => { const s = reviewFor(f); return s && s.cur ? "↻ Continue review (" + s.known + " / " + s.total + ")" : "↻ Reset & review"; };
+function reviewTopUp() { while (RV.active.length < REVIEW_SET && RV.queue.length) RV.active.push(RV.queue.shift()); }
+function reviewNext() {
+  const a = RV.active;
+  if (!a.length) { RV.cur = null; return; }
+  // Don't repeat the last few words; words with fewer right answers and more misses come up more often.
+  const avoid = new Set(a.length > 1 ? RV.recent.slice(-Math.min(4, a.length - 1)) : []);
+  const opts = a.filter(wi => !avoid.has(wi));
+  const weight = wi => (REVIEW_NEED - (RV.n[wi] || 0)) + Math.min(RV.miss[wi] || 0, 3);
+  let x = Math.random() * opts.reduce((t, wi) => t + weight(wi), 0), wi = opts[opts.length - 1];
+  for (const o of opts) { x -= weight(o); if (x < 0) { wi = o; break; } }
+  // Alternate the prompt: the word itself, then its English, then the word again.
+  RV.cur = { wi, type: (RV.n[wi] || 0) % 2 ? "mean" : "word" };
+}
+function startReview(f) {
+  const list = wordsOf(f);
+  if (!list.length) { toast("No words in this list"); return; }
+  const c = countMarks(list);
+  if (!confirm("Reset & review " + plural(list.length, "word") + "?\n\nThis clears the Known / Drill me marks on " + (c.known + c.drill) + " of them (drill history is kept). " +
+    "Words are then marked Known again after " + REVIEW_NEED + " right answers.")) return;
+  list.forEach(wi => { if (markOf(wi)) putMark(wi, ""); });
+  saveP();
+  // N5 first, then N4, then the rest; shuffled within each level.
+  const queue = [];
+  LV_GROUPS.forEach(([k]) => queue.push(...shuffled(list.filter(wi => wordLv(wi) === k))));
+  RV = REVIEWS[reviewHash(f)] = { scope: reviewHash(f), title: wordsTitle(f), total: list.length, queue, active: [], n: {}, miss: {}, recent: [], cur: null, known: 0, right: 0, wrong: 0, started: Date.now() };
+  reviewTopUp();
+  reviewNext();
+  saveRV();
+  rvRevealed = false;
+  paintMarks();
+  if (location.hash === RV.scope) render(); else go(RV.scope);
+}
+function reviewReveal() {
+  if (!RV || !RV.cur || rvRevealed) return;
+  rvRevealed = true;
+  renderReview(R);
+  if (recallAudio) playWord(RV.cur.wi, app.querySelector(".dans [data-say]"));
+  paintMarks();
+}
+function reviewAnswer(got) {
+  if (!RV || !RV.cur || !rvRevealed) return;
+  stopSpeech();
+  const wi = RV.cur.wi;
+  recordResult(wi, got);
+  RV.recent.push(wi);
+  if (RV.recent.length > 8) RV.recent.shift();
+  if (got) {
+    RV.right++;
+    RV.n[wi] = (RV.n[wi] || 0) + 1;
+    if (RV.n[wi] >= REVIEW_NEED) {
+      putMark(wi, "known");
+      saveP();
+      RV.active = RV.active.filter(x => x !== wi);
+      RV.known++;
+      const waiting = RV.queue.length;
+      reviewTopUp();
+      toast(WORDLIST[wi].plain + " is Known" + (RV.queue.length < waiting ? " · a new word joins the set" : ""));
+    }
+  } else {
+    RV.wrong++;
+    RV.miss[wi] = (RV.miss[wi] || 0) + 1;
+    if (markOf(wi) !== "drill") { putMark(wi, "drill"); saveP(); }
+  }
+  reviewNext();
+  rvRevealed = false;
+  saveRV();
+  renderReview(R);
+  paintMarks();
+  paintStatus();
+}
+function renderReview(r) {
+  window.scrollTo(0, 0);
+  const f = r.f, s = RV = reviewFor(f), list = wordsOf(f), title = esc(wordsTitle(f));
+  if (!s) {
+    const c = countMarks(list);
+    app.innerHTML = '<div class="wrap"><div class="dpage dstart">' +
+      '<span class="label">Reset &amp; review</span><h1>' + title + '</h1>' +
+      '<p class="lede">Clears the Known and Drill me marks on these words, then recalls them one card at a time, starting with a set of ' + REVIEW_SET + ' (N5 first). ' +
+      'Each card shows the word or its English: say the answer, reveal, and mark it. After ' + REVIEW_NEED + ' right answers a word is marked Known and leaves the set, and the next word joins it. ' +
+      'Misses are marked Drill me and keep coming back until you get them. Your place is saved, so you can stop and continue later.</p>' +
+      '<div class="opts"><button type="button" class="opt nav" id="rvgo"' + (list.length ? '' : ' disabled') + '><b>Reset marks &amp; start</b><small>' +
+        (c.known + c.drill ? c.known + ' Known and ' + c.drill + ' Drill me marks will be cleared' : 'None of these words are marked yet') + '</small><span class="n">' + list.length + '</span></button></div>' +
+      '<p class="note" style="margin-top:14px">To review part of the list (only verbs, only N5…), open it under <a href="#words">Words</a> and use Reset &amp; review there.</p>' +
+      '</div></div>';
+    $("rvgo").addEventListener("click", () => startReview(f));
+    $("rvgo").focus({ preventScroll: true });
+    return;
+  }
+  const bar = '<div class="sbar rvbar" title="' + s.known + ' of ' + s.total + ' known"><i class="k" style="width:' + (s.known / s.total * 100).toFixed(2) + '%"></i></div>';
+  if (!s.cur) {
+    const missed = Object.keys(s.miss).map(Number).filter(wi => WORDLIST[wi]).sort((a, b) => s.miss[b] - s.miss[a]).slice(0, 30);
+    app.innerHTML = '<div class="wrap"><div class="dpage dsum">' +
+      '<span class="label">Reset &amp; review · ' + title + '</span><h1>Review done</h1>' +
+      '<div class="bigscore"><b>' + s.known + ' / ' + s.total + '</b><span>words Known · ' + s.right + ' right, ' + s.wrong + ' missed</span></div>' + bar +
+      '<div class="sumacts"><button type="button" class="btn" id="rvagain">Reset &amp; review again</button><a class="btn" href="#progress">Progress<kbd>g p</kbd></a></div>' +
+      (missed.length ? '<section class="sec"><div class="label"><span>Missed most on the way</span><span>' + missed.length + '</span></div><ul class="wlist">' +
+        missed.map(wi => wlistRow(wi, '<span class="wn">missed ' + s.miss[wi] + '×</span>')).join("") + '</ul></section>' : '') +
+      '</div></div>';
+    $("rvagain").addEventListener("click", () => startReview(f));
+    return;
+  }
+  const wi = s.cur.wi, w = WORDLIST[wi], type = s.cur.type, k = s.n[wi] || 0;
+  const pips = s.active.map(x => '<i style="--n:' + (s.n[x] || 0) + '"' + (x === wi ? ' class="c"' : '') + '></i>').join("");
+  const q = type === "word" ? '<span class="big" lang="ja">' + esc(w.plain) + '</span>' : '<span class="en">' + esc(w.gloss) + '</span>';
+  const ans = rvRevealed ? '<div class="dans"><span class="awrow">' + sayBtn(wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span><span class="ag">' + esc(w.gloss) + '</span>' +
+    '<div class="meta">' + tagHtml(w.tag) + '<span class="mks-wrap">' + mkHtml(wi) + '</span><span>' + k + ' / ' + REVIEW_NEED + ' right this review' + (s.miss[wi] ? ' · missed ' + s.miss[wi] + '×' : '') + '</span></div></div>' : '';
+  app.innerHTML = '<div class="wrap"><div class="dpage">' +
+    '<div class="dtop"><span class="label">Reset &amp; review</span><span>' + title + '</span>' +
+      '<span class="score"><span><b>' + s.known + '</b> / ' + s.total + ' known</span><span class="g1"><b>' + s.right + '</b> right</span><span class="m1"><b>' + s.wrong + '</b> missed</span></span></div>' +
+    bar + '<div class="rvpips" title="The current set: each bar fills as a word gets right answers">' + pips + '</div>' +
+    '<div class="dcard">' +
+      '<div class="dkind"><span class="label">' + TYPE_LABEL[type] + '</span>' + (rvRevealed ? '<a href="#w/' + wi + '">word page ↗</a>' : '') + '</div>' +
+      '<div class="dq">' + q + (rvRevealed ? '' : '<p class="ask">' + TYPE_ASK[type] + '</p>') + '</div>' + ans +
+    '</div>' +
+    '<div class="dacts">' + (rvRevealed
+      ? '<button type="button" class="btn got" id="rvgot">✓ Got it<kbd>y</kbd></button><button type="button" class="btn miss" id="rvmiss">✗ Missed<kbd>n</kbd></button>'
+      : '<button type="button" class="btn primary big" id="rvreveal">Reveal<kbd>space</kbd></button>') + '</div>' +
+    '<div class="dfoot"><span>' + plural(s.active.length, "word") + ' in the set · ' + s.queue.length + ' waiting</span>' +
+      '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
+      '<button type="button" class="btn" id="rvover">Start over</button></div>' +
+    '</div></div>';
+  $("daudio").addEventListener("click", toggleRecallAudio);
+  $("rvover").addEventListener("click", () => startReview(f));
+  if ($("rvreveal")) { $("rvreveal").addEventListener("click", reviewReveal); $("rvreveal").focus({ preventScroll: true }); }
+  if ($("rvgot")) $("rvgot").addEventListener("click", () => reviewAnswer(true));
+  if ($("rvmiss")) $("rvmiss").addEventListener("click", () => reviewAnswer(false));
+}
+
 /* ---------- progress page ---------- */
 function renderProgress() {
   const all = WORDLIST.map(w => w.i);
@@ -3877,7 +4046,7 @@ function renderProgress() {
     '<div class="pagehead"><div><h1>Progress</h1>' +
     '<p class="stats"><span class="ok"><b>' + tot.known + '</b> known</span><span class="dr"><b>' + tot.drill + '</b> drill me</span><span><b>' + tot.none + '</b> unmarked</span>' +
     '<span><b>' + acc + '</b> drill accuracy (' + got + ' / ' + (got + missed) + ')</span><span><b>' + drilled + '</b> words drilled</span></p></div>' +
-    '<button type="button" class="btn primary" id="pdrill">Drill me (' + tot.drill + ')<kbd>d</kbd></button></div>' +
+    '<div class="datab" style="margin:0"><a class="btn" href="#review">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><button type="button" class="btn primary" id="pdrill">Drill me (' + tot.drill + ')<kbd>d</kbd></button></div></div>' +
     (storageOK ? '' : '<p class="pwarn">This browser isn\'t letting the page save anything, so marks and results last only until the tab closes. Export before you leave.</p>') +
     '<div class="label" style="margin:0 0 8px">Words by level: marks</div><table class="ptable"><thead><tr><th>Level</th><th>Words</th><th>Known</th><th>Drill me</th><th>Unmarked</th><th class="hidesm">Known %</th><th class="hidesm">Known / drill me</th></tr></thead><tbody>' +
       LEVELS.map(lv => row(lv.name, lv.words)).join("") + (EXTRA_WIS.length ? row('<a href="#words/other">Other words</a>', EXTRA_WIS) : '') + '</tbody><tfoot>' + row("All", all) + '</tfoot></table>' +
@@ -3949,6 +4118,7 @@ WORDLIST.forEach(w => {
 const COMMANDS = [
   { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
   { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
+  { kind: "CMD", label: "Reset & review all", sub: "clear marks, recall every word until it is right 3 times", meta: "", href: "#review", rank: 0 },
   { kind: "CMD", label: "Export progress", sub: "download a JSON file", meta: "", run: exportP, rank: 0 },
   { kind: "CMD", label: "Import progress", sub: "merge a JSON file", meta: "", run: () => $("importfile").click(), rank: 0 },
   { kind: "CMD", label: "Switch light / dark / auto", sub: "theme", meta: "t", run: toggleTheme, rank: 0 },
@@ -3977,7 +4147,7 @@ function scoreEn(f, q) {
   if (new RegExp("\\b" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(f)) return 50;
   return q.length >= 3 && f.includes(q) ? 18 : 0;
 }
-const BASE_CMDS = ["Drill me", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
+const BASE_CMDS = ["Drill me", "Reset & review all", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
 function search(raw) {
   const q = raw.trim().toLowerCase();
   if (!q) {
@@ -4101,6 +4271,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
+      sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
       sec("Kanji list", [[["j", "k"], "Next / previous kanji"], [["h", "l"], "Previous / next word"], [["y"], "Mark the word Known (again to clear)"], [["n"], "Mark the word Drill me (again to clear)"], [["↵"], "Open word (reveals first when hidden)"], [["space"], "Reveal / hide the row"], [["1", "2", "3", "4"], "English · Kanji · +Reading · All"], [["m"], "Next mode"], [["s"], "Shuffle"], [["u"], "Original order"], [["r"], "Recall this kanji"], [["D"], "Drill this level"], [["o"], "Open on kanjikana"], [["[", "]"], "Previous / next level"]]) +
@@ -4231,6 +4402,14 @@ document.addEventListener("keydown", e => {
     if ((key === "p" || key === "w") && S.revealed) { handled(); playWord(S.cards[S.i].wi, app.querySelector(".dans [data-say]")); return; }
     if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === "x") { handled(); nextSpeed(); return; }
+    if (key === " " || key === "Enter") { handled(); return; }
+  }
+  if (page === "review" && RV && RV === reviewFor(R.f) && RV.cur) {
+    if (!rvRevealed && (key === " " || key === "Enter")) { handled(); reviewReveal(); return; }
+    if (rvRevealed && (key === "y" || key === "1")) { handled(); reviewAnswer(true); return; }
+    if (rvRevealed && (key === "n" || key === "2")) { handled(); reviewAnswer(false); return; }
+    if ((key === "p" || key === "w") && rvRevealed) { handled(); playWord(RV.cur.wi, app.querySelector(".dans [data-say]")); return; }
+    if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === " " || key === "Enter") { handled(); return; }
   }
   if (page === "drill" && !S) {
