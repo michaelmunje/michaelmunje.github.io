@@ -16,9 +16,11 @@ It is a plain static site: no server, no accounts, no build step.
   question word, u number, f counter / prefix / suffix, e expression, j interjection). `#words/verb`,
   `#words/other/n5` and so on list them, with recall and drills for each list.
 - **Timed recall:** `#speed` is a game over a pool of 20 words, taken in the site's kanji order (N4
-  first, then N5, then the other words). Cards come up shuffled within the pool. Each card is timed until you click Know or Don't know (you can switch before going
-  on; Don't know shows an example sentence); the score is the average time (Don't know counts 5 s). Five Know answers under 2 s mark a word Known and the next word
-  joins the pool. Saved in the browser (`kanji-speed-v1`).
+  first, then N5, then the other words), shuffled within the pool. Space stops the clock and shows the
+  answer; space again goes on. The score is the average time (capped at 5 s). If you got it wrong,
+  "Got it wrong" (`n`) counts the card as 5 s. Slow or wrong answers show an example sentence. Five
+  answers under 2 s mark a word Known and the next word joins the pool. Hard mode (`h`) shows the word
+  at sentence size. Saved in the browser (`kanji-speed-v1`).
 - **Reset & review:** `#review` (all words) or `#review/<list>` (e.g. `#review/verb`) clears the marks on
   those words, then recalls them in a set of 20 (N5 first). A word right on the first try, or after
   three right answers once missed, is marked Known and the next word joins the set; misses are marked Drill me. Each list's session is saved in
