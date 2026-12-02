@@ -762,6 +762,9 @@
   .spans .asent { margin-top: 8px; border-top: 1px dashed var(--line2); padding-top: 10px; }
   .spans .meta a { color: var(--muted); text-decoration: none; }
   .sphint { text-align: center; margin-top: 8px; }
+  .sppage.hard .dq .big { font: 400 22px/1.9 var(--font-jp); }
+  .sppage.hard .dcard { min-height: 220px; }
+  #sphard[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   .spans .meta .g1 { color: var(--ok); }
   .spans .meta .m1 { color: var(--bad); }
   @media (max-width: 640px) { .sphead { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sphead b { font-size: 21px; } }
@@ -987,6 +990,7 @@
     .wpage:not(.has-tts) ol.slist > li { grid-template-columns: minmax(0, 1fr); }
     .sn { display: none; }
     .sjp { font-size: 18.5px; }
+    .sppage.hard .dq .big { font-size: 18.5px; }
     .rhead { padding-top: 24px; gap: 14px; }
     .path .mid { display: none; }
     .rtitle { font-size: 36px; }
@@ -2763,7 +2767,7 @@ const LEGEND = {
   recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["e"], "sentences"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
-  speed: [[["←"], "know"], [["→"], "don't know"], [["space"], "next"], [["e"], "sentence"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
+  speed: [[["←"], "know"], [["→"], "don't know"], [["space"], "next"], [["e"], "sentence"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
   words: [[["j", "k"], "move"], [["↵"], "open"], [["y"], "known"], [["n"], "drill me"], [["r"], "recall"], [["D"], "drill list"], [["S"], "sentence drill"], [["esc"], "back"]],
@@ -4087,6 +4091,15 @@ const saveSP = () => store.set(SKEY, JSON.stringify(Object.assign({ ord: SP_ORD 
 let spRun = null;       // this visit: {n, sum}
 let spCard = null;      // {wi, t0, answered: null | {know, ms}, sent, showSent, committed}
 let spRaf = 0;
+let spHard = store.get("kanji-speed-hard") === "on";   // hard mode: the word in normal sentence-sized text
+function toggleSpHard() {
+  spHard = !spHard;
+  store.set("kanji-speed-hard", spHard ? "on" : "off");
+  const pg = app.querySelector(".sppage"), b = $("sphard");
+  if (pg) pg.classList.toggle("hard", spHard);
+  if (b) b.setAttribute("aria-pressed", String(spHard));
+  toast("Hard mode " + (spHard ? "on: small text" : "off"));
+}
 const spStat = wi => SP.w[wi] || (SP.w[wi] = { fast: 0, n: 0, sum: 0 });
 const spLearned = wi => (SP.w[wi] && SP.w[wi].fast >= SP_NEED);
 function spOrder() {
@@ -4233,7 +4246,7 @@ function renderSpeed() {
     res = '<div class="dans spans"><span class="awrow">' + sayBtn(wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span><span class="ag">' + esc(w.gloss) + '</span>' +
       '<div class="meta">' + verdict + '<a href="#w/' + wi + '">word page ↗</a></div>' + sent + '</div>';
   }
-  app.innerHTML = '<div class="wrap"><div class="dpage sppage">' + head +
+  app.innerHTML = '<div class="wrap"><div class="dpage sppage' + (spHard ? ' hard' : '') + '">' + head +
     '<div class="rvpips sppool" title="The pool, in order: each bar fills as a word gets fast answers (5 to learn it)">' + pool + '</div>' +
     '<div class="dcard">' +
       '<div class="dkind"><span class="label">Timed recall · know it?</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
@@ -4246,10 +4259,12 @@ function renderSpeed() {
       '<button type="button" class="btn primary big" id="spnext">Next<kbd>space</kbd></button></div>' +
       '<p class="note sphint">Got it wrong after all? Switch your answer before going on; the time is kept.</p>' : '') +
     '<div class="dfoot"><span>Pool of ' + SP.pool.length + ' · learned = ' + SP_NEED + ' answers under ' + SP_FAST / 1000 + 's · Don\'t know counts ' + SP_PENALTY / 1000 + 's</span>' +
+      '<button type="button" class="btn" id="sphard" aria-pressed="' + spHard + '" title="Show the word at normal sentence size">Hard mode<kbd>h</kbd></button>' +
       '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
       (a && spCard.sent && spCard.sent.jp ? speedBtn() : '') + '</div>' +
     '</div></div>';
   $("daudio").addEventListener("click", toggleRecallAudio);
+  $("sphard").addEventListener("click", toggleSpHard);
   $("spknow").addEventListener("click", () => spAnswer(true));
   $("spdont").addEventListener("click", () => spAnswer(false));
   if (a) {
@@ -4518,7 +4533,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
-      sec("Timed recall", [[["←", "f", "1"], "Know (or switch to Know)"], [["→", "j", "2"], "Don't know (or switch to it)"], [["space"], "Next card"], [["e"], "Example sentence"], [["p"], "Play the sentence"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
+      sec("Timed recall", [[["←", "f", "1"], "Know (or switch to Know)"], [["→", "j", "2"], "Don't know (or switch to it)"], [["space"], "Next card"], [["e"], "Example sentence"], [["p"], "Play the sentence"], [["h"], "Hard mode (small text)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (first try, or 3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
@@ -4661,6 +4676,7 @@ document.addEventListener("keydown", e => {
     if (spCard.answered && key === "x" && current) { handled(); nextSpeed(); return; }
     if ((key === "p" || key === "w") && spCard.answered) { handled(); playWord(spCard.wi, app.querySelector(".spans [data-say]")); return; }
     if (key === "s") { handled(); toggleRecallAudio(); return; }
+    if (key === "h") { handled(); toggleSpHard(); return; }
     if (key === " " || key === "Enter" || key === "k") { handled(); return; }
   }
   if (page === "review" && RV && RV === reviewFor(R.f) && RV.cur) {
