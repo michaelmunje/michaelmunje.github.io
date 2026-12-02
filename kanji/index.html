@@ -4108,13 +4108,20 @@ function spFill() {
   }
 }
 const fmtS = ms => ms == null ? "—" : (ms / 1000).toFixed(2) + "s";
-// Cards go through the pool in order (SP.at = position of the next card), wrapping at the end.
+// The pool is filled in kanji order; cards inside it come up in random order. Every word in the pool
+// comes up once before any repeats (a shuffled deck), and the last card is never the next one.
+let spDeck = [], spLast = null;
 function spNextCard() {
   const p = SP.pool;
   if (!p.length) { spCard = null; return; }
-  const i = (SP.at || 0) % p.length;
-  SP.at = i + 1;
-  spCard = { wi: p[i], t0: 0, answered: null, sent: null, showSent: false, committed: false };
+  spDeck = spDeck.filter(wi => p.includes(wi));
+  if (!spDeck.length) {
+    spDeck = shuffled(p);
+    if (spDeck.length > 1 && spDeck[0] === spLast) spDeck.push(spDeck.shift());
+  }
+  const wi = spDeck.shift();
+  spLast = wi;
+  spCard = { wi, t0: 0, answered: null, sent: null, showSent: false, committed: false };
 }
 // First click stops the clock. Until Next, the answer can still be switched (the time is kept).
 function spAnswer(know) {
@@ -4163,9 +4170,10 @@ function spCommit() {
     if (st.fast >= SP_NEED) {
       putMark(wi, "known");
       saveP();
-      const idx = SP.pool.indexOf(wi);
       spFill();
-      if (idx >= 0 && idx < SP.at) SP.at--;
+      // The new word joins this round of the deck at a random place.
+      const nw = SP.pool.filter(x => !spDeck.includes(x) && x !== wi && x !== spLast);
+      nw.forEach(x => spDeck.splice(Math.floor(Math.random() * (spDeck.length + 1)), 0, x));
       toast(WORDLIST[wi].plain + " learned · Known" + (SP.pool.length ? " · next word joins the pool" : ""));
       paintMarks();
     }
