@@ -768,6 +768,8 @@
   .sppage .dans .asent { grid-template-columns: 30px minmax(0, 1fr); }
   .sppage:not(.has-tts) .pcol { display: flex; }
   .sppage:not(.furi) .asent rt { display: none; }
+  .sppage:not(.en) .asent .sen, .sppage:not(.en) .asent .sgr { display: none; }
+  .en-btn { font: 600 9.5px/1 var(--font-mono); letter-spacing: .02em; }
   .furi-btn { font: 500 12.5px/1 var(--font-jp); }
   .spans .meta .g1 { color: var(--ok); }
   .spans .meta .m1 { color: var(--bad); }
@@ -2771,7 +2773,7 @@ const LEGEND = {
   recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["e"], "sentences"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
-  speed: [[["space"], "answer / next"], [["n"], "got it wrong"], [["e"], "sentence"], [["f"], "furigana"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
+  speed: [[["space"], "answer / next"], [["n"], "got it wrong"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
   words: [[["j", "k"], "move"], [["↵"], "open"], [["y"], "known"], [["n"], "drill me"], [["r"], "recall"], [["D"], "drill list"], [["S"], "sentence drill"], [["esc"], "back"]],
@@ -4103,6 +4105,14 @@ function toggleSpFuri() {
   if (pg) pg.classList.toggle("furi", spFuri);
   if (b) b.setAttribute("aria-pressed", String(spFuri));
 }
+let spEn = store.get("kanji-speed-en") === "on";   // English + grammar note on the example sentence (off by default)
+function toggleSpEn() {
+  spEn = !spEn;
+  store.set("kanji-speed-en", spEn ? "on" : "off");
+  const pg = app.querySelector(".sppage"), b = $("spen");
+  if (pg) pg.classList.toggle("en", spEn);
+  if (b) b.setAttribute("aria-pressed", String(spEn));
+}
 let spHard = store.get("kanji-speed-hard") === "on";   // hard mode: the word in normal sentence-sized text
 function toggleSpHard() {
   spHard = !spHard;
@@ -4258,12 +4268,13 @@ function renderSpeed() {
     if (sv === "loading") sent = '<p class="ask">Getting an example sentence…</p>';
     else if (sv === "none") sent = '<p class="ask">No example sentence for this word.</p>';
     else if (sv) sent = '<div class="asent"><span class="pcol"><button type="button" class="play audio" data-play="0" aria-label="Play the sentence" aria-pressed="false">▶</button>' + loopBtn(0) +
-      '<button type="button" class="loop furi-btn" id="spfuri" aria-pressed="' + spFuri + '" aria-label="Show furigana on the sentence" title="Furigana (f)">あ</button></span>' +
+      '<button type="button" class="loop furi-btn" id="spfuri" aria-pressed="' + spFuri + '" aria-label="Show furigana on the sentence" title="Furigana (f)">あ</button>' +
+      '<button type="button" class="loop en-btn" id="spen" aria-pressed="' + spEn + '" aria-label="Show the English and grammar note" title="English (l)">EN</button></span>' +
       '<div><span class="sjp" lang="ja">' + toRuby(sv.jp) + '</span><span class="sen">' + esc(sv.en) + '</span>' + (sv.gr ? '<span class="sgr"><b>grammar</b>' + esc(sv.gr) + '</span>' : '') + '</div></div>';
     res = '<div class="dans spans"><span class="awrow">' + sayBtn(wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span><span class="ag">' + esc(w.gloss) + '</span>' +
       '<div class="meta">' + verdict + '<a href="#w/' + wi + '">word page ↗</a></div>' + sent + '</div>';
   }
-  app.innerHTML = '<div class="wrap"><div class="dpage sppage' + (spHard ? ' hard' : '') + (spFuri ? ' furi' : '') + '">' + head +
+  app.innerHTML = '<div class="wrap"><div class="dpage sppage' + (spHard ? ' hard' : '') + (spFuri ? ' furi' : '') + (spEn ? ' en' : '') + '">' + head +
     '<div class="rvpips sppool" title="The pool, in order: each bar fills as a word gets fast answers (5 to learn it)">' + pool + '</div>' +
     '<div class="dcard">' +
       '<div class="dkind"><span class="label">Timed recall · know it?</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
@@ -4287,6 +4298,7 @@ function renderSpeed() {
     $("spnext").focus({ preventScroll: true });
     if ($("spsent")) $("spsent").addEventListener("click", spShowSent);
     if ($("spfuri")) $("spfuri").addEventListener("click", toggleSpFuri);
+    if ($("spen")) $("spen").addEventListener("click", toggleSpEn);
     if (spCard.showSent && spCard.sent && spCard.sent.jp) {
       current = { word: w, items: [spCard.sent], clip: [spCard.sent.clip] };
       refreshAudio();
@@ -4551,7 +4563,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
-      sec("Timed recall", [[["space", "↵", "→"], "Show the answer (stops the clock), then next card"], [["n", "←"], "Got it wrong (toggle; counts 5 s)"], [["e"], "Example sentence"], [["f"], "Furigana on the sentence (off by default)"], [["p"], "Play the sentence"], [["h"], "Hard mode (small text)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
+      sec("Timed recall", [[["space", "↵", "→"], "Show the answer (stops the clock), then next card"], [["n", "←"], "Got it wrong (toggle; counts 5 s)"], [["e"], "Example sentence"], [["f"], "Furigana on the sentence (off by default)"], [["l"], "English + grammar note on the sentence (off by default)"], [["p"], "Play the sentence"], [["h"], "Hard mode (small text)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (first try, or 3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
@@ -4690,6 +4702,7 @@ document.addEventListener("keydown", e => {
     if (spCard.answered && (key === "n" || key === "ArrowLeft")) { handled(); spToggleWrong(); return; }
     if (spCard.answered && key === "e") { handled(); spShowSent(); return; }
     if (key === "f") { handled(); toggleSpFuri(); return; }
+    if (key === "l") { handled(); toggleSpEn(); return; }
     if (spCard.answered && key === "p" && current) { handled(); playSentence(0); return; }
     if (spCard.answered && key === "x" && current) { handled(); nextSpeed(); return; }
     if ((key === "p" || key === "w") && spCard.answered) { handled(); playWord(spCard.wi, app.querySelector(".spans [data-say]")); return; }
