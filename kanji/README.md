@@ -15,6 +15,10 @@ It is a plain static site: no server, no accounts, no build step.
   v verb, n noun, N noun that takes する, i い-adj, a な-adj, d adverb, c conjunction, p pronoun /
   question word, u number, f counter / prefix / suffix, e expression, j interjection). `#words/verb`,
   `#words/other/n5` and so on list them, with recall and drills for each list.
+- **Timed recall:** `#speed` is a game over a pool of 20 words, taken in the site's kanji order (N5,
+  N4, then the other words). Each card is timed until you click Know or Don't know; the score is the
+  average time (Don't know counts 5 s). Five Know answers under 2 s mark a word Known and the next word
+  joins the pool. Saved in the browser (`kanji-speed-v1`).
 - **Reset & review:** `#review` (all words) or `#review/<list>` (e.g. `#review/verb`) clears the marks on
   those words, then recalls them in a set of 20 (N5 first). A word right on the first try, or after
   three right answers once missed, is marked Known and the next word joins the set; misses are marked Drill me. Each list's session is saved in

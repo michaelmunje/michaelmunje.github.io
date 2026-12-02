@@ -741,6 +741,22 @@
   .rvpips i { width: 24px; height: 5px; border-radius: 3px; background: linear-gradient(to right, var(--ok) calc(var(--n) * 33.34%), var(--line2) 0); }
   .rvpips i.c { outline: 1px solid var(--accent); outline-offset: 2px; }
   .herobtns { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .sphead { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .sphead > div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); display: grid; gap: 2px; min-width: 0; }
+  .sphead b { font: 600 26px/1.1 var(--font-mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .sphead small { font: 400 11.5px/1.3 var(--font-mono); color: var(--muted); }
+  .sptime b { color: var(--accent); }
+  .sptime b.slow { color: var(--dr); }
+  .sppool { margin-top: 10px; }
+  .sppool i { background: linear-gradient(to right, var(--ok) calc(var(--n) * 20%), var(--line2) 0); }
+  .sppips { display: flex; gap: 3px; }
+  .sppips i { width: 14px; height: 6px; border-radius: 3px; background: var(--line2); }
+  .sppips i.on { background: var(--ok); }
+  .spacts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .spacts .btn { height: 64px; font-size: 18px; justify-content: center; }
+  .spans .meta .g1 { color: var(--ok); }
+  .spans .meta .m1 { color: var(--bad); }
+  @media (max-width: 640px) { .sphead { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sphead b { font-size: 21px; } }
 
   /* ---------- progress ---------- */
   .ptable { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); overflow: hidden; font-size: 13.5px; }
@@ -2616,6 +2632,7 @@ function parseHash() {
   if (parts[0] === "r" && parts[1] && parts[1][0] === "k" && KANJI[Number(parts[1].slice(1))]) return { type: "recall", key: parts[1] };
   if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
   if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
+  if (parts[0] === "speed") return { type: "speed" };
   if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
   if (parts[0] === "drill") return { type: "drill" };
   if (parts[0] === "progress") return { type: "progress" };
@@ -2642,6 +2659,7 @@ function parentHash(r) {
   }
   if (r.type === "set") return "#";
   if (r.type === "drill") return drillFrom || "#";
+  if (r.type === "speed") return "#";
   return "#";
 }
 const pageOf = h => h.replace(/^#/, "").split("/").slice(0, 2).join("/");
@@ -2677,6 +2695,7 @@ function render() {
   else if (R.type === "progress") renderProgress();
   else if (R.type === "words") renderWords(R);
   else if (R.type === "review") renderReview(R);
+  else if (R.type === "speed") renderSpeed();
   else renderRecall(R);
   $("progbtn").setAttribute("aria-current", R.type === "progress" ? "page" : "false");
   paintMarks();
@@ -2714,6 +2733,7 @@ function paintPath() {
     }
     if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
     else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + SITE; }
+  } else if (r.type === "speed") { html += s + '<span class="cur">timed recall</span>'; title = "Timed recall · " + SITE;
   } else if (r.type === "review") {
     html += s + a("#words", "words") + s + a(wordsHash(r.f), esc(wordsTitle(r.f).toLowerCase()), "mid") + s + '<span class="cur">review</span>';
     title = "Review · " + wordsTitle(r.f) + " · " + SITE;
@@ -2735,6 +2755,7 @@ const LEGEND = {
   recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["e"], "sentences"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
+  speed: [[["←"], "know"], [["→"], "don't know"], [["space"], "next"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
   words: [[["j", "k"], "move"], [["↵"], "open"], [["y"], "known"], [["n"], "drill me"], [["r"], "recall"], [["D"], "drill list"], [["S"], "sentence drill"], [["esc"], "back"]],
@@ -2756,6 +2777,7 @@ function paintStatus() {
   else if (R.type === "drill") where = S && S.cards ? (S.done ? "done · " : Math.min(S.i + 1, S.cards.length) + "/" + S.cards.length + " · ") + S.got + " right" : plural(wordsMarked("drill").length, "word") + " marked drill me";
   else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
   else if (R.type === "words") where = wordsTitle(R.f) + " · " + plural(wordsOf(R.f).length, "word");
+  else if (R.type === "speed") where = "pool " + SP.pool.length + (spRun && spRun.n ? " · avg " + fmtS(spRun.sum / spRun.n) : "");
   else if (R.type === "review") { const rs = reviewFor(R.f); where = wordsTitle(R.f) + (rs ? " · " + rs.known + " / " + rs.total + " known" + (rs.cur ? " · " + rs.active.length + " in the set" : " · done") : ""); }
   else where = R.f ? wordsTitle(R.f) : R.key;
   $("statusline").innerHTML = '<span class="modebadge">' + esc(mode) + '</span><span class="where">' + esc(where) + '</span>' +
@@ -2780,7 +2802,7 @@ function renderHome() {
       '<div class="total"><b>' + (WORDLIST.length * 10).toLocaleString("en") + '</b><span>sentences</span></div>' +
       '<a class="total ok" href="#progress"><b>' + c.known + '</b><span>known</span></a>' +
       '<a class="total dr" href="#drill"><b>' + c.drill + '</b><span>drill me</span></a>' +
-    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a></div></section>' +
+    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a></div></section>' +
     '<div class="sechead"><span class="label">Levels</span><span class="legendmarks"><span><i class="dot known"></i>tile tint = share of words known</span><span class="ktip"><i class="dot drill"></i>dot = has Drill me words</span></span></div>' +
     '<div class="levels">' + LEVELS.map(lv => {
       const lc = countMarks(visW(lv.words));
@@ -4030,6 +4052,153 @@ function renderReview(r) {
   if ($("rvmiss")) $("rvmiss").addEventListener("click", () => reviewAnswer(false));
 }
 
+/* ---------- timed recall: a pool of 20, scored by reaction time ---------- */
+// Every word in the site's kanji order (N5 kanji, N4, N3), then the other words (N5, then N4).
+// The pool holds SP_POOL words; a word answered "Know" in under SP_FAST ms SP_NEED times is learned
+// (marked Known) and the next word in order joins. "Don't know" counts as SP_PENALTY in the average.
+const SKEY = "kanji-speed-v1", SP_POOL = 20, SP_FAST = 2000, SP_NEED = 5, SP_PENALTY = 5000;
+const SP = (() => {
+  const d = { pool: [], w: {}, all: { n: 0, sum: 0 }, best: null, runs: 0 };
+  try {
+    const s = JSON.parse(store.get(SKEY) || "null");
+    if (s && Array.isArray(s.pool)) {
+      d.pool = s.pool.filter(wi => Number.isInteger(wi) && WORDLIST[wi]);
+      d.w = s.w && typeof s.w === "object" ? s.w : {};
+      if (s.all) d.all = { n: Number(s.all.n) || 0, sum: Number(s.all.sum) || 0 };
+      d.best = Number(s.best) || null;
+      d.runs = Number(s.runs) || 0;
+    }
+  } catch (e) {}
+  return d;
+})();
+const saveSP = () => store.set(SKEY, JSON.stringify(SP));
+let spRun = null;       // this visit: {n, sum, times: [last answers]}
+let spCard = null;      // {wi, t0, answered: null | {know, ms}}
+let spRaf = 0, spAuto = 0;
+const spStat = wi => SP.w[wi] || (SP.w[wi] = { fast: 0, n: 0, sum: 0 });
+const spLearned = wi => (SP.w[wi] && SP.w[wi].fast >= SP_NEED);
+function spOrder() {
+  const keep = wi => showGenki || !isGenki(wi);
+  const seen = new Set(), out = [];
+  const add = wi => { if (!seen.has(wi) && keep(wi)) { seen.add(wi); out.push(wi); } };
+  KANJI.forEach(e => e.words.forEach(add));
+  ["n5", "n4", "g", "x"].forEach(l => EXTRA_WIS.filter(wi => wordLv(wi) === l).forEach(add));
+  return out;
+}
+function spFill() {
+  SP.pool = SP.pool.filter(wi => !spLearned(wi) && markOf(wi) !== "known" && (showGenki || !isGenki(wi)));
+  if (SP.pool.length >= SP_POOL) return;
+  const inPool = new Set(SP.pool);
+  for (const wi of spOrder()) {
+    if (SP.pool.length >= SP_POOL) break;
+    if (!inPool.has(wi) && !spLearned(wi) && markOf(wi) !== "known") SP.pool.push(wi);
+  }
+}
+const fmtS = ms => ms == null ? "—" : (ms / 1000).toFixed(2) + "s";
+function spNextCard() {
+  const p = SP.pool;
+  if (!p.length) { spCard = null; return; }
+  const recent = spRun.recent.slice(-Math.min(3, p.length - 1));
+  const opts = p.length > 1 ? p.filter(wi => !recent.includes(wi)) : p;
+  // Words with fewer fast answers come up a little more often.
+  const weight = wi => 1 + (SP_NEED - Math.min(SP_NEED, (SP.w[wi] || {}).fast || 0)) / 2;
+  let x = Math.random() * opts.reduce((t, wi) => t + weight(wi), 0), wi = opts[opts.length - 1];
+  for (const o of opts) { x -= weight(o); if (x < 0) { wi = o; break; } }
+  spCard = { wi, t0: 0, answered: null };
+}
+function spAnswer(know) {
+  if (!spCard || spCard.answered || !spCard.t0) return;
+  const ms = Math.min(performance.now() - spCard.t0, SP_PENALTY);
+  const score = know ? ms : SP_PENALTY;
+  const wi = spCard.wi, st = spStat(wi);
+  st.n++; st.sum += score;
+  let learned = false;
+  if (know && ms < SP_FAST) {
+    st.fast++;
+    if (st.fast >= SP_NEED) { learned = true; putMark(wi, "known"); saveP(); }
+  }
+  spRun.n++; spRun.sum += score; spRun.recent.push(wi); spRun.times.push({ wi, ms: score, know, fast: know && ms < SP_FAST });
+  SP.all.n++; SP.all.sum += score;
+  if (spRun.n >= 20) { const avg = spRun.sum / spRun.n; if (SP.best == null || avg < SP.best) { SP.best = avg; spRun.newBest = true; } }
+  spCard.answered = { know, ms, learned };
+  if (learned) {
+    spFill();
+    toast(WORDLIST[wi].plain + " learned · Known" + (SP.pool.length ? " · next word joins the pool" : ""));
+  }
+  saveSP();
+  cancelAnimationFrame(spRaf);
+  renderSpeed();
+  if (recallAudio) playWord(wi, app.querySelector(".spans [data-say]"));
+  paintMarks();
+  paintStatus();
+  // A quick "Know" moves on by itself; after "Don't know" the answer stays until you go on.
+  clearTimeout(spAuto);
+  if (know) { const c = spCard; spAuto = setTimeout(() => { if (spCard === c && R.type === "speed") spGo(); }, 900); }
+}
+function spGo() {
+  clearTimeout(spAuto);
+  if (!spCard || !spCard.answered) return;
+  spNextCard();
+  renderSpeed();
+}
+function spTick() {
+  const el = $("sptimer");
+  if (!el || !spCard || spCard.answered) return;
+  el.textContent = ((performance.now() - spCard.t0) / 1000).toFixed(2) + "s";
+  el.classList.toggle("slow", performance.now() - spCard.t0 >= SP_FAST);
+  spRaf = requestAnimationFrame(spTick);
+}
+function renderSpeed() {
+  window.scrollTo(0, 0);
+  if (!spRun) spRun = { n: 0, sum: 0, recent: [], times: [] };
+  spFill();
+  if (!spCard || (spCard.answered && !SP.pool.includes(spCard.wi) && !spCard.answered.learned)) spNextCard();
+  const avg = spRun.n ? spRun.sum / spRun.n : null;
+  const allAvg = SP.all.n ? SP.all.sum / SP.all.n : null;
+  const learnedN = Object.keys(SP.w).filter(k => SP.w[k].fast >= SP_NEED).length;
+  const order = spOrder();
+  const head = '<div class="sphead">' +
+    '<div class="sptime"><span class="label">Time</span><b id="sptimer">' + (spCard && spCard.answered ? fmtS(spCard.answered.know ? spCard.answered.ms : SP_PENALTY) : "0.00s") + '</b></div>' +
+    '<div class="spscore"><span class="label">Score · avg this run</span><b>' + fmtS(avg) + '</b><small>' + plural(spRun.n, "answer") + '</small></div>' +
+    '<div class="spscore"><span class="label">Best run (20+)</span><b>' + fmtS(SP.best) + '</b><small>all-time avg ' + fmtS(allAvg) + '</small></div>' +
+    '<div class="spscore"><span class="label">Learned</span><b>' + learnedN + '</b><small>of ' + order.length + ' words</small></div></div>';
+  if (!spCard) {
+    app.innerHTML = '<div class="wrap"><div class="dpage">' + head + '<p class="empty">Every word is learned or marked Known. Clear some Known marks (Progress, or Reset &amp; review) to play again.</p></div></div>';
+    return;
+  }
+  const wi = spCard.wi, w = WORDLIST[wi], st = SP.w[wi] || { fast: 0, n: 0, sum: 0 }, a = spCard.answered;
+  const pips = Array.from({ length: SP_NEED }, (_, j) => '<i class="' + (j < st.fast ? "on" : "") + '"></i>').join("");
+  const pool = SP.pool.map(x => { const f = (SP.w[x] || {}).fast || 0; return '<i style="--n:' + f + '"' + (x === wi ? ' class="c"' : '') + '></i>'; }).join("");
+  let res = "";
+  if (a) {
+    const verdict = !a.know ? '<span class="m1">Don\'t know · counts ' + fmtS(SP_PENALTY) + '</span>'
+      : a.ms < SP_FAST ? '<span class="g1">' + fmtS(a.ms) + ' · fast</span>' : '<span>' + fmtS(a.ms) + ' · over 2s, doesn\'t count toward learned</span>';
+    res = '<div class="dans spans"><span class="awrow">' + sayBtn(wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span><span class="ag">' + esc(w.gloss) + '</span>' +
+      '<div class="meta">' + verdict + (a.learned ? '<span class="g1">learned · marked Known</span>' : '') + '</div></div>';
+  }
+  app.innerHTML = '<div class="wrap"><div class="dpage sppage">' + head +
+    '<div class="rvpips sppool" title="The pool: each bar fills as a word gets fast answers (5 to learn it)">' + pool + '</div>' +
+    '<div class="dcard">' +
+      '<div class="dkind"><span class="label">Timed recall · know it?</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
+      '<div class="dq"><span class="big" lang="ja">' + esc(w.plain) + '</span>' + (a ? '' : '<p class="ask">Do you know its reading and meaning? Answer as fast as you can.</p>') + '</div>' + res +
+    '</div>' +
+    (a ? '<div class="dacts"><button type="button" class="btn primary big" id="spnext">Next<kbd>space</kbd></button></div>'
+       : '<div class="spacts"><button type="button" class="btn got" id="spknow">✓ Know<kbd>←</kbd></button><button type="button" class="btn miss" id="spdont">✗ Don\'t know<kbd>→</kbd></button></div>') +
+    '<div class="dfoot"><span>Pool of ' + SP.pool.length + ' · learned = ' + SP_NEED + ' answers under ' + SP_FAST / 1000 + 's · Don\'t know counts ' + SP_PENALTY / 1000 + 's</span>' +
+      '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button></div>' +
+    '</div></div>';
+  $("daudio").addEventListener("click", toggleRecallAudio);
+  if (a) { $("spnext").addEventListener("click", spGo); if (!a.know) $("spnext").focus({ preventScroll: true }); return; }
+  $("spknow").addEventListener("click", () => spAnswer(true));
+  $("spdont").addEventListener("click", () => spAnswer(false));
+  // The clock starts once the card is on screen.
+  requestAnimationFrame(() => { if (spCard && !spCard.answered && spCard.wi === wi) { spCard.t0 = performance.now(); spTick(); } });
+}
+// Leaving the tab mid-card would ruin the time: restart that card's clock on return.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && R && R.type === "speed" && spCard && !spCard.answered) { spCard.t0 = performance.now(); }
+});
+
 /* ---------- progress page ---------- */
 function renderProgress() {
   const all = WORDLIST.map(w => w.i);
@@ -4120,6 +4289,7 @@ WORDLIST.forEach(w => {
 const COMMANDS = [
   { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
   { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
+  { kind: "CMD", label: "Timed recall", sub: "game: know it fast, score = average reaction time", meta: "", href: "#speed", rank: 0 },
   { kind: "CMD", label: "Reset & review all", sub: "clear marks, recall every word: right first try or 3 times = known", meta: "", href: "#review", rank: 0 },
   { kind: "CMD", label: "Export progress", sub: "download a JSON file", meta: "", run: exportP, rank: 0 },
   { kind: "CMD", label: "Import progress", sub: "merge a JSON file", meta: "", run: () => $("importfile").click(), rank: 0 },
@@ -4149,7 +4319,7 @@ function scoreEn(f, q) {
   if (new RegExp("\\b" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(f)) return 50;
   return q.length >= 3 && f.includes(q) ? 18 : 0;
 }
-const BASE_CMDS = ["Drill me", "Reset & review all", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
+const BASE_CMDS = ["Drill me", "Timed recall", "Reset & review all", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
 function search(raw) {
   const q = raw.trim().toLowerCase();
   if (!q) {
@@ -4273,6 +4443,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
+      sec("Timed recall", [[["←", "f", "1"], "Know"], [["→", "j", "2"], "Don't know"], [["space"], "Next card"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (first try, or 3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
@@ -4405,6 +4576,14 @@ document.addEventListener("keydown", e => {
     if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === "x") { handled(); nextSpeed(); return; }
     if (key === " " || key === "Enter") { handled(); return; }
+  }
+  if (page === "speed" && spCard) {
+    if (!spCard.answered && (key === "ArrowLeft" || key === "1" || key === "f")) { handled(); spAnswer(true); return; }
+    if (!spCard.answered && (key === "ArrowRight" || key === "2" || key === "j")) { handled(); spAnswer(false); return; }
+    if (spCard.answered && (key === " " || key === "Enter" || key === "ArrowLeft" || key === "ArrowRight")) { handled(); spGo(); return; }
+    if ((key === "p" || key === "w") && spCard.answered) { handled(); playWord(spCard.wi, app.querySelector(".spans [data-say]")); return; }
+    if (key === "s") { handled(); toggleRecallAudio(); return; }
+    if (key === " " || key === "Enter" || key === "k") { handled(); return; }
   }
   if (page === "review" && RV && RV === reviewFor(R.f) && RV.cur) {
     if (!rvRevealed && (key === " " || key === "Enter")) { handled(); reviewReveal(); return; }
