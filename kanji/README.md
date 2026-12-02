@@ -18,7 +18,8 @@ It is a plain static site: no server, no accounts, no build step.
 - **Timed recall:** `#speed` is a game over a pool of 20 words, taken in the site's kanji order (N4
   first, then N5, then the other words), shuffled within the pool. Space stops the clock and shows the
   answer; space again goes on. The score is the average time (capped at 5 s). If you got it wrong,
-  "Got it wrong" (`n`) counts the card as 5 s. Slow or wrong answers show an example sentence. Five
+  "Got it wrong" (`n`) counts the card as 5 s. Slow or wrong answers show an example sentence, without furigana
+  unless the あ button under its loop button (or `f`) turns them on. Five
   answers under 2 s mark a word Known and the next word joins the pool. Hard mode (`h`) shows the word
   at sentence size. Saved in the browser (`kanji-speed-v1`).
 - **Reset & review:** `#review` (all words) or `#review/<list>` (e.g. `#review/verb`) clears the marks on
