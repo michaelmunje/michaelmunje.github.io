@@ -3948,7 +3948,9 @@ function reviewAnswer(got) {
   if (RV.recent.length > 8) RV.recent.shift();
   if (got) {
     RV.right++;
-    RV.n[wi] = (RV.n[wi] || 0) + 1;
+    // Right on the very first try: the word is already known, so it doesn't need three.
+    const first = !RV.n[wi] && !RV.miss[wi];
+    RV.n[wi] = first ? REVIEW_NEED : (RV.n[wi] || 0) + 1;
     if (RV.n[wi] >= REVIEW_NEED) {
       putMark(wi, "known");
       saveP();
@@ -3978,7 +3980,7 @@ function renderReview(r) {
     app.innerHTML = '<div class="wrap"><div class="dpage dstart">' +
       '<span class="label">Reset &amp; review</span><h1>' + title + '</h1>' +
       '<p class="lede">Clears the Known and Drill me marks on these words, then recalls them one card at a time, starting with a set of ' + REVIEW_SET + ' (N5 first). ' +
-      'Each card shows the word or its English: say the answer, reveal, and mark it. After ' + REVIEW_NEED + ' right answers a word is marked Known and leaves the set, and the next word joins it. ' +
+      'Each card shows the word or its English: say the answer, reveal, and mark it. A word you get right the first time is marked Known straight away; otherwise it needs ' + REVIEW_NEED + ' right answers. Either way it then leaves the set and the next word joins it. ' +
       'Misses are marked Drill me and keep coming back until you get them. Your place is saved, so you can stop and continue later.</p>' +
       '<div class="opts"><button type="button" class="opt nav" id="rvgo"' + (list.length ? '' : ' disabled') + '><b>Reset marks &amp; start</b><small>' +
         (c.known + c.drill ? c.known + ' Known and ' + c.drill + ' Drill me marks will be cleared' : 'None of these words are marked yet') + '</small><span class="n">' + list.length + '</span></button></div>' +
@@ -4118,7 +4120,7 @@ WORDLIST.forEach(w => {
 const COMMANDS = [
   { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
   { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
-  { kind: "CMD", label: "Reset & review all", sub: "clear marks, recall every word until it is right 3 times", meta: "", href: "#review", rank: 0 },
+  { kind: "CMD", label: "Reset & review all", sub: "clear marks, recall every word: right first try or 3 times = known", meta: "", href: "#review", rank: 0 },
   { kind: "CMD", label: "Export progress", sub: "download a JSON file", meta: "", run: exportP, rank: 0 },
   { kind: "CMD", label: "Import progress", sub: "merge a JSON file", meta: "", run: () => $("importfile").click(), rank: 0 },
   { kind: "CMD", label: "Switch light / dark / auto", sub: "theme", meta: "t", run: toggleTheme, rank: 0 },
@@ -4271,7 +4273,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
-      sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
+      sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (first try, or 3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +
       sec("Kanji list", [[["j", "k"], "Next / previous kanji"], [["h", "l"], "Previous / next word"], [["y"], "Mark the word Known (again to clear)"], [["n"], "Mark the word Drill me (again to clear)"], [["↵"], "Open word (reveals first when hidden)"], [["space"], "Reveal / hide the row"], [["1", "2", "3", "4"], "English · Kanji · +Reading · All"], [["m"], "Next mode"], [["s"], "Shuffle"], [["u"], "Original order"], [["r"], "Recall this kanji"], [["D"], "Drill this level"], [["o"], "Open on kanjikana"], [["[", "]"], "Previous / next level"]]) +

@@ -16,8 +16,8 @@ It is a plain static site: no server, no accounts, no build step.
   question word, u number, f counter / prefix / suffix, e expression, j interjection). `#words/verb`,
   `#words/other/n5` and so on list them, with recall and drills for each list.
 - **Reset & review:** `#review` (all words) or `#review/<list>` (e.g. `#review/verb`) clears the marks on
-  those words, then recalls them in a set of 20 (N5 first). After three right answers a word is marked
-  Known and the next word joins the set; misses are marked Drill me. Each list's session is saved in
+  those words, then recalls them in a set of 20 (N5 first). A word right on the first try, or after
+  three right answers once missed, is marked Known and the next word joins the set; misses are marked Drill me. Each list's session is saved in
   the browser (`kanji-review-v2`), so it can be continued later.
 
 ## What is in this folder
