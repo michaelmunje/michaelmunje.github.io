@@ -22,6 +22,10 @@ It is a plain static site: no server, no accounts, no build step.
   or English; the あ (`f`) and EN (`l`) buttons under its loop button turn them on. Five
   answers under 2 s mark a word Known and the next word joins the pool. Hard mode (`h`) shows the word
   at sentence size. Saved in the browser (`kanji-speed-v1`).
+- **Known words:** `#known` goes through every word marked Known, one at a time, with a random example
+  sentence. Furigana and English start hidden; the あ (`f`) and EN (`l`) buttons show them (the same
+  setting as Timed recall). `e` picks another sentence, `n` moves a forgotten word to Drill me, and
+  the page carries on from the last word shown.
 - **Reset & review:** `#review` (all words) or `#review/<list>` (e.g. `#review/verb`) clears the marks on
   those words, then recalls them in a set of 20 (N5 first). A word right on the first try, or after
   three right answers once missed, is marked Known and the next word joins the set; misses are marked Drill me. Each list's session is saved in

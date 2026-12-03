@@ -770,6 +770,20 @@
   .sppage:not(.furi) .asent rt { display: none; }
   .sppage:not(.en) .asent .sen, .sppage:not(.en) .asent .sgr { display: none; }
   .en-btn { font: 600 9.5px/1 var(--font-mono); letter-spacing: .02em; }
+  .kwpage .dcard { min-height: 0; }
+  .kwpage .kwword { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 0 4px; }
+  .kwpage .kwword .big { font: 400 44px/1.6 var(--font-jp); }
+  .kwpage .kwgloss { text-align: center; font-weight: 600; margin: 0 0 6px; }
+  .kwpage:not(.en) .kwgloss { visibility: hidden; }
+  .kwpage:not(.furi) rt { display: none; }
+  .kwpage .asent { margin-top: 8px; border-top: 1px dashed var(--line2); padding-top: 14px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .kwpage:not(.has-tts) .pcol { display: flex; }
+  .kwpage .asent .sjp { font-size: 22px; }
+  .kwpage .asent .sen, .kwpage .asent .sgr { display: block; margin-top: 6px; }
+  .kwpage .asent .play { margin-top: 6px; }
+  .kwpage:not(.en) .asent .sen, .kwpage:not(.en) .asent .sgr { display: none !important; }
+  .kwpage .spacts.sp2 { grid-template-columns: 1fr 2fr; }
+  #kwdrill[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--on-lv); }
   .furi-btn { font: 500 12.5px/1 var(--font-jp); }
   .spans .meta .g1 { color: var(--ok); }
   .spans .meta .m1 { color: var(--bad); }
@@ -2651,6 +2665,7 @@ function parseHash() {
   if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
   if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
   if (parts[0] === "speed") return { type: "speed" };
+  if (parts[0] === "known") return { type: "known" };
   if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
   if (parts[0] === "drill") return { type: "drill" };
   if (parts[0] === "progress") return { type: "progress" };
@@ -2678,6 +2693,7 @@ function parentHash(r) {
   if (r.type === "set") return "#";
   if (r.type === "drill") return drillFrom || "#";
   if (r.type === "speed") return "#";
+  if (r.type === "known") return "#progress";
   return "#";
 }
 const pageOf = h => h.replace(/^#/, "").split("/").slice(0, 2).join("/");
@@ -2714,6 +2730,7 @@ function render() {
   else if (R.type === "words") renderWords(R);
   else if (R.type === "review") renderReview(R);
   else if (R.type === "speed") renderSpeed();
+  else if (R.type === "known") renderKnown();
   else renderRecall(R);
   $("progbtn").setAttribute("aria-current", R.type === "progress" ? "page" : "false");
   paintMarks();
@@ -2752,6 +2769,7 @@ function paintPath() {
     if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
     else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + SITE; }
   } else if (r.type === "speed") { html += s + '<span class="cur">timed recall</span>'; title = "Timed recall · " + SITE;
+  } else if (r.type === "known") { html += s + a("#progress", "progress") + s + '<span class="cur">known words</span>'; title = "Known words · " + SITE;
   } else if (r.type === "review") {
     html += s + a("#words", "words") + s + a(wordsHash(r.f), esc(wordsTitle(r.f).toLowerCase()), "mid") + s + '<span class="cur">review</span>';
     title = "Review · " + wordsTitle(r.f) + " · " + SITE;
@@ -2774,6 +2792,7 @@ const LEGEND = {
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
   speed: [[["space"], "answer / next"], [["n"], "got it wrong"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
+  known: [[["space", "j"], "next"], [["k"], "back"], [["e"], "another sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["n"], "forgot"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
   words: [[["j", "k"], "move"], [["↵"], "open"], [["y"], "known"], [["n"], "drill me"], [["r"], "recall"], [["D"], "drill list"], [["S"], "sentence drill"], [["esc"], "back"]],
@@ -2795,6 +2814,7 @@ function paintStatus() {
   else if (R.type === "drill") where = S && S.cards ? (S.done ? "done · " : Math.min(S.i + 1, S.cards.length) + "/" + S.cards.length + " · ") + S.got + " right" : plural(wordsMarked("drill").length, "word") + " marked drill me";
   else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
   else if (R.type === "words") where = wordsTitle(R.f) + " · " + plural(wordsOf(R.f).length, "word");
+  else if (R.type === "known") where = KW && KW.list.length ? (KW.i + 1) + " / " + KW.list.length + " known" : "no known words";
   else if (R.type === "speed") where = "pool " + SP.pool.length + (spRun && spRun.n ? " · avg " + fmtS(spRun.sum / spRun.n) : "");
   else if (R.type === "review") { const rs = reviewFor(R.f); where = wordsTitle(R.f) + (rs ? " · " + rs.known + " / " + rs.total + " known" + (rs.cur ? " · " + rs.active.length + " in the set" : " · done") : ""); }
   else where = R.f ? wordsTitle(R.f) : R.key;
@@ -2820,7 +2840,7 @@ function renderHome() {
       '<div class="total"><b>' + (WORDLIST.length * 10).toLocaleString("en") + '</b><span>sentences</span></div>' +
       '<a class="total ok" href="#progress"><b>' + c.known + '</b><span>known</span></a>' +
       '<a class="total dr" href="#drill"><b>' + c.drill + '</b><span>drill me</span></a>' +
-    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a></div></section>' +
+    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a><a class="btn" href="#known">✓ Known words</a></div></section>' +
     '<div class="sechead"><span class="label">Levels</span><span class="legendmarks"><span><i class="dot known"></i>tile tint = share of words known</span><span class="ktip"><i class="dot drill"></i>dot = has Drill me words</span></span></div>' +
     '<div class="levels">' + LEVELS.map(lv => {
       const lc = countMarks(visW(lv.words));
@@ -4101,7 +4121,7 @@ let spFuri = store.get("kanji-speed-furi") === "on";   // furigana on the exampl
 function toggleSpFuri() {
   spFuri = !spFuri;
   store.set("kanji-speed-furi", spFuri ? "on" : "off");
-  const pg = app.querySelector(".sppage"), b = $("spfuri");
+  const pg = app.querySelector(".sppage, .kwpage"), b = $("spfuri");
   if (pg) pg.classList.toggle("furi", spFuri);
   if (b) b.setAttribute("aria-pressed", String(spFuri));
 }
@@ -4109,7 +4129,7 @@ let spEn = store.get("kanji-speed-en") === "on";   // English + grammar note on 
 function toggleSpEn() {
   spEn = !spEn;
   store.set("kanji-speed-en", spEn ? "on" : "off");
-  const pg = app.querySelector(".sppage"), b = $("spen");
+  const pg = app.querySelector(".sppage, .kwpage"), b = $("spen");
   if (pg) pg.classList.toggle("en", spEn);
   if (b) b.setAttribute("aria-pressed", String(spEn));
 }
@@ -4319,6 +4339,105 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden && R && R.type === "speed" && spCard && !spCard.answered) { spCard.t0 = performance.now(); }
 });
 
+/* ---------- known words: go through each Known word with an example sentence ---------- */
+const KWKEY = "kanji-known-at";   // id of the word last shown, to carry on from there
+let KW = null;                    // {list, i, sent}
+function kwList() { return wordsMarked("known"); }
+function kwSent() {
+  const c = KW;
+  if (!c || !c.list.length) return;
+  const wi = c.list[c.i], w = WORDLIST[wi];
+  c.sent = "loading";
+  loadBatch(batchOf(w)).then(data => {
+    if (KW !== c || c.list[c.i] !== wi) return;
+    const rows = data && data[w.id];
+    if (!Array.isArray(rows) || !rows.length) c.sent = "none";
+    else {
+      let n = Math.floor(Math.random() * rows.length);
+      if (c.lastN != null && rows.length > 1 && n === c.lastN && c.lastWi === wi) n = (n + 1) % rows.length;
+      c.lastN = n; c.lastWi = wi;
+      c.sent = { jp: String(rows[n][0]), en: String(rows[n][1]), gr: String(rows[n][2] || ""), clip: n + 1 };
+    }
+    if (R.type === "known") renderKnown();
+  });
+}
+function kwMove(d) {
+  if (!KW || !KW.list.length) return;
+  stopSpeech(); stopLoop();
+  KW.i = (KW.i + d + KW.list.length) % KW.list.length;
+  store.set(KWKEY, WORDLIST[KW.list[KW.i]].id);
+  kwSent();
+  renderKnown();
+}
+// Forgot it? Move the word from Known to Drill me (press again to undo).
+function kwToggleDrill() {
+  if (!KW || !KW.list.length) return;
+  const wi = KW.list[KW.i];
+  putMark(wi, markOf(wi) === "drill" ? "known" : "drill");
+  saveP();
+  const b = $("kwdrill");
+  if (b) b.setAttribute("aria-pressed", String(markOf(wi) === "drill"));
+  paintStatus();
+}
+function kwShuffle() {
+  if (!KW || !KW.list.length) return;
+  KW.list = shuffled(KW.list); KW.i = 0; KW.shuffled = true;
+  kwMove(0);
+}
+function renderKnown() {
+  window.scrollTo(0, 0);
+  if (!KW) {
+    const list = kwList(), at = store.get(KWKEY);
+    const i = Math.max(0, list.findIndex(wi => WORDLIST[wi].id === at));
+    KW = { list, i, sent: null };
+    if (list.length) kwSent();
+  }
+  if (!KW.list.length) {
+    app.innerHTML = '<div class="wrap"><div class="dpage kwpage"><p class="empty">No words are marked Known yet. Mark words Known on their pages, or learn them in Timed recall or Reset &amp; review.</p></div></div>';
+    return;
+  }
+  const wi = KW.list[KW.i], w = WORDLIST[wi], sv = KW.sent;
+  let sent = "";
+  if (sv === "loading" || !sv) sent = '<p class="ask">Getting an example sentence…</p>';
+  else if (sv === "none") sent = '<p class="ask">No example sentence for this word.</p>';
+  else sent = '<div class="asent"><span class="pcol"><button type="button" class="play audio" data-play="0" aria-label="Play the sentence" aria-pressed="false">▶</button>' + loopBtn(0) +
+      '<button type="button" class="loop furi-btn" id="spfuri" aria-pressed="' + spFuri + '" aria-label="Show furigana" title="Furigana (f)">あ</button>' +
+      '<button type="button" class="loop en-btn" id="spen" aria-pressed="' + spEn + '" aria-label="Show the English and grammar note" title="English (l)">EN</button></span>' +
+      '<div><span class="sjp" lang="ja">' + toRuby(sv.jp) + '</span><span class="sen">' + esc(sv.en) + '</span>' + (sv.gr ? '<span class="sgr"><b>grammar</b>' + esc(sv.gr) + '</span>' : '') + '</div></div>';
+  const drill = markOf(wi) === "drill";
+  app.innerHTML = '<div class="wrap"><div class="dpage kwpage' + (spFuri ? ' furi' : '') + (spEn ? ' en' : '') + '">' +
+    '<div class="dcard">' +
+      '<div class="dkind"><span class="label">Known words · ' + (KW.i + 1) + ' / ' + KW.list.length + (KW.shuffled ? ' · shuffled' : '') + '</span><a class="label" href="#w/' + wi + '" style="text-decoration:none">word page ↗</a></div>' +
+      '<div class="kwword">' + sayBtn(wi) + '<span class="big" lang="ja">' + toRuby(w.jp) + '</span></div>' +
+      '<p class="kwgloss">' + esc(w.gloss) + '</p>' + sent +
+    '</div>' +
+    '<div class="spacts sp2"><button type="button" class="btn" id="kwprev">← Back<kbd>k</kbd></button><button type="button" class="btn primary" id="kwnext">Next<kbd>space</kbd></button></div>' +
+    '<div class="dacts"><button type="button" class="btn" id="kwmore">Another sentence<kbd>e</kbd></button>' +
+      '<button type="button" class="btn" id="kwdrill" aria-pressed="' + drill + '" title="Forgot it? Moves the word from Known to Drill me">✗ Forgot · drill me<kbd>n</kbd></button>' +
+      '<button type="button" class="btn" id="kwshuf">Shuffle</button></div>' +
+    '<div class="dfoot"><span>あ furigana (f) · EN english (l) · stay as you set them</span><span class="spacer"></span>' +
+      (sv && sv.jp ? speedBtn() : '') + '</div>' +
+    '</div></div>';
+  $("kwnext").addEventListener("click", () => kwMove(1));
+  $("kwprev").addEventListener("click", () => kwMove(-1));
+  $("kwmore").addEventListener("click", () => { kwSent(); renderKnown(); });
+  $("kwdrill").addEventListener("click", kwToggleDrill);
+  $("kwshuf").addEventListener("click", kwShuffle);
+  $("kwnext").focus({ preventScroll: true });
+  if (sv && sv.jp) {
+    $("spfuri").addEventListener("click", toggleSpFuri);
+    $("spen").addEventListener("click", toggleSpEn);
+    current = { word: w, items: [sv], clip: [sv.clip] };
+    refreshAudio();
+    $("speed").addEventListener("click", nextSpeed);
+    wpage().addEventListener("click", e => { if (e.target.closest(".play")) playSentence(0); });
+    const token = viewToken;
+    Promise.all([loadRecorded(), readyTts()]).then(() => { if (token === viewToken) refreshAudio(); });
+  } else current = null;
+  paintStatus();
+}
+window.addEventListener("hashchange", () => { if (!/^#known\b/.test(location.hash)) KW = null; });
+
 /* ---------- progress page ---------- */
 function renderProgress() {
   const all = WORDLIST.map(w => w.i);
@@ -4337,7 +4456,7 @@ function renderProgress() {
     '<div class="pagehead"><div><h1>Progress</h1>' +
     '<p class="stats"><span class="ok"><b>' + tot.known + '</b> known</span><span class="dr"><b>' + tot.drill + '</b> drill me</span><span><b>' + tot.none + '</b> unmarked</span>' +
     '<span><b>' + acc + '</b> drill accuracy (' + got + ' / ' + (got + missed) + ')</span><span><b>' + drilled + '</b> words drilled</span></p></div>' +
-    '<div class="datab" style="margin:0"><a class="btn" href="#review">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><button type="button" class="btn primary" id="pdrill">Drill me (' + tot.drill + ')<kbd>d</kbd></button></div></div>' +
+    '<div class="datab" style="margin:0"><a class="btn" href="#known">✓ Go through Known (' + tot.known + ')</a><a class="btn" href="#review">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><button type="button" class="btn primary" id="pdrill">Drill me (' + tot.drill + ')<kbd>d</kbd></button></div></div>' +
     (storageOK ? '' : '<p class="pwarn">This browser isn\'t letting the page save anything, so marks and results last only until the tab closes. Export before you leave.</p>') +
     '<div class="label" style="margin:0 0 8px">Words by level: marks</div><table class="ptable"><thead><tr><th>Level</th><th>Words</th><th>Known</th><th>Drill me</th><th>Unmarked</th><th class="hidesm">Known %</th><th class="hidesm">Known / drill me</th></tr></thead><tbody>' +
       LEVELS.map(lv => row(lv.name, lv.words)).join("") + (EXTRA_WIS.length ? row('<a href="#words/other">Other words</a>', EXTRA_WIS) : '') + '</tbody><tfoot>' + row("All", all) + '</tfoot></table>' +
@@ -4409,6 +4528,7 @@ WORDLIST.forEach(w => {
 const COMMANDS = [
   { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
   { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
+  { kind: "CMD", label: "Known words", sub: "go through each Known word with an example sentence", meta: "", href: "#known", rank: 0 },
   { kind: "CMD", label: "Timed recall", sub: "game: know it fast, score = average reaction time", meta: "", href: "#speed", rank: 0 },
   { kind: "CMD", label: "Reset & review all", sub: "clear marks, recall every word: right first try or 3 times = known", meta: "", href: "#review", rank: 0 },
   { kind: "CMD", label: "Export progress", sub: "download a JSON file", meta: "", run: exportP, rank: 0 },
@@ -4439,7 +4559,7 @@ function scoreEn(f, q) {
   if (new RegExp("\\b" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(f)) return 50;
   return q.length >= 3 && f.includes(q) ? 18 : 0;
 }
-const BASE_CMDS = ["Drill me", "Timed recall", "Reset & review all", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
+const BASE_CMDS = ["Drill me", "Timed recall", "Known words", "Reset & review all", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
 function search(raw) {
   const q = raw.trim().toLowerCase();
   if (!q) {
@@ -4563,6 +4683,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
+      sec("Known words", [[["space", "j", "→"], "Next word"], [["k", "←"], "Previous word"], [["e"], "Another sentence"], [["f"], "Furigana (word + sentence)"], [["l"], "English (meaning + sentence)"], [["n"], "Forgot it: move to Drill me (toggle)"], [["p"], "Play the sentence"], [["w"], "Say the word"]]) +
       sec("Timed recall", [[["space", "↵", "→"], "Show the answer (stops the clock), then next card"], [["n", "←"], "Got it wrong (toggle; counts 5 s)"], [["e"], "Example sentence"], [["f"], "Furigana on the sentence (off by default)"], [["l"], "English + grammar note on the sentence (off by default)"], [["p"], "Play the sentence"], [["h"], "Hard mode (small text)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (first try, or 3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
@@ -4696,6 +4817,17 @@ document.addEventListener("keydown", e => {
     if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === "x") { handled(); nextSpeed(); return; }
     if (key === " " || key === "Enter") { handled(); return; }
+  }
+  if (page === "known" && KW && KW.list.length) {
+    if (key === " " || key === "Enter" || key === "ArrowRight" || key === "j") { handled(); kwMove(1); return; }
+    if (key === "ArrowLeft" || key === "k") { handled(); kwMove(-1); return; }
+    if (key === "e") { handled(); kwSent(); renderKnown(); return; }
+    if (key === "f") { handled(); toggleSpFuri(); return; }
+    if (key === "l") { handled(); toggleSpEn(); return; }
+    if (key === "n") { handled(); kwToggleDrill(); return; }
+    if (key === "p" && current) { handled(); playSentence(0); return; }
+    if (key === "w") { handled(); playWord(KW.list[KW.i], app.querySelector(".kwword [data-say]")); return; }
+    if (key === "x" && current) { handled(); nextSpeed(); return; }
   }
   if (page === "speed" && spCard) {
     if (key === " " || key === "Enter" || key === "ArrowRight") { handled(); if (spCard.answered) spGo(); else spReveal(); return; }
