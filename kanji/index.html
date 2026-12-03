@@ -773,6 +773,8 @@
   .kwpage .dcard { min-height: 0; }
   .kwpage .kwword { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 0 4px; }
   .kwpage .kwword .big { font: 400 44px/1.6 var(--font-jp); }
+  .kwrev .kwq { text-align: center; font-size: 26px; font-weight: 600; line-height: 1.35; margin: 22px 0 14px; }
+  .kwrev .kwword { border-top: 1px dashed var(--line2); padding-top: 14px; }
   .kwpage .kwgloss { text-align: center; font-weight: 600; margin: 0 0 6px; }
   .kwpage:not(.en) .kwgloss { visibility: hidden; }
   .kwpage:not(.furi) rt { display: none; }
@@ -2665,7 +2667,7 @@ function parseHash() {
   if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
   if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
   if (parts[0] === "speed") return { type: "speed" };
-  if (parts[0] === "known") return { type: "known" };
+  if (parts[0] === "known") return { type: "known", rev: parts[1] === "rev" };
   if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
   if (parts[0] === "drill") return { type: "drill" };
   if (parts[0] === "progress") return { type: "progress" };
@@ -2769,7 +2771,7 @@ function paintPath() {
     if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
     else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + SITE; }
   } else if (r.type === "speed") { html += s + '<span class="cur">timed recall</span>'; title = "Timed recall · " + SITE;
-  } else if (r.type === "known") { html += s + a("#progress", "progress") + s + '<span class="cur">known words</span>'; title = "Known words · " + SITE;
+  } else if (r.type === "known") { html += s + a("#progress", "progress") + s + (r.rev ? a("#known", "known words") + s + '<span class="cur">reverse</span>' : '<span class="cur">known words</span>'); title = (r.rev ? "Reverse known words · " : "Known words · ") + SITE;
   } else if (r.type === "review") {
     html += s + a("#words", "words") + s + a(wordsHash(r.f), esc(wordsTitle(r.f).toLowerCase()), "mid") + s + '<span class="cur">review</span>';
     title = "Review · " + wordsTitle(r.f) + " · " + SITE;
@@ -2792,6 +2794,7 @@ const LEGEND = {
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
   speed: [[["space"], "answer / next"], [["n"], "got it wrong"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
+  knownrev: [[["space"], "show / next"], [["k"], "back"], [["n"], "forgot"], [["w"], "say word"], [["esc"], "back"]],
   known: [[["space", "j"], "next"], [["k"], "back"], [["e"], "another sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["n"], "forgot"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
@@ -2799,6 +2802,7 @@ const LEGEND = {
   progress: [[["j", "k"], "move"], [["↵"], "open"], [["d"], "drill me"], [["esc"], "back"], [["/"], "search"]]
 };
 function legendKey() {
+  if (R.type === "known" && R.rev) return "knownrev";
   if (R.type !== "drill") return R.type;
   if (!S || S.loading) return "drillstart";
   return S.done ? "drillsum" : "drill";
@@ -4343,6 +4347,7 @@ document.addEventListener("visibilitychange", () => {
 const KWKEY = "kanji-known-at";   // id of the word last shown, to carry on from there
 let KW = null;                    // {list, i, sent}
 function kwList() { return wordsMarked("known"); }
+const kwKey = () => KWKEY + (KW && KW.rev ? "-rev" : "");
 function kwSent() {
   const c = KW;
   if (!c || !c.list.length) return;
@@ -4365,8 +4370,9 @@ function kwMove(d) {
   if (!KW || !KW.list.length) return;
   stopSpeech(); stopLoop();
   KW.i = (KW.i + d + KW.list.length) % KW.list.length;
-  store.set(KWKEY, WORDLIST[KW.list[KW.i]].id);
-  kwSent();
+  KW.shown = false;
+  store.set(kwKey(), WORDLIST[KW.list[KW.i]].id);
+  if (!KW.rev) kwSent();
   renderKnown();
 }
 // Forgot it? Move the word from Known to Drill me (press again to undo).
@@ -4386,16 +4392,19 @@ function kwShuffle() {
 }
 function renderKnown() {
   window.scrollTo(0, 0);
+  const rev = !!R.rev;
+  if (KW && KW.rev !== rev) KW = null;
   if (!KW) {
-    const list = kwList(), at = store.get(KWKEY);
+    const list = kwList(), at = store.get(KWKEY + (rev ? "-rev" : ""));
     const i = Math.max(0, list.findIndex(wi => WORDLIST[wi].id === at));
-    KW = { list, i, sent: null };
-    if (list.length) kwSent();
+    KW = { list, i, sent: null, rev, shown: false };
+    if (list.length && !rev) kwSent();
   }
   if (!KW.list.length) {
     app.innerHTML = '<div class="wrap"><div class="dpage kwpage"><p class="empty">No words are marked Known yet. Mark words Known on their pages, or learn them in Timed recall or Reset &amp; review.</p></div></div>';
     return;
   }
+  if (rev) { renderKnownRev(); return; }
   const wi = KW.list[KW.i], w = WORDLIST[wi], sv = KW.sent;
   let sent = "";
   if (sv === "loading" || !sv) sent = '<p class="ask">Getting an example sentence…</p>';
@@ -4414,7 +4423,7 @@ function renderKnown() {
     '<div class="spacts sp2"><button type="button" class="btn" id="kwprev">← Back<kbd>k</kbd></button><button type="button" class="btn primary" id="kwnext">Next<kbd>space</kbd></button></div>' +
     '<div class="dacts"><button type="button" class="btn" id="kwmore">Another sentence<kbd>e</kbd></button>' +
       '<button type="button" class="btn" id="kwdrill" aria-pressed="' + drill + '" title="Forgot it? Moves the word from Known to Drill me">✗ Forgot · drill me<kbd>n</kbd></button>' +
-      '<button type="button" class="btn" id="kwshuf">Shuffle</button></div>' +
+      '<button type="button" class="btn" id="kwshuf">Shuffle</button><a class="btn" href="#known/rev">⇄ Reverse (English → Japanese)</a></div>' +
     '<div class="dfoot"><span>あ furigana (f) · EN english (l) · stay as you set them</span><span class="spacer"></span>' +
       (sv && sv.jp ? speedBtn() : '') + '</div>' +
     '</div></div>';
@@ -4434,6 +4443,31 @@ function renderKnown() {
     const token = viewToken;
     Promise.all([loadRecorded(), readyTts()]).then(() => { if (token === viewToken) refreshAudio(); });
   } else current = null;
+  paintStatus();
+}
+function kwReveal() { if (KW && KW.rev && !KW.shown) { KW.shown = true; renderKnown(); if (recallAudio) playWord(KW.list[KW.i], app.querySelector(".kwword [data-say]")); } }
+// Reverse: the English is shown; recall the Japanese, then space shows it.
+function renderKnownRev() {
+  const wi = KW.list[KW.i], w = WORDLIST[wi], drill = markOf(wi) === "drill";
+  current = null;
+  app.innerHTML = '<div class="wrap"><div class="dpage kwpage kwrev furi en">' +
+    '<div class="dcard">' +
+      '<div class="dkind"><span class="label">Reverse · English → Japanese · ' + (KW.i + 1) + ' / ' + KW.list.length + (KW.shuffled ? ' · shuffled' : '') + '</span>' + (KW.shown ? '<a class="label" href="#w/' + wi + '" style="text-decoration:none">word page ↗</a>' : '') + '</div>' +
+      '<p class="kwq">' + esc(w.gloss) + '</p>' +
+      (KW.shown ? '<div class="kwword">' + sayBtn(wi) + '<span class="big" lang="ja">' + toRuby(w.jp) + '</span></div>'
+        : '<p class="ask" style="text-align:center">Say the Japanese word in your head, then press space.</p>') +
+    '</div>' +
+    '<div class="spacts sp2"><button type="button" class="btn" id="kwprev">← Back<kbd>k</kbd></button>' +
+      (KW.shown ? '<button type="button" class="btn primary" id="kwnext">Next<kbd>space</kbd></button>' : '<button type="button" class="btn primary" id="kwshow">Show the Japanese<kbd>space</kbd></button>') + '</div>' +
+    '<div class="dacts">' + (KW.shown ? '<button type="button" class="btn" id="kwdrill" aria-pressed="' + drill + '" title="Forgot it? Moves the word from Known to Drill me">✗ Forgot · drill me<kbd>n</kbd></button>' : '') +
+      '<button type="button" class="btn" id="kwshuf">Shuffle</button><a class="btn" href="#known">Japanese → English, with sentences</a></div>' +
+    '<div class="dfoot"><span></span><span class="spacer"></span><button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button></div>' +
+    '</div></div>';
+  $("kwprev").addEventListener("click", () => kwMove(-1));
+  $("kwshuf").addEventListener("click", kwShuffle);
+  $("daudio").addEventListener("click", toggleRecallAudio);
+  if (KW.shown) { $("kwnext").addEventListener("click", () => kwMove(1)); $("kwdrill").addEventListener("click", kwToggleDrill); $("kwnext").focus({ preventScroll: true }); }
+  else { $("kwshow").addEventListener("click", kwReveal); $("kwshow").focus({ preventScroll: true }); }
   paintStatus();
 }
 window.addEventListener("hashchange", () => { if (!/^#known\b/.test(location.hash)) KW = null; });
@@ -4528,6 +4562,7 @@ WORDLIST.forEach(w => {
 const COMMANDS = [
   { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
   { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
+  { kind: "CMD", label: "Reverse known words", sub: "see the English, recall the Japanese", meta: "", href: "#known/rev", rank: 0 },
   { kind: "CMD", label: "Known words", sub: "go through each Known word with an example sentence", meta: "", href: "#known", rank: 0 },
   { kind: "CMD", label: "Timed recall", sub: "game: know it fast, score = average reaction time", meta: "", href: "#speed", rank: 0 },
   { kind: "CMD", label: "Reset & review all", sub: "clear marks, recall every word: right first try or 3 times = known", meta: "", href: "#review", rank: 0 },
@@ -4683,6 +4718,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
+      sec("Reverse known words", [[["space"], "Show the Japanese, then next word"], [["k", "←"], "Previous word"], [["n"], "Forgot it: move to Drill me (toggle)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Known words", [[["space", "j", "→"], "Next word"], [["k", "←"], "Previous word"], [["e"], "Another sentence"], [["f"], "Furigana (word + sentence)"], [["l"], "English (meaning + sentence)"], [["n"], "Forgot it: move to Drill me (toggle)"], [["p"], "Play the sentence"], [["w"], "Say the word"]]) +
       sec("Timed recall", [[["space", "↵", "→"], "Show the answer (stops the clock), then next card"], [["n", "←"], "Got it wrong (toggle; counts 5 s)"], [["e"], "Example sentence"], [["f"], "Furigana on the sentence (off by default)"], [["l"], "English + grammar note on the sentence (off by default)"], [["p"], "Play the sentence"], [["h"], "Hard mode (small text)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (first try, or 3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
@@ -4817,6 +4853,13 @@ document.addEventListener("keydown", e => {
     if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === "x") { handled(); nextSpeed(); return; }
     if (key === " " || key === "Enter") { handled(); return; }
+  }
+  if (page === "known" && KW && KW.list.length && KW.rev) {
+    if (key === " " || key === "Enter" || key === "ArrowRight" || key === "j") { handled(); if (KW.shown) kwMove(1); else kwReveal(); return; }
+    if (key === "ArrowLeft" || key === "k") { handled(); kwMove(-1); return; }
+    if (key === "n" && KW.shown) { handled(); kwToggleDrill(); return; }
+    if ((key === "w" || key === "p") && KW.shown) { handled(); playWord(KW.list[KW.i], app.querySelector(".kwword [data-say]")); return; }
+    if (key === "s") { handled(); toggleRecallAudio(); return; }
   }
   if (page === "known" && KW && KW.list.length) {
     if (key === " " || key === "Enter" || key === "ArrowRight" || key === "j") { handled(); kwMove(1); return; }
