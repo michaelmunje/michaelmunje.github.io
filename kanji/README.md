@@ -27,6 +27,10 @@ It is a plain static site: no server, no accounts, no build step.
   the browser (`kanji-speed-v1`).
   `#speed/rev` is the reverse game: the English is shown and you recall the Japanese word. It keeps its
   own pool and scores (`kanji-speed-rev-v1`) and doesn't change Known marks.
+  `#speed/drill` (and `#speed/drill/rev`, English → Japanese) plays every word marked Drill me. Nothing
+  becomes Known by itself: after the answer, ✓ Mark Known (`y`) marks the word Known and it leaves the
+  pool. Enough fast answers only show the word as "ready". Its scores are kept separately
+  (`kanji-speed-drill-v1`, `kanji-speed-drillrev-v1`). The Drill page links to both.
 - **Known words:** `#known` goes through every word marked Known, one at a time, with a random example
   sentence. Furigana and English start hidden; the あ (`f`) and EN (`l`) buttons show them (the same
   setting as Timed recall). `e` picks another sentence, `n` moves a forgotten word to Drill me, and

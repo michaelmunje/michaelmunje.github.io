@@ -764,7 +764,7 @@
   .sptime b { color: var(--accent); }
   .sptime b.slow { color: var(--dr); }
   .sppool { margin-top: 10px; }
-  .sppool i { background: linear-gradient(to right, var(--ok) calc(var(--n) * 20%), var(--line2) 0); }
+  .sppool i { background: linear-gradient(to right, var(--ok) calc(var(--n) * 100% / var(--need, 5)), var(--line2) 0); }
   .sppips { display: flex; gap: 3px; }
   .sppips i { width: 14px; height: 6px; border-radius: 3px; background: var(--line2); }
   .sppips i.on { background: var(--ok); }
@@ -772,6 +772,7 @@
   .spacts.sp1 { grid-template-columns: 1fr; }
   .spacts.sp2 { grid-template-columns: 2fr 1fr; }
   .spacts.sp2 .btn { height: 52px; font-size: 16px; }
+  .spacts.sp3 { grid-template-columns: 2fr 1fr 1fr; }
   #spwrong[aria-pressed="false"] { background: var(--bg2); }
   #spwrong[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--on-lv); }
   #spwrong[aria-pressed="true"] kbd { color: var(--on-lv); border-color: color-mix(in srgb, var(--on-lv) 40%, transparent); }
@@ -814,6 +815,7 @@
   .spans .meta .g1 { color: var(--ok); }
   .spans .meta .m1 { color: var(--bad); }
   @media (max-width: 640px) { .sphead { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sphead b { font-size: 21px; } }
+  @media (max-width: 640px) { .spacts.sp3 { grid-template-columns: 1fr 1fr; } .spacts.sp3 #spnext { grid-column: 1 / -1; } }
 
   /* ---------- progress ---------- */
   .ptable { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); overflow: hidden; font-size: 13.5px; }
@@ -2692,7 +2694,7 @@ function parseHash() {
   if (parts[0] === "r" && parts[1] && parts[1][0] === "k" && KANJI[Number(parts[1].slice(1))]) return { type: "recall", key: parts[1] };
   if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
   if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
-  if (parts[0] === "speed") return { type: "speed", rev: parts[1] === "rev" };
+  if (parts[0] === "speed") return parts[1] === "drill" ? { type: "speed", drill: true, rev: parts[2] === "rev" } : { type: "speed", rev: parts[1] === "rev" };
   if (parts[0] === "grammar") return { type: "grammar", lv: GLEVELS[parts[1]] ? parts[1] : "n4", key: parts[2] || null };
   if (parts[0] === "known") return { type: "known", rev: parts[1] === "rev" };
   if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
@@ -2799,7 +2801,12 @@ function paintPath() {
     }
     if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
     else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + SITE; }
-  } else if (r.type === "speed") { html += s + (r.rev ? a("#speed", "timed recall") + s + '<span class="cur">reverse</span>' : '<span class="cur">timed recall</span>'); title = (r.rev ? "Reverse timed recall · " : "Timed recall · ") + SITE;
+  } else if (r.type === "speed") {
+    const base = r.drill ? "#speed/drill" : "#speed";
+    html += s + (r.drill || r.rev ? a("#speed", "timed recall") : '<span class="cur">timed recall</span>');
+    if (r.drill) html += s + (r.rev ? a(base, "drill me") : '<span class="cur">drill me</span>');
+    if (r.rev) html += s + '<span class="cur">reverse</span>';
+    title = (r.rev ? "Reverse timed recall" : "Timed recall") + (r.drill ? " · Drill me" : "") + " · " + SITE;
   } else if (r.type === "grammar") {
     const L = GLEVELS[r.lv];
     html += s + (r.key ? a(gramHash(r.lv), L.toLowerCase() + " grammar") + s + '<span class="cur">point</span>' : '<span class="cur">' + L.toLowerCase() + ' grammar</span>');
@@ -2826,6 +2833,7 @@ const LEGEND = {
   recall: [[["j", "k"], "move"], [["↵"], "flip"], [["y"], "👍"], [["n"], "👎"], [["s"], "audio"], [["e"], "sentences"], [["r"], "new round"], [["a"], "answers"], [["esc"], "back"]],
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
+  speeddrill: [[["space"], "answer / next"], [["n"], "got it wrong"], [["y"], "mark known"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
   speed: [[["space"], "answer / next"], [["n"], "got it wrong"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
   grammar: [[["j", "k"], "move"], [["↵"], "open / english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "point"], [["esc"], "back"]],
   knownrev: [[["space"], "show / next"], [["k"], "back"], [["n"], "forgot"], [["w"], "say word"], [["esc"], "back"]],
@@ -2837,6 +2845,7 @@ const LEGEND = {
 };
 function legendKey() {
   if (R.type === "known" && R.rev) return "knownrev";
+  if (R.type === "speed" && R.drill) return "speeddrill";
   if (R.type !== "drill") return R.type;
   if (!S || S.loading) return "drillstart";
   return S.done ? "drillsum" : "drill";
@@ -2854,7 +2863,7 @@ function paintStatus() {
   else if (R.type === "words") where = wordsTitle(R.f) + " · " + plural(wordsOf(R.f).length, "word");
   else if (R.type === "grammar") where = GLEVELS[R.lv] + " grammar";
   else if (R.type === "known") where = KW && KW.list.length ? (KW.i + 1) + " / " + KW.list.length + " known" : "no known words";
-  else if (R.type === "speed") where = "pool " + SP.pool.length + (spRun && spRun.n ? " · avg " + fmtS(spRun.sum / spRun.n) : "");
+  else if (R.type === "speed") where = (spDrill ? "drill me " : "pool ") + SP.pool.length + (spRun && spRun.n ? " · avg " + fmtS(spRun.sum / spRun.n) : "");
   else if (R.type === "review") { const rs = reviewFor(R.f); where = wordsTitle(R.f) + (rs ? " · " + rs.known + " / " + rs.total + " known" + (rs.cur ? " · " + rs.active.length + " in the set" : " · done") : ""); }
   else where = R.f ? wordsTitle(R.f) : R.key;
   $("statusline").innerHTML = '<span class="modebadge">' + esc(mode) + '</span><span class="where">' + esc(where) + '</span>' +
@@ -4005,6 +4014,8 @@ function renderDrillStart() {
       opt("o-mine", "Drill me words", mine.length ? "Everything you marked Drill me" : "Nothing marked yet", mine.length, !mine.length) +
       opt("o-range", "This level: " + c.lv.name, c.kis.slice(0, 20).map(ki => KANJI[ki].k).join(" ") + (c.kis.length > 20 ? " …" : ""), visW(c.words).length, false) +
       opt("o-missed", "Most missed", missed.length ? "The words you've missed most often" : "No misses recorded yet", missed.length, !missed.length) +
+      opt("o-speed", "⏱ Timed recall: Drill me words", "Answer fast, then mark Known yourself when you feel ready", mine.length, !mine.length) +
+      opt("o-speedrev", "⏱ Reverse timed recall: Drill me words", "See the English, recall the Japanese word", mine.length, !mine.length) +
     '</div>' +
     '<div class="lenrow"><span>Cards per session</span><div class="seg" role="group" aria-label="Cards per session">' +
       LENGTHS.map((n, j) => '<button type="button" data-len="' + n + '" aria-pressed="' + (n === drillLen) + '">' + n + '<kbd>' + (j + 1) + '</kbd></button>').join("") +
@@ -4013,6 +4024,8 @@ function renderDrillStart() {
   $("o-mine").addEventListener("click", drillMarked);
   $("o-range").addEventListener("click", () => drillRange(c));
   $("o-missed").addEventListener("click", drillMissed);
+  $("o-speed").addEventListener("click", () => go("#speed/drill"));
+  $("o-speedrev").addEventListener("click", () => go("#speed/drill/rev"));
   app.querySelectorAll("[data-len]").forEach(b => b.addEventListener("click", () => setDrillLen(Number(b.dataset.len))));
   const first = app.querySelector(".opt:not(:disabled)");
   if (first) first.focus({ preventScroll: true });
@@ -4236,8 +4249,11 @@ try { spSetCfg(JSON.parse(store.get("kanji-speed-cfg") || "null")); } catch (e) 
 let spCfgOpen = false;
 // Reverse mode (#speed/rev: English shown, recall the Japanese) keeps its own pool and scores, and
 // learning a word there doesn't change its Known mark.
+// Drill me mode (#speed/drill, #speed/drill/rev) plays every word marked Drill me. Nothing is marked
+// Known by itself: after the answer, "Mark Known" (y) does it, and the word leaves the pool.
 const SKEY_REV = "kanji-speed-rev-v1";
-let spRev = false;
+const SKEYS = { "": SKEY, rev: SKEY_REV, drill: "kanji-speed-drill-v1", drillrev: "kanji-speed-drillrev-v1" };
+let spRev = false, spDrill = false, spMode = "";
 function spLoad(key) {
   const d = { pool: [], at: 0, w: {}, all: { n: 0, sum: 0 }, best: null, runs: 0 };
   try {
@@ -4256,12 +4272,13 @@ function spLoad(key) {
   return d;
 }
 let SP = spLoad(SKEY);
-const saveSP = () => store.set(spRev ? SKEY_REV : SKEY, JSON.stringify(Object.assign({ ord: SP_ORD }, SP)));
-function spSetMode(rev) {
-  if (rev === spRev) return;
+const saveSP = () => store.set(SKEYS[spMode], JSON.stringify(Object.assign({ ord: SP_ORD }, SP)));
+function spSetMode(rev, drill) {
+  const mode = (drill ? "drill" : "") + (rev ? "rev" : "");
+  if (mode === spMode) return;
   if (spCard && spCard.answered) spCommit();
   saveSP();
-  spRev = rev; SP = spLoad(rev ? SKEY_REV : SKEY);
+  spMode = mode; spRev = rev; spDrill = drill; SP = spLoad(SKEYS[mode]);
   spRun = null; spCard = null; spDeck = []; spLast = null;
 }
 let spRun = null;       // this visit: {n, sum}
@@ -4293,7 +4310,8 @@ function toggleSpHard() {
   toast("Hard mode " + (spHard ? "on: small text" : "off"));
 }
 const spStat = wi => SP.w[wi] || (SP.w[wi] = { fast: 0, n: 0, sum: 0 });
-const spLearned = wi => (SP.w[wi] && SP.w[wi].fast >= SP_NEED);
+const spReady = wi => !!(SP.w[wi] && SP.w[wi].fast >= SP_NEED);
+const spLearned = wi => !spDrill && spReady(wi);
 function spOrder() {
   const keep = wi => showGenki || !isGenki(wi);
   const seen = new Set(), out = [];
@@ -4304,6 +4322,7 @@ function spOrder() {
   return out;
 }
 function spFill() {
+  if (spDrill) { SP.pool = spOrder().filter(wi => markOf(wi) === "drill"); return; }
   SP.pool = SP.pool.filter(wi => !spLearned(wi) && (spRev || markOf(wi) !== "known") && (showGenki || !isGenki(wi)));
   if (SP.pool.length >= SP_POOL) return;
   const inPool = new Set(SP.pool);
@@ -4376,7 +4395,8 @@ function spCommit() {
   if (spRun.n >= 20) { const avg = spRun.sum / spRun.n; if (SP.best == null || avg < SP.best) SP.best = avg; }
   if (know && ms < SP_FAST) {
     st.fast++;
-    if (st.fast >= SP_NEED) {
+    if (spDrill) { if (st.fast === SP_NEED) toast(WORDLIST[wi].plain + ": " + SP_NEED + " fast answers · mark it Known (y) when you feel ready"); }
+    else if (st.fast >= SP_NEED) {
       if (!spRev) { putMark(wi, "known"); saveP(); }
       spFill();
       // The new word joins this round of the deck at a random place.
@@ -4387,6 +4407,14 @@ function spCommit() {
     }
   }
   saveSP();
+}
+// Drill me mode: you decide when a word is Known.
+function spMarkKnown() {
+  if (!spDrill || !spCard || !spCard.answered) return;
+  const wi = spCard.wi;
+  putMark(wi, "known"); saveP(); paintMarks();
+  toast(WORDLIST[wi].plain + " marked Known");
+  spGo();
 }
 function spGo() {
   if (!spCard || !spCard.answered) return;
@@ -4411,9 +4439,9 @@ function spApplyCfg(c) {
   store.set("kanji-speed-cfg", JSON.stringify(v));
   // Words that already have enough fast answers under the new setting are learned now.
   let n = 0;
-  if (!spRev) SP.pool.slice().forEach(wi => { if (spLearned(wi) && markOf(wi) !== "known") { putMark(wi, "known"); n++; } });
+  if (!spRev && !spDrill) SP.pool.slice().forEach(wi => { if (spLearned(wi) && markOf(wi) !== "known") { putMark(wi, "known"); n++; } });
   if (n) { saveP(); toast(plural(n, "word") + " marked Known under the new setting"); }
-  if (SP.pool.length > SP_POOL) SP.pool = SP.pool.slice(0, SP_POOL);
+  if (!spDrill && SP.pool.length > SP_POOL) SP.pool = SP.pool.slice(0, SP_POOL);
   spFill(); saveSP();
   spDeck = spDeck.filter(wi => SP.pool.includes(wi));
   if (spCard && !spCard.answered && !SP.pool.includes(spCard.wi)) spCard = null;
@@ -4423,29 +4451,31 @@ function spCfgHtml() {
   return '<div class="spcfg" id="spcfg">' +
     row("need", "Fast answers to learn a word", SP_NEED, "times", 1) +
     row("fast", "Fast means under", SP_FAST / 1000, "seconds", 0.1) +
-    row("pool", "Words in the pool", SP_POOL, "words", 1) +
+    row("pool", "Words in the pool" + (spDrill ? " (Drill me mode uses every Drill me word)" : ""), SP_POOL, "words", 1) +
     row("penalty", "Wrong answer counts (and the time cap)", SP_PENALTY / 1000, "seconds", 0.5) +
     row("size", "Card text size (hard mode keeps its small size)", SP_SIZE, "%", 5) +
     '<label class="spcfgrow"><span>Show an example sentence after every answer, even fast ones</span><input type="checkbox" id="spc-sent"' + (SP_SENT ? ' checked' : '') + ' style="width:20px;height:20px;justify-self:start"><small></small></label>' +
     '<div class="spcfgacts"><button type="button" class="btn" id="spcdef">Reset to defaults</button></div></div>';
 }
 function renderSpeed() {
-  spSetMode(!!(R && R.rev));
+  spSetMode(!!(R && R.rev), !!(R && R.drill));
   window.scrollTo(0, 0);
   if (!spRun) spRun = { n: 0, sum: 0 };
   spFill();
   if (!spCard || (!spCard.answered && !SP.pool.includes(spCard.wi))) spNextCard();
   const avg = spRun.n ? spRun.sum / spRun.n : null;
   const allAvg = SP.all.n ? SP.all.sum / SP.all.n : null;
-  const learnedN = Object.keys(SP.w).filter(k => SP.w[k].fast >= SP_NEED).length;
+  const learnedN = spDrill ? SP.pool.filter(spReady).length : Object.keys(SP.w).filter(k => SP.w[k].fast >= SP_NEED).length;
   const a = spCard && spCard.answered;
   const head = '<div class="sphead">' +
     '<div class="sptime"><span class="label">Time</span><b id="sptimer">' + (a ? fmtS(a.ms) : "0.00s") + '</b></div>' +
     '<div class="spscore"><span class="label">Score · avg this run</span><b>' + fmtS(avg) + '</b><small>' + plural(spRun.n, "answer") + '</small></div>' +
     '<div class="spscore"><span class="label">Best run (20+)</span><b>' + fmtS(SP.best) + '</b><small>all-time avg ' + fmtS(allAvg) + '</small></div>' +
-    '<div class="spscore"><span class="label">Learned</span><b>' + learnedN + '</b><small>of ' + spOrder().length + ' words</small></div></div>';
+    (spDrill ? '<div class="spscore" title="Drill me words with ' + SP_NEED + ' fast answers: mark them Known when you feel ready"><span class="label">Ready</span><b>' + learnedN + '</b><small>of ' + plural(SP.pool.length, "Drill me word") + '</small></div></div>'
+      : '<div class="spscore"><span class="label">Learned</span><b>' + learnedN + '</b><small>of ' + spOrder().length + ' words</small></div></div>');
+  const base = spDrill ? "#speed/drill" : "#speed";
   if (!spCard) {
-    app.innerHTML = '<div class="wrap"><div class="dpage">' + head + '<p class="empty">' + (spRev ? 'Every word is learned in reverse. Lower the settings or clear this browser\'s reverse progress to play again.' : 'Every word is learned or marked Known. Clear some Known marks (Progress, or Reset &amp; review) to play again.') + '</p></div></div>';
+    app.innerHTML = '<div class="wrap"><div class="dpage">' + head + '<p class="empty">' + (spDrill ? 'No words are marked Drill me. Mark words with ' + MK.drill + ' (or <kbd>n</kbd>) on a kanji list or word page, or play <a href="#speed">every word</a>.' : spRev ? 'Every word is learned in reverse. Lower the settings or clear this browser\'s reverse progress to play again.' : 'Every word is learned or marked Known. Clear some Known marks (Progress, or Reset &amp; review) to play again.') + '</p></div></div>';
     return;
   }
   const wi = spCard.wi, w = WORDLIST[wi], st = SP.w[wi] || { fast: 0, n: 0, sum: 0 };
@@ -4454,8 +4484,8 @@ function renderSpeed() {
   let res = "";
   if (a) {
     const verdict = !a.know ? '<span class="m1">Got it wrong · counts ' + fmtS(SP_PENALTY) + '</span>'
-      : a.ms < SP_FAST ? '<span class="g1">' + fmtS(a.ms) + ' · fast' + (st.fast + 1 >= SP_NEED ? ' · learned when you go on' : ' · ' + (st.fast + 1) + ' / ' + SP_NEED) + '</span>'
-      : '<span>' + fmtS(a.ms) + ' · over 2s, doesn\'t count toward learned</span>';
+      : a.ms < SP_FAST ? '<span class="g1">' + fmtS(a.ms) + ' · fast' + (st.fast + 1 >= SP_NEED ? (spDrill ? ' · ' + (st.fast + 1) + ' fast · ready to mark Known?' : ' · learned when you go on') : ' · ' + (st.fast + 1) + ' / ' + SP_NEED) + '</span>'
+      : '<span>' + fmtS(a.ms) + ' · over ' + SP_FAST / 1000 + 's, doesn\'t count toward ' + (spDrill ? 'ready' : 'learned') + '</span>';
     let sent = "";
     const sv = spCard.showSent ? spCard.sent : null;
     if (sv === "loading") sent = '<p class="ask">Getting an example sentence…</p>';
@@ -4468,20 +4498,22 @@ function renderSpeed() {
       '<div class="meta">' + verdict + '<a href="#w/' + wi + '">word page ↗</a></div>' + sent + '</div>';
   }
   app.innerHTML = '<div class="wrap"><div class="dpage sppage' + (spHard ? ' hard' : '') + (spFuri ? ' furi' : '') + (spEn ? ' en' : '') + (SP_SIZE !== 100 ? ' sized" style="--sps:' + SP_SIZE / 100 : '') + '">' + head +
-    '<div class="rvpips sppool" title="The pool, in order: each bar fills as a word gets fast answers (5 to learn it)">' + pool + '</div>' +
+    '<div class="rvpips sppool" style="--need:' + SP_NEED + '" title="The pool: each bar fills as a word gets fast answers (' + SP_NEED + (spDrill ? ' = ready to mark Known' : ' to learn it') + ')">' + pool + '</div>' +
     '<div class="dcard">' +
-      '<div class="dkind"><span class="label">' + (spRev ? 'Reverse · English → Japanese' : 'Timed recall · know it?') + '</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
+      '<div class="dkind"><span class="label">' + (spDrill ? 'Drill me · ' : '') + (spRev ? 'Reverse · English → Japanese' : 'Timed recall · know it?') + '</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
       '<div class="dq">' + (spRev ? '<span class="en">' + esc(w.gloss) + '</span>' : '<span class="big" lang="ja">' + esc(w.plain) + '</span>') + (a ? '' : '<p class="ask">' + (spRev ? 'Say the Japanese word in your head, then press space as fast as you can.' : 'Say its reading and meaning in your head, then press space as fast as you can.') + '</p>') + '</div>' + res +
     '</div>' +
-    (a ? '<div class="spacts sp2">' +
+    (a ? '<div class="spacts sp2' + (spDrill ? ' sp3' : '') + '">' +
         '<button type="button" class="btn primary" id="spnext">Next<kbd>space</kbd></button>' +
-        '<button type="button" class="btn miss" id="spwrong" aria-pressed="' + !a.know + '">✗ Got it wrong<kbd>n</kbd></button></div>' +
+        '<button type="button" class="btn miss" id="spwrong" aria-pressed="' + !a.know + '">✗ Got it wrong<kbd>n</kbd></button>' +
+        (spDrill ? '<button type="button" class="btn got" id="spknown" title="Mark Known: the word leaves Drill me and this pool">✓ Mark Known<kbd>y</kbd></button>' : '') + '</div>' +
         '<div class="dacts">' + (spCard.showSent ? '' : '<button type="button" class="btn" id="spsent">Example sentence<kbd>e</kbd></button>') + '</div>'
       : '<div class="spacts sp1"><button type="button" class="btn primary" id="spshow">Show answer<kbd>space</kbd></button></div>') +
-    '<div class="dfoot"><span title="Times cap at ' + SP_PENALTY / 1000 + ' s; Got it wrong counts ' + SP_PENALTY / 1000 + ' s">Pool of ' + SP.pool.length + ' · learned = ' + SP_NEED + '× under ' + SP_FAST / 1000 + 's · wrong = ' + SP_PENALTY / 1000 + 's</span><span class="spacer"></span>' +
+    '<div class="dfoot"><span title="Times cap at ' + SP_PENALTY / 1000 + ' s; Got it wrong counts ' + SP_PENALTY / 1000 + ' s">' + (spDrill ? plural(SP.pool.length, "Drill me word") + ' · ready = ' : 'Pool of ' + SP.pool.length + ' · learned = ') + SP_NEED + '× under ' + SP_FAST / 1000 + 's · wrong = ' + SP_PENALTY / 1000 + 's</span><span class="spacer"></span>' +
       '<button type="button" class="btn" id="sphard" aria-pressed="' + spHard + '" title="Show the word at normal sentence size">Hard mode<kbd>h</kbd></button>' +
       '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
-      '<a class="btn" href="' + (spRev ? '#speed' : '#speed/rev') + '">' + (spRev ? 'Japanese → English' : '⇄ Reverse') + '</a>' +
+      '<a class="btn" href="' + (spRev ? base : base + '/rev') + '">' + (spRev ? 'Japanese → English' : '⇄ Reverse') + '</a>' +
+      '<a class="btn" href="' + (spDrill ? '#speed' : '#speed/drill') + (spRev ? '/rev' : '') + '">' + (spDrill ? 'All words' : MK.drill + ' Drill me words') + '</a>' +
       '<button type="button" class="btn" id="spcfgbtn" aria-pressed="' + spCfgOpen + '" aria-expanded="' + spCfgOpen + '">⚙ Settings</button>' +
       (a && spCard.sent && spCard.sent.jp ? speedBtn() : '') + '</div>' +
     (spCfgOpen ? spCfgHtml() : '') +
@@ -4499,6 +4531,7 @@ function renderSpeed() {
   if (a) {
     $("spnext").addEventListener("click", spGo);
     $("spwrong").addEventListener("click", spToggleWrong);
+    if ($("spknown")) $("spknown").addEventListener("click", spMarkKnown);
     $("spnext").focus({ preventScroll: true });
     if ($("spsent")) $("spsent").addEventListener("click", spShowSent);
     if ($("spfuri")) $("spfuri").addEventListener("click", toggleSpFuri);
@@ -4743,6 +4776,8 @@ const COMMANDS = [
   { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
   { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
   { kind: "CMD", label: "Reverse timed recall", sub: "game: see the English, recall the Japanese fast", meta: "", href: "#speed/rev", rank: 0 },
+  { kind: "CMD", label: "Timed recall: Drill me words", sub: "game on your Drill me words; you mark Known yourself", meta: "", href: "#speed/drill", rank: 0 },
+  { kind: "CMD", label: "Reverse timed recall: Drill me words", sub: "see the English of a Drill me word, recall the Japanese fast", meta: "", href: "#speed/drill/rev", rank: 0 },
   { kind: "CMD", label: "N4 grammar", sub: "every N4 grammar point: explanation + 20 examples", meta: "", href: "#grammar/n4", rank: 0 },
   { kind: "CMD", label: "N5 grammar", sub: "every N5 grammar point: explanation + an example", meta: "", href: "#grammar/n5", rank: 0 },
   { kind: "CMD", label: "Reverse known words", sub: "see the English, recall the Japanese", meta: "", href: "#known/rev", rank: 0 },
@@ -5059,6 +5094,7 @@ document.addEventListener("keydown", e => {
   if (page === "speed" && spCard) {
     if (key === " " || key === "Enter" || key === "ArrowRight") { handled(); if (spCard.answered) spGo(); else spReveal(); return; }
     if (spCard.answered && (key === "n" || key === "ArrowLeft")) { handled(); spToggleWrong(); return; }
+    if (spCard.answered && spDrill && key === "y") { handled(); spMarkKnown(); return; }
     if (spCard.answered && key === "e") { handled(); spShowSent(); return; }
     if (key === "f") { handled(); toggleSpFuri(); return; }
     if (key === "l") { handled(); toggleSpEn(); return; }
