@@ -521,7 +521,7 @@
 
   .pager { display: flex; justify-content: space-between; gap: 10px; margin: 26px 0 8px; }
 
-  /* ---------- word page ---------- */
+  /* ---------- word page (layout) ---------- */
   .wlayout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; }
   .wside { position: sticky; top: 52px; max-height: calc(100vh - 52px); overflow-y: auto; padding: 24px 0 40px; scrollbar-width: thin; }
   .wsk {
@@ -565,6 +565,22 @@
   .vmarks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg2); }
   .vmarks .hist { font: 400 12px/1.4 var(--font-mono); color: var(--muted); margin-left: auto; }
   .vmarks .hist b { color: var(--ink2); font-weight: 500; }
+  .gmain { max-width: 820px; margin: 0 auto; }
+  .gexp { margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink2); }
+  .gexp p { margin: 0 0 10px; }
+  .gform { margin: 6px 0 4px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); display: grid; gap: 4px; font: 400 14px/1.6 var(--font-jp); }
+  .gform .label { font-family: var(--font-mono); }
+  .gnav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .gnav .btn { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .glist { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+  .glist li + li { border-top: 1px solid var(--line); }
+  .glist a { display: grid; grid-template-columns: 44px minmax(0, 15em) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 11px 14px; color: var(--ink); text-decoration: none; }
+  .glist a:hover, .glist a:focus-visible { background: var(--bg); }
+  .glist .gn { font: 400 12px/1 var(--font-mono); color: var(--muted); }
+  .glist .gp { font: 500 17px/1.4 var(--font-jp); }
+  .glist .gm { color: var(--ink2); font-size: 14px; }
+  .gtabs { display: flex; gap: 8px; margin-top: 10px; }
+  @media (max-width: 640px) { .glist a { grid-template-columns: 34px minmax(0, 1fr); } .glist .gm { grid-column: 2; } }
   .vtools { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 6px; }
   .status { margin: 12px 0 0; color: var(--muted); font-size: 13px; min-height: 1.3em; }
   .status:empty { display: none; }
@@ -2667,6 +2683,7 @@ function parseHash() {
   if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
   if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
   if (parts[0] === "speed") return { type: "speed" };
+  if (parts[0] === "grammar") return { type: "grammar", lv: GLEVELS[parts[1]] ? parts[1] : "n4", key: parts[2] || null };
   if (parts[0] === "known") return { type: "known", rev: parts[1] === "rev" };
   if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
   if (parts[0] === "drill") return { type: "drill" };
@@ -2696,6 +2713,7 @@ function parentHash(r) {
   if (r.type === "drill") return drillFrom || "#";
   if (r.type === "speed") return "#";
   if (r.type === "known") return "#progress";
+  if (r.type === "grammar") return r.key ? gramHash(r.lv) : "#";
   return "#";
 }
 const pageOf = h => h.replace(/^#/, "").split("/").slice(0, 2).join("/");
@@ -2733,6 +2751,7 @@ function render() {
   else if (R.type === "review") renderReview(R);
   else if (R.type === "speed") renderSpeed();
   else if (R.type === "known") renderKnown();
+  else if (R.type === "grammar") renderGrammar(R);
   else renderRecall(R);
   $("progbtn").setAttribute("aria-current", R.type === "progress" ? "page" : "false");
   paintMarks();
@@ -2771,6 +2790,10 @@ function paintPath() {
     if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
     else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + SITE; }
   } else if (r.type === "speed") { html += s + '<span class="cur">timed recall</span>'; title = "Timed recall · " + SITE;
+  } else if (r.type === "grammar") {
+    const L = GLEVELS[r.lv];
+    html += s + (r.key ? a(gramHash(r.lv), L.toLowerCase() + " grammar") + s + '<span class="cur">point</span>' : '<span class="cur">' + L.toLowerCase() + ' grammar</span>');
+    title = L + " grammar · " + SITE;
   } else if (r.type === "known") { html += s + a("#progress", "progress") + s + (r.rev ? a("#known", "known words") + s + '<span class="cur">reverse</span>' : '<span class="cur">known words</span>'); title = (r.rev ? "Reverse known words · " : "Known words · ") + SITE;
   } else if (r.type === "review") {
     html += s + a("#words", "words") + s + a(wordsHash(r.f), esc(wordsTitle(r.f).toLowerCase()), "mid") + s + '<span class="cur">review</span>';
@@ -2794,6 +2817,7 @@ const LEGEND = {
   drill: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["p"], "play"], [["w"], "word"], [["s"], "word audio"], [["x"], "speed"], [["esc"], "back"]],
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
   speed: [[["space"], "answer / next"], [["n"], "got it wrong"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
+  grammar: [[["j", "k"], "move"], [["↵"], "open / english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "point"], [["esc"], "back"]],
   knownrev: [[["space"], "show / next"], [["k"], "back"], [["n"], "forgot"], [["w"], "say word"], [["esc"], "back"]],
   known: [[["space", "j"], "next"], [["k"], "back"], [["e"], "another sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["n"], "forgot"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
@@ -2818,6 +2842,7 @@ function paintStatus() {
   else if (R.type === "drill") where = S && S.cards ? (S.done ? "done · " : Math.min(S.i + 1, S.cards.length) + "/" + S.cards.length + " · ") + S.got + " right" : plural(wordsMarked("drill").length, "word") + " marked drill me";
   else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
   else if (R.type === "words") where = wordsTitle(R.f) + " · " + plural(wordsOf(R.f).length, "word");
+  else if (R.type === "grammar") where = GLEVELS[R.lv] + " grammar";
   else if (R.type === "known") where = KW && KW.list.length ? (KW.i + 1) + " / " + KW.list.length + " known" : "no known words";
   else if (R.type === "speed") where = "pool " + SP.pool.length + (spRun && spRun.n ? " · avg " + fmtS(spRun.sum / spRun.n) : "");
   else if (R.type === "review") { const rs = reviewFor(R.f); where = wordsTitle(R.f) + (rs ? " · " + rs.known + " / " + rs.total + " known" + (rs.cur ? " · " + rs.active.length + " in the set" : " · done") : ""); }
@@ -2844,7 +2869,7 @@ function renderHome() {
       '<div class="total"><b>' + (WORDLIST.length * 10).toLocaleString("en") + '</b><span>sentences</span></div>' +
       '<a class="total ok" href="#progress"><b>' + c.known + '</b><span>known</span></a>' +
       '<a class="total dr" href="#drill"><b>' + c.drill + '</b><span>drill me</span></a>' +
-    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a><a class="btn" href="#known">✓ Known words</a></div></section>' +
+    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a><a class="btn" href="#known">✓ Known words</a><a class="btn" href="#grammar/n5">N5 grammar</a><a class="btn" href="#grammar/n4">N4 grammar</a></div></section>' +
     '<div class="sechead"><span class="label">Levels</span><span class="legendmarks"><span><i class="dot known"></i>tile tint = share of words known</span><span class="ktip"><i class="dot drill"></i>dot = has Drill me words</span></span></div>' +
     '<div class="levels">' + LEVELS.map(lv => {
       const lc = countMarks(visW(lv.words));
@@ -3214,11 +3239,11 @@ function paintAudio() {
 function refreshAudio() {
   const v = wpage();
   if (!v) return;
-  useFiles = !!(recorded && current && recorded.has(current.word.i));
+  useFiles = !!(current && (current.url ? current.files : recorded && recorded.has(current.word.i)));
   const any = useFiles || !!tts;
   v.classList.toggle("has-tts", any);
   v.classList.toggle("no-voice", !tts);
-  if (!any && recordedChecked && ttsChecked && current && v.classList.contains("wpage")) audioNote("There is no audio for this word here yet.");
+  if (!any && recordedChecked && ttsChecked && current && current.word && v.classList.contains("wpage")) audioNote("There is no audio for this word here yet.");
   paintAudio();
 }
 async function readyTts() {
@@ -3277,7 +3302,7 @@ function speak(key, what) {
 }
 function playClip(i) {
   const n = current.clip ? current.clip[i] : i + 1;
-  player.src = clipUrl(current.word, n);
+  player.src = current.url ? current.url(n) : clipUrl(current.word, n);
   player.playbackRate = rate;
   const p = player.play();
   if (p && p.catch) p.catch(() => {});
@@ -3366,6 +3391,92 @@ async function loadChecked(w) {
   const rows = data && data[w.id];
   if (!Array.isArray(rows) || !rows.length) return null;
   return rows.map(r => ({ jp: String(r[0]), en: String(r[1]), gr: String(r[2] || "") }));
+}
+
+/* ---------- grammar (N5 / N4): explanation + example sentences ---------- */
+const GLEVELS = { n4: "N4", n5: "N5" };
+const GRAM = {};          // level -> promise of {points}
+let gramAudio = null;     // promise of {n4: Set(keys), n5: Set(keys)} with all clips recorded
+function loadGrammar(lv) {
+  if (!GRAM[lv]) GRAM[lv] = fetch("g/" + lv + ".json").then(r => (r.ok ? r.json() : null)).catch(() => null)
+    .then(d => { if (!d) delete GRAM[lv]; return d; });
+  return GRAM[lv];
+}
+function loadGramAudio() {
+  if (!gramAudio) gramAudio = fetch("audio/g/manifest.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    .then(m => { const o = {}; Object.keys(GLEVELS).forEach(l => { o[l] = new Set((m && m[l]) || []); }); return o; });
+  return gramAudio;
+}
+const gramHash = (lv, key) => "#grammar/" + lv + (key ? "/" + key : "");
+async function renderGrammar(r) {
+  const token = viewToken, lv = r.lv;
+  app.innerHTML = '<div class="wrap"><div class="gmain"><p class="status">Loading…</p></div></div>';
+  const d = await loadGrammar(lv);
+  if (token !== viewToken) return;
+  if (!d) {
+    app.innerHTML = '<div class="wrap"><div class="gmain"><p class="status">The grammar didn\'t load. <button type="button" class="btn" id="gretry">Try again</button></p></div></div>';
+    $("gretry").addEventListener("click", () => render());
+    return;
+  }
+  const pts = d.points, i = r.key ? pts.findIndex(p => p.key === r.key) : -1;
+  if (r.key && i >= 0) { renderGramPoint(lv, pts, i, token); return; }
+  const other = lv === "n4" ? "n5" : "n4";
+  app.innerHTML = '<div class="wrap"><div class="gmain">' +
+    '<div class="vhead"><div style="flex:1;min-width:0"><p class="vword" style="font-size:34px">' + GLEVELS[lv] + ' grammar</p>' +
+    '<p class="vgloss">' + plural(pts.length, "grammar point") + ' · ' + (lv === "n4" ? "an explanation and about 20 example sentences each" : "an explanation and one example each") + '</p>' +
+    '<div class="gtabs"><a class="btn" href="' + gramHash(other) + '">' + GLEVELS[other] + ' grammar →</a></div></div></div>' +
+    '<ol class="glist">' + pts.map((p, j) => '<li><a class="nav" href="' + gramHash(lv, p.key) + '"><span class="gn">' + pad(j + 1, 3) + '</span><span class="gp" lang="ja">' + esc(p.pattern) + '</span><span class="gm">' + esc(p.meaning) + '</span></a></li>').join("") + '</ol>' +
+    '</div></div>';
+  window.scrollTo(0, 0);
+}
+function renderGramPoint(lv, pts, i, token) {
+  const p = pts[i], prev = pts[i - 1], next = pts[i + 1];
+  const furiOff = store.get("genki-kanji-furi") === "off";
+  const items = p.ex.map(x => ({ jp: x[0], en: x[1], gr: x[2] }));
+  app.innerHTML = '<div class="wrap"><div class="wpage gmain' + (furiOff ? " no-furi" : "") + '">' +
+    '<div class="vhead"><div style="flex:1;min-width:0">' +
+      '<p class="vword" lang="ja" style="font-size:38px">' + esc(p.pattern) + '</p>' +
+      '<p class="vgloss">' + esc(p.meaning) + '</p>' +
+      '<p class="vsub"><span>' + GLEVELS[lv] + ' grammar · ' + (i + 1) + ' / ' + pts.length + '</span></p></div></div>' +
+    '<div class="gexp">' + p.explain.split(/\n\n+/).map(t => '<p>' + esc(t) + '</p>').join("") + '</div>' +
+    (p.form && p.form.length ? '<div class="gform"><span class="label">How to make it</span>' + p.form.map(t => '<span lang="ja">' + esc(t) + '</span>').join("") + '</div>' : '') +
+    '<div class="vtools">' +
+      '<button type="button" class="btn" id="furi" aria-pressed="' + !furiOff + '">Furigana<kbd>f</kbd></button>' +
+      '<button type="button" class="btn" id="allen" aria-pressed="false">English + grammar<kbd>e</kbd></button>' +
+      '<button type="button" class="btn audio" id="playall" aria-pressed="false">▶ Play all<kbd>a</kbd></button>' +
+      speedBtn() +
+    '</div>' +
+    '<p class="note" id="anote"></p>' +
+    '<ol class="slist" id="slist"></ol>' +
+    '<p class="note">Tap a sentence (or <span class="mono">↵</span>) to see its English and a short grammar note.</p>' +
+    '<div class="gnav">' + (prev ? '<a class="btn" href="' + gramHash(lv, prev.key) + '" title="[">← ' + esc(prev.pattern) + '</a>' : '<span></span>') +
+      (next ? '<a class="btn" href="' + gramHash(lv, next.key) + '" title="]">' + esc(next.pattern) + ' →</a>' : '<a class="btn" href="' + gramHash(lv) + '">All ' + GLEVELS[lv] + ' grammar</a>') + '</div>' +
+    '</div></div>';
+  current = { word: null, items, clip: items.map((_, j) => j + 1), url: n => "audio/g/" + lv + "/" + p.key + "-" + pad(n, 2) + ".mp3", files: false };
+  paintSentences(items);
+  const v = wpage();
+  $("furi").addEventListener("click", toggleFuri);
+  $("allen").addEventListener("click", toggleAllEn);
+  $("speed").addEventListener("click", nextSpeed);
+  $("playall").addEventListener("click", playAll);
+  v.addEventListener("click", e => {
+    const b = e.target.closest(".play");
+    if (b) { playSentence(Number(b.dataset.play)); return; }
+    const sb = e.target.closest(".sbtn");
+    if (sb) sb.parentElement.classList.toggle("open");
+  });
+  window.scrollTo(0, 0);
+  const cur = current;
+  refreshAudio();
+  Promise.all([loadGramAudio(), readyTts()]).then(([m]) => { if (token !== viewToken || current !== cur) return; cur.files = m[lv].has(p.key); refreshAudio(); });
+}
+function stepGram(d) {
+  loadGrammar(R.lv).then(g => {
+    if (!g || R.type !== "grammar") return;
+    const i = g.points.findIndex(p => p.key === R.key);
+    const n = g.points[i + d];
+    if (n) go(gramHash(R.lv, n.key), true);
+  });
 }
 
 /* ---------- word page ---------- */
@@ -4562,6 +4673,8 @@ WORDLIST.forEach(w => {
 const COMMANDS = [
   { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
   { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
+  { kind: "CMD", label: "N4 grammar", sub: "every N4 grammar point: explanation + 20 examples", meta: "", href: "#grammar/n4", rank: 0 },
+  { kind: "CMD", label: "N5 grammar", sub: "every N5 grammar point: explanation + an example", meta: "", href: "#grammar/n5", rank: 0 },
   { kind: "CMD", label: "Reverse known words", sub: "see the English, recall the Japanese", meta: "", href: "#known/rev", rank: 0 },
   { kind: "CMD", label: "Known words", sub: "go through each Known word with an example sentence", meta: "", href: "#known", rank: 0 },
   { kind: "CMD", label: "Timed recall", sub: "game: know it fast, score = average reaction time", meta: "", href: "#speed", rank: 0 },
@@ -4594,7 +4707,7 @@ function scoreEn(f, q) {
   if (new RegExp("\\b" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(f)) return 50;
   return q.length >= 3 && f.includes(q) ? 18 : 0;
 }
-const BASE_CMDS = ["Drill me", "Timed recall", "Known words", "Reset & review all", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
+const BASE_CMDS = ["Drill me", "N4 grammar", "Timed recall", "Known words", "Reset & review all", "Other words", "All words", "Progress", "Switch light / dark / auto", "Next colour palette", "Keyboard shortcuts", "All levels"];
 function search(raw) {
   const q = raw.trim().toLowerCase();
   if (!q) {
@@ -4718,6 +4831,7 @@ function openHelp() {
       sec("Anywhere", [[["/"], "Search / jump"], [["ctrl", "K"], "Search / jump"], [["esc"], "Back up a level"], [["d"], "Drill me (resumes an open session)"], [["g", "p"], "Progress"], [["g", "h"], "Home"], [["c"], "Next colour palette"], [["t"], "Light / dark / auto"], [["?"], "This list"]]) +
       sec("Levels", [[["j", "k"], "Move down / up"], [["↵"], "Open"], [["g", "g"], "First row"], [["G"], "Last row"]]) +
       sec("Drill", [[["space"], "Reveal (also ↵)"], [["y"], "Got it (also 1)"], [["n"], "Missed (also 2)"], [["p"], "Play the sentence (or the word)"], [["w"], "Play the word"], [["s"], "Word audio on reveal: on / off"], [["x"], "Speed"], [["1", "2", "3"], "Start screen: 10 / 20 / 40 cards"], [["r"], "Summary: drill missed again"]]) +
+      sec("Grammar (N5 / N4)", [[["j", "k"], "Move between sentences"], [["↵"], "Show its English and note"], [["p"], "Play the sentence"], [["a"], "Play all"], [["f"], "Furigana"], [["e"], "All English + notes"], [["x"], "Speed"], [["[", "]"], "Previous / next grammar point"]]) +
       sec("Reverse known words", [[["space"], "Show the Japanese, then next word"], [["k", "←"], "Previous word"], [["n"], "Forgot it: move to Drill me (toggle)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Known words", [[["space", "j", "→"], "Next word"], [["k", "←"], "Previous word"], [["e"], "Another sentence"], [["f"], "Furigana (word + sentence)"], [["l"], "English (meaning + sentence)"], [["n"], "Forgot it: move to Drill me (toggle)"], [["p"], "Play the sentence"], [["w"], "Say the word"]]) +
       sec("Timed recall", [[["space", "↵", "→"], "Show the answer (stops the clock), then next card"], [["n", "←"], "Got it wrong (toggle; counts 5 s)"], [["e"], "Example sentence"], [["f"], "Furigana on the sentence (off by default)"], [["l"], "English + grammar note on the sentence (off by default)"], [["p"], "Play the sentence"], [["h"], "Hard mode (small text)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
@@ -4940,6 +5054,14 @@ document.addEventListener("keydown", e => {
       return;
     }
     if (key === "Enter" && !li) { handled(); moveSel(1); return; }
+  } else if (page === "grammar" && R.key) {
+    if (key === "p") { handled(); playSentence(focusedSentence()); return; }
+    if (key === "a") { handled(); if (current) playAll(); return; }
+    if (key === "f") { handled(); toggleFuri(); return; }
+    if (key === "e") { handled(); toggleAllEn(); return; }
+    if (key === "x") { handled(); nextSpeed(); return; }
+    if (key === "[") { handled(); stepGram(-1); return; }
+    if (key === "]") { handled(); stepGram(1); return; }
   } else if (page === "word") {
     if (key === "y") { handled(); keyMark("known"); return; }
     if (key === "n") { handled(); keyMark("drill"); return; }
@@ -4966,7 +5088,7 @@ document.addEventListener("keydown", e => {
     if (key === "s") { handled(); toggleRecallAudio(); return; }
     if (key === "e") { handled(); if ($("rsent")) $("rsent").click(); return; }
   }
-  if (key === "Enter" && (page === "home" || page === "level" || page === "progress" || page === "words") && !(t && t.closest && t.closest("a, button"))) { handled(); moveSel(1); }
+  if (key === "Enter" && (page === "home" || page === "level" || page === "progress" || page === "words" || (page === "grammar" && !R.key)) && !(t && t.closest && t.closest("a, button"))) { handled(); moveSel(1); }
 });
 
 credit();

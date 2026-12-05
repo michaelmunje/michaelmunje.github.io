@@ -27,6 +27,11 @@ It is a plain static site: no server, no accounts, no build step.
   setting as Timed recall). `e` picks another sentence, `n` moves a forgotten word to Drill me, and
   the page carries on from the last word shown.
   `#known/rev` is the reverse: it shows the English meaning, and space shows the Japanese word.
+- **Grammar:** `#grammar/n4` lists 126 N4 grammar points and `#grammar/n5` 68 N5 points. Each point
+  (`#grammar/n4/<key>`) has an explanation, how to form it, and example sentences with furigana,
+  English, a grammar note and audio: 20 per N4 point, one per N5 point. The data is `g/n4.json` and
+  `g/n5.json`; the audio is `audio/g/<level>/<key>-NN.mp3`, with `audio/g/manifest.json` listing the
+  points that have all their clips (`tools/make_grammar_audio.py` records them).
 - **Reset & review:** `#review` (all words) or `#review/<list>` (e.g. `#review/verb`) clears the marks on
   those words, then recalls them in a set of 20 (N5 first). A word right on the first try, or after
   three right answers once missed, is marked Known and the next word joins the set; misses are marked Drill me. Each list's session is saved in
@@ -40,6 +45,8 @@ It is a plain static site: no server, no accounts, no build step.
 | `s/00.json` … `s/33.json` | The sentences: 1,679 words, ten each, 50 words per file, in word order |
 | `audio/` | Sentence clips `audio/BB/WWWW-NN.mp3`, `manifest.json` listing words with all ten, and single-word clips `audio/w/WWWW.mp3` |
 | `tools/make_audio.py` | Records the sentence clips with Kokoro |
+| `g/n4.json`, `g/n5.json` | The grammar points: explanation, form and example sentences |
+| `tools/make_grammar_audio.py` | Records the grammar example sentences |
 | `tools/make_word_audio.py` | Records each word on its own ("word, です.") |
 | `tools/words.json` | The word order the file names are based on |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
