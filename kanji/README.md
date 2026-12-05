@@ -24,6 +24,8 @@ It is a plain static site: no server, no accounts, no build step.
   at sentence size. ⚙ Settings changes the number of fast answers needed (5), what counts as fast
   (2 s), the pool size (20) and the wrong-answer time / cap (5 s), saved as `kanji-speed-cfg`. Saved in
   the browser (`kanji-speed-v1`).
+  `#speed/rev` is the reverse game: the English is shown and you recall the Japanese word. It keeps its
+  own pool and scores (`kanji-speed-rev-v1`) and doesn't change Known marks.
 - **Known words:** `#known` goes through every word marked Known, one at a time, with a random example
   sentence. Furigana and English start hidden; the あ (`f`) and EN (`l`) buttons show them (the same
   setting as Timed recall). `e` picks another sentence, `n` moves a forgotten word to Drill me, and

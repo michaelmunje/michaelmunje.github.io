@@ -2688,7 +2688,7 @@ function parseHash() {
   if (parts[0] === "r" && parts[1] && parts[1][0] === "k" && KANJI[Number(parts[1].slice(1))]) return { type: "recall", key: parts[1] };
   if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
   if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
-  if (parts[0] === "speed") return { type: "speed" };
+  if (parts[0] === "speed") return { type: "speed", rev: parts[1] === "rev" };
   if (parts[0] === "grammar") return { type: "grammar", lv: GLEVELS[parts[1]] ? parts[1] : "n4", key: parts[2] || null };
   if (parts[0] === "known") return { type: "known", rev: parts[1] === "rev" };
   if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
@@ -2795,7 +2795,7 @@ function paintPath() {
     }
     if (r.type === "word") { html += s + '<span class="cur jp">' + esc(WORDLIST[r.wi].plain) + '</span>'; title = WORDLIST[r.wi].plain + " · " + SITE; }
     else { html += s + '<span class="cur">recall</span>'; title = "Recall · " + SITE; }
-  } else if (r.type === "speed") { html += s + '<span class="cur">timed recall</span>'; title = "Timed recall · " + SITE;
+  } else if (r.type === "speed") { html += s + (r.rev ? a("#speed", "timed recall") + s + '<span class="cur">reverse</span>' : '<span class="cur">timed recall</span>'); title = (r.rev ? "Reverse timed recall · " : "Timed recall · ") + SITE;
   } else if (r.type === "grammar") {
     const L = GLEVELS[r.lv];
     html += s + (r.key ? a(gramHash(r.lv), L.toLowerCase() + " grammar") + s + '<span class="cur">point</span>' : '<span class="cur">' + L.toLowerCase() + ' grammar</span>');
@@ -4230,10 +4230,14 @@ function spSetCfg(c) {
 }
 try { spSetCfg(JSON.parse(store.get("kanji-speed-cfg") || "null")); } catch (e) { spSetCfg(null); }
 let spCfgOpen = false;
-const SP = (() => {
+// Reverse mode (#speed/rev: English shown, recall the Japanese) keeps its own pool and scores, and
+// learning a word there doesn't change its Known mark.
+const SKEY_REV = "kanji-speed-rev-v1";
+let spRev = false;
+function spLoad(key) {
   const d = { pool: [], at: 0, w: {}, all: { n: 0, sum: 0 }, best: null, runs: 0 };
   try {
-    const s = JSON.parse(store.get(SKEY) || "null");
+    const s = JSON.parse(store.get(key) || "null");
     if (s && Array.isArray(s.pool)) {
       d.pool = s.pool.filter(wi => Number.isInteger(wi) && WORDLIST[wi]);
       d.w = s.w && typeof s.w === "object" ? s.w : {};
@@ -4246,8 +4250,16 @@ const SP = (() => {
     }
   } catch (e) {}
   return d;
-})();
-const saveSP = () => store.set(SKEY, JSON.stringify(Object.assign({ ord: SP_ORD }, SP)));
+}
+let SP = spLoad(SKEY);
+const saveSP = () => store.set(spRev ? SKEY_REV : SKEY, JSON.stringify(Object.assign({ ord: SP_ORD }, SP)));
+function spSetMode(rev) {
+  if (rev === spRev) return;
+  if (spCard && spCard.answered) spCommit();
+  saveSP();
+  spRev = rev; SP = spLoad(rev ? SKEY_REV : SKEY);
+  spRun = null; spCard = null; spDeck = []; spLast = null;
+}
 let spRun = null;       // this visit: {n, sum}
 let spCard = null;      // {wi, t0, answered: null | {know, ms}, sent, showSent, committed}
 let spRaf = 0;
@@ -4288,12 +4300,12 @@ function spOrder() {
   return out;
 }
 function spFill() {
-  SP.pool = SP.pool.filter(wi => !spLearned(wi) && markOf(wi) !== "known" && (showGenki || !isGenki(wi)));
+  SP.pool = SP.pool.filter(wi => !spLearned(wi) && (spRev || markOf(wi) !== "known") && (showGenki || !isGenki(wi)));
   if (SP.pool.length >= SP_POOL) return;
   const inPool = new Set(SP.pool);
   for (const wi of spOrder()) {
     if (SP.pool.length >= SP_POOL) break;
-    if (!inPool.has(wi) && !spLearned(wi) && markOf(wi) !== "known") SP.pool.push(wi);
+    if (!inPool.has(wi) && !spLearned(wi) && (spRev || markOf(wi) !== "known")) SP.pool.push(wi);
   }
 }
 const fmtS = ms => ms == null ? "—" : (ms / 1000).toFixed(2) + "s";
@@ -4361,13 +4373,12 @@ function spCommit() {
   if (know && ms < SP_FAST) {
     st.fast++;
     if (st.fast >= SP_NEED) {
-      putMark(wi, "known");
-      saveP();
+      if (!spRev) { putMark(wi, "known"); saveP(); }
       spFill();
       // The new word joins this round of the deck at a random place.
       const nw = SP.pool.filter(x => !spDeck.includes(x) && x !== wi && x !== spLast);
       nw.forEach(x => spDeck.splice(Math.floor(Math.random() * (spDeck.length + 1)), 0, x));
-      toast(WORDLIST[wi].plain + " learned · Known" + (SP.pool.length ? " · next word joins the pool" : ""));
+      toast(WORDLIST[wi].plain + (spRev ? " learned (reverse)" : " learned · Known") + (SP.pool.length ? " · next word joins the pool" : ""));
       paintMarks();
     }
   }
@@ -4396,7 +4407,7 @@ function spApplyCfg(c) {
   store.set("kanji-speed-cfg", JSON.stringify(v));
   // Words that already have enough fast answers under the new setting are learned now.
   let n = 0;
-  SP.pool.slice().forEach(wi => { if (spLearned(wi) && markOf(wi) !== "known") { putMark(wi, "known"); n++; } });
+  if (!spRev) SP.pool.slice().forEach(wi => { if (spLearned(wi) && markOf(wi) !== "known") { putMark(wi, "known"); n++; } });
   if (n) { saveP(); toast(plural(n, "word") + " marked Known under the new setting"); }
   if (SP.pool.length > SP_POOL) SP.pool = SP.pool.slice(0, SP_POOL);
   spFill(); saveSP();
@@ -4413,6 +4424,7 @@ function spCfgHtml() {
     '<div class="spcfgacts"><button type="button" class="btn" id="spcdef">Reset to defaults (5 · 2s · 20 · 5s)</button></div></div>';
 }
 function renderSpeed() {
+  spSetMode(!!(R && R.rev));
   window.scrollTo(0, 0);
   if (!spRun) spRun = { n: 0, sum: 0 };
   spFill();
@@ -4427,7 +4439,7 @@ function renderSpeed() {
     '<div class="spscore"><span class="label">Best run (20+)</span><b>' + fmtS(SP.best) + '</b><small>all-time avg ' + fmtS(allAvg) + '</small></div>' +
     '<div class="spscore"><span class="label">Learned</span><b>' + learnedN + '</b><small>of ' + spOrder().length + ' words</small></div></div>';
   if (!spCard) {
-    app.innerHTML = '<div class="wrap"><div class="dpage">' + head + '<p class="empty">Every word is learned or marked Known. Clear some Known marks (Progress, or Reset &amp; review) to play again.</p></div></div>';
+    app.innerHTML = '<div class="wrap"><div class="dpage">' + head + '<p class="empty">' + (spRev ? 'Every word is learned in reverse. Lower the settings or clear this browser\'s reverse progress to play again.' : 'Every word is learned or marked Known. Clear some Known marks (Progress, or Reset &amp; review) to play again.') + '</p></div></div>';
     return;
   }
   const wi = spCard.wi, w = WORDLIST[wi], st = SP.w[wi] || { fast: 0, n: 0, sum: 0 };
@@ -4446,14 +4458,14 @@ function renderSpeed() {
       '<button type="button" class="loop furi-btn" id="spfuri" aria-pressed="' + spFuri + '" aria-label="Show furigana on the sentence" title="Furigana (f)">あ</button>' +
       '<button type="button" class="loop en-btn" id="spen" aria-pressed="' + spEn + '" aria-label="Show the English and grammar note" title="English (l)">EN</button></span>' +
       '<div><span class="sjp" lang="ja">' + toRuby(sv.jp) + '</span><span class="sen">' + esc(sv.en) + '</span>' + (sv.gr ? '<span class="sgr"><b>grammar</b>' + esc(sv.gr) + '</span>' : '') + '</div></div>';
-    res = '<div class="dans spans"><span class="awrow">' + sayBtn(wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span><span class="ag">' + esc(w.gloss) + '</span>' +
+    res = '<div class="dans spans"><span class="awrow">' + sayBtn(wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span>' + (spRev ? '' : '<span class="ag">' + esc(w.gloss) + '</span>') +
       '<div class="meta">' + verdict + '<a href="#w/' + wi + '">word page ↗</a></div>' + sent + '</div>';
   }
   app.innerHTML = '<div class="wrap"><div class="dpage sppage' + (spHard ? ' hard' : '') + (spFuri ? ' furi' : '') + (spEn ? ' en' : '') + '">' + head +
     '<div class="rvpips sppool" title="The pool, in order: each bar fills as a word gets fast answers (5 to learn it)">' + pool + '</div>' +
     '<div class="dcard">' +
-      '<div class="dkind"><span class="label">Timed recall · know it?</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
-      '<div class="dq"><span class="big" lang="ja">' + esc(w.plain) + '</span>' + (a ? '' : '<p class="ask">Say its reading and meaning in your head, then press space as fast as you can.</p>') + '</div>' + res +
+      '<div class="dkind"><span class="label">' + (spRev ? 'Reverse · English → Japanese' : 'Timed recall · know it?') + '</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
+      '<div class="dq">' + (spRev ? '<span class="en">' + esc(w.gloss) + '</span>' : '<span class="big" lang="ja">' + esc(w.plain) + '</span>') + (a ? '' : '<p class="ask">' + (spRev ? 'Say the Japanese word in your head, then press space as fast as you can.' : 'Say its reading and meaning in your head, then press space as fast as you can.') + '</p>') + '</div>' + res +
     '</div>' +
     (a ? '<div class="spacts sp2">' +
         '<button type="button" class="btn primary" id="spnext">Next<kbd>space</kbd></button>' +
@@ -4463,6 +4475,7 @@ function renderSpeed() {
     '<div class="dfoot"><span title="Times cap at ' + SP_PENALTY / 1000 + ' s; Got it wrong counts ' + SP_PENALTY / 1000 + ' s">Pool of ' + SP.pool.length + ' · learned = ' + SP_NEED + '× under ' + SP_FAST / 1000 + 's · wrong = ' + SP_PENALTY / 1000 + 's</span><span class="spacer"></span>' +
       '<button type="button" class="btn" id="sphard" aria-pressed="' + spHard + '" title="Show the word at normal sentence size">Hard mode<kbd>h</kbd></button>' +
       '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
+      '<a class="btn" href="' + (spRev ? '#speed' : '#speed/rev') + '">' + (spRev ? 'Japanese → English' : '⇄ Reverse') + '</a>' +
       '<button type="button" class="btn" id="spcfgbtn" aria-pressed="' + spCfgOpen + '" aria-expanded="' + spCfgOpen + '">⚙ Settings</button>' +
       (a && spCard.sent && spCard.sent.jp ? speedBtn() : '') + '</div>' +
     (spCfgOpen ? spCfgHtml() : '') +
@@ -4723,6 +4736,7 @@ WORDLIST.forEach(w => {
 const COMMANDS = [
   { kind: "CMD", label: "Drill me", sub: "start a session from your Drill me words", meta: "d", run: drillMarked, rank: 0 },
   { kind: "CMD", label: "Progress", sub: "marks, accuracy, export / import", meta: "g p", href: "#progress", rank: 0 },
+  { kind: "CMD", label: "Reverse timed recall", sub: "game: see the English, recall the Japanese fast", meta: "", href: "#speed/rev", rank: 0 },
   { kind: "CMD", label: "N4 grammar", sub: "every N4 grammar point: explanation + 20 examples", meta: "", href: "#grammar/n4", rank: 0 },
   { kind: "CMD", label: "N5 grammar", sub: "every N5 grammar point: explanation + an example", meta: "", href: "#grammar/n5", rank: 0 },
   { kind: "CMD", label: "Reverse known words", sub: "see the English, recall the Japanese", meta: "", href: "#known/rev", rank: 0 },
