@@ -781,6 +781,12 @@
   .sppage.hard .dq .big { font: 400 22px/1.9 var(--font-jp); }
   .sppage.hard .dcard { min-height: 220px; }
   #sphard[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  #spcfgbtn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .spcfg { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); display: grid; gap: 10px; }
+  .spcfgrow { display: grid; grid-template-columns: minmax(0, 1fr) 90px 64px; gap: 10px; align-items: center; font-size: 14px; }
+  .spcfgrow input { font: 500 15px/1 var(--font-mono); padding: 7px 8px; border: 1px solid var(--line2); border-radius: 7px; background: var(--bg); color: var(--ink); width: 100%; box-sizing: border-box; }
+  .spcfgrow small { color: var(--muted); font-size: 12.5px; }
+  .spcfgacts { display: flex; justify-content: flex-end; }
   .sppage .dans .asent { grid-template-columns: 30px minmax(0, 1fr); }
   .sppage:not(.has-tts) .pcol { display: flex; }
   .sppage:not(.furi) .asent rt { display: none; }
@@ -4210,7 +4216,20 @@ function renderReview(r) {
 // other words (N4, then N5).
 // The pool holds SP_POOL words; a word answered "Know" in under SP_FAST ms SP_NEED times is learned
 // (marked Known) and the next word in order joins. A wrong answer counts as SP_PENALTY in the average.
-const SKEY = "kanji-speed-v1", SP_ORD = "n4-n5-n3", SP_POOL = 20, SP_FAST = 2000, SP_NEED = 5, SP_PENALTY = 5000;
+const SKEY = "kanji-speed-v1", SP_ORD = "n4-n5-n3";
+// Adjustable in the Settings panel (saved in kanji-speed-cfg): pool size, "fast" time, fast answers to learn, wrong / cap time.
+const SP_DEF = { pool: 20, fast: 2000, need: 5, penalty: 5000 };
+const SP_LIM = { pool: [5, 100, 1], fast: [500, 10000, 100], need: [1, 20, 1], penalty: [2000, 30000, 500] };
+let SP_POOL, SP_FAST, SP_NEED, SP_PENALTY;
+function spSetCfg(c) {
+  const v = Object.assign({}, SP_DEF, c || {});
+  Object.keys(SP_LIM).forEach(k => { const [lo, hi] = SP_LIM[k]; v[k] = Math.min(hi, Math.max(lo, Math.round(Number(v[k]) || SP_DEF[k]))); });
+  if (v.penalty < v.fast) v.penalty = v.fast;
+  SP_POOL = v.pool; SP_FAST = v.fast; SP_NEED = v.need; SP_PENALTY = v.penalty;
+  return v;
+}
+try { spSetCfg(JSON.parse(store.get("kanji-speed-cfg") || "null")); } catch (e) { spSetCfg(null); }
+let spCfgOpen = false;
 const SP = (() => {
   const d = { pool: [], at: 0, w: {}, all: { n: 0, sum: 0 }, best: null, runs: 0 };
   try {
@@ -4372,6 +4391,27 @@ function spTick() {
   el.classList.toggle("slow", performance.now() - spCard.t0 >= SP_FAST);
   spRaf = requestAnimationFrame(spTick);
 }
+function spApplyCfg(c) {
+  const v = spSetCfg(c);
+  store.set("kanji-speed-cfg", JSON.stringify(v));
+  // Words that already have enough fast answers under the new setting are learned now.
+  let n = 0;
+  SP.pool.slice().forEach(wi => { if (spLearned(wi) && markOf(wi) !== "known") { putMark(wi, "known"); n++; } });
+  if (n) { saveP(); toast(plural(n, "word") + " marked Known under the new setting"); }
+  if (SP.pool.length > SP_POOL) SP.pool = SP.pool.slice(0, SP_POOL);
+  spFill(); saveSP();
+  spDeck = spDeck.filter(wi => SP.pool.includes(wi));
+  if (spCard && !spCard.answered && !SP.pool.includes(spCard.wi)) spCard = null;
+}
+function spCfgHtml() {
+  const row = (k, label, val, unit, step) => '<label class="spcfgrow"><span>' + label + '</span><input type="number" id="spc-' + k + '" value="' + val + '" min="' + (k === "pool" || k === "need" ? SP_LIM[k][0] : SP_LIM[k][0] / 1000) + '" max="' + (k === "pool" || k === "need" ? SP_LIM[k][1] : SP_LIM[k][1] / 1000) + '" step="' + step + '" inputmode="decimal"><small>' + unit + '</small></label>';
+  return '<div class="spcfg" id="spcfg">' +
+    row("need", "Fast answers to learn a word", SP_NEED, "times", 1) +
+    row("fast", "Fast means under", SP_FAST / 1000, "seconds", 0.1) +
+    row("pool", "Words in the pool", SP_POOL, "words", 1) +
+    row("penalty", "Wrong answer counts (and the time cap)", SP_PENALTY / 1000, "seconds", 0.5) +
+    '<div class="spcfgacts"><button type="button" class="btn" id="spcdef">Reset to defaults (5 · 2s · 20 · 5s)</button></div></div>';
+}
 function renderSpeed() {
   window.scrollTo(0, 0);
   if (!spRun) spRun = { n: 0, sum: 0 };
@@ -4423,10 +4463,20 @@ function renderSpeed() {
     '<div class="dfoot"><span title="Times cap at ' + SP_PENALTY / 1000 + ' s; Got it wrong counts ' + SP_PENALTY / 1000 + ' s">Pool of ' + SP.pool.length + ' · learned = ' + SP_NEED + '× under ' + SP_FAST / 1000 + 's · wrong = ' + SP_PENALTY / 1000 + 's</span><span class="spacer"></span>' +
       '<button type="button" class="btn" id="sphard" aria-pressed="' + spHard + '" title="Show the word at normal sentence size">Hard mode<kbd>h</kbd></button>' +
       '<button type="button" class="btn" id="daudio" aria-pressed="' + recallAudio + '">Word audio: ' + (recallAudio ? "on" : "off") + '<kbd>s</kbd></button>' +
+      '<button type="button" class="btn" id="spcfgbtn" aria-pressed="' + spCfgOpen + '" aria-expanded="' + spCfgOpen + '">⚙ Settings</button>' +
       (a && spCard.sent && spCard.sent.jp ? speedBtn() : '') + '</div>' +
+    (spCfgOpen ? spCfgHtml() : '') +
     '</div></div>';
   $("daudio").addEventListener("click", toggleRecallAudio);
   $("sphard").addEventListener("click", toggleSpHard);
+  $("spcfgbtn").addEventListener("click", () => { spCfgOpen = !spCfgOpen; renderSpeed(); if (spCfgOpen) { const el = $("spcfg"); if (el) el.scrollIntoView({ block: "nearest" }); } });
+  if (spCfgOpen) {
+    const read = () => ({ need: $("spc-need").value, pool: $("spc-pool").value, fast: Number($("spc-fast").value) * 1000, penalty: Number($("spc-penalty").value) * 1000 });
+    ["need", "fast", "pool", "penalty"].forEach(k => $("spc-" + k).addEventListener("change", () => {
+      spApplyCfg(read()); renderSpeed(); paintStatus(); const el = $("spc-" + k); if (el) { el.focus({ preventScroll: true }); }
+    }));
+    $("spcdef").addEventListener("click", () => { spApplyCfg(SP_DEF); renderSpeed(); paintStatus(); });
+  }
   if (a) {
     $("spnext").addEventListener("click", spGo);
     $("spwrong").addEventListener("click", spToggleWrong);
@@ -4834,7 +4884,7 @@ function openHelp() {
       sec("Grammar (N5 / N4)", [[["j", "k"], "Move between sentences"], [["↵"], "Show its English and note"], [["p"], "Play the sentence"], [["a"], "Play all"], [["f"], "Furigana"], [["e"], "All English + notes"], [["x"], "Speed"], [["[", "]"], "Previous / next grammar point"]]) +
       sec("Reverse known words", [[["space"], "Show the Japanese, then next word"], [["k", "←"], "Previous word"], [["n"], "Forgot it: move to Drill me (toggle)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Known words", [[["space", "j", "→"], "Next word"], [["k", "←"], "Previous word"], [["e"], "Another sentence"], [["f"], "Furigana (word + sentence)"], [["l"], "English (meaning + sentence)"], [["n"], "Forgot it: move to Drill me (toggle)"], [["p"], "Play the sentence"], [["w"], "Say the word"]]) +
-      sec("Timed recall", [[["space", "↵", "→"], "Show the answer (stops the clock), then next card"], [["n", "←"], "Got it wrong (toggle; counts 5 s)"], [["e"], "Example sentence"], [["f"], "Furigana on the sentence (off by default)"], [["l"], "English + grammar note on the sentence (off by default)"], [["p"], "Play the sentence"], [["h"], "Hard mode (small text)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
+      sec("Timed recall", [[["space", "↵", "→"], "Show the answer (stops the clock), then next card"], [["n", "←"], "Got it wrong (toggle; counts the wrong-answer time, 5 s by default)"], [["e"], "Example sentence"], [["f"], "Furigana on the sentence (off by default)"], [["l"], "English + grammar note on the sentence (off by default)"], [["p"], "Play the sentence"], [["h"], "Hard mode (small text)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Reset & review", [[["space"], "Reveal"], [["y"], "Got it (first try, or 3 right = Known)"], [["n"], "Missed (adds to Drill me)"], [["w"], "Say the word"], [["s"], "Word audio on / off"]]) +
       sec("Recall", [[["j", "k"], "Next / previous card"], [["↵"], "Flip card"], [["y"], "👍 got it"], [["n"], "👎 missed (adds to Drill me)"], [["s"], "Word audio on / off"], [["e"], "Sentence recall (drill-style)"], [["r"], "New round"], [["a"], "Show all answers"]]) +
     '</div><div>' +

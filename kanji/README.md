@@ -21,7 +21,9 @@ It is a plain static site: no server, no accounts, no build step.
   "Got it wrong" (`n`) counts the card as 5 s. Slow or wrong answers show an example sentence, without furigana
   or English; the あ (`f`) and EN (`l`) buttons under its loop button turn them on. Five
   answers under 2 s mark a word Known and the next word joins the pool. Hard mode (`h`) shows the word
-  at sentence size. Saved in the browser (`kanji-speed-v1`).
+  at sentence size. ⚙ Settings changes the number of fast answers needed (5), what counts as fast
+  (2 s), the pool size (20) and the wrong-answer time / cap (5 s), saved as `kanji-speed-cfg`. Saved in
+  the browser (`kanji-speed-v1`).
 - **Known words:** `#known` goes through every word marked Known, one at a time, with a random example
   sentence. Furigana and English start hidden; the あ (`f`) and EN (`l`) buttons show them (the same
   setting as Timed recall). `e` picks another sentence, `n` moves a forgotten word to Drill me, and
