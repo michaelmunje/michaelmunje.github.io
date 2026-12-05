@@ -778,6 +778,8 @@
   .spacts .btn { height: 64px; font-size: 18px; justify-content: center; }
   .spans .asent { margin-top: 8px; border-top: 1px dashed var(--line2); padding-top: 10px; }
   .spans .meta a { color: var(--muted); text-decoration: none; }
+  .sppage.sized .dq .big { font-size: calc(58px * var(--sps)); }
+  .sppage.sized .dq .en { font-size: calc(26px * var(--sps)); max-width: none; }
   .sppage.hard .dq .big { font: 400 22px/1.9 var(--font-jp); }
   .sppage.hard .dcard { min-height: 220px; }
   #sphard[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
@@ -1034,6 +1036,8 @@
     .wpage:not(.has-tts) ol.slist > li { grid-template-columns: minmax(0, 1fr); }
     .sn { display: none; }
     .sjp { font-size: 18.5px; }
+    .sppage.sized .dq .big { font-size: calc(46px * var(--sps)); }
+    .sppage.sized .dq .en { font-size: calc(21px * var(--sps)); }
     .sppage.hard .dq .big { font-size: 18.5px; }
     .rhead { padding-top: 24px; gap: 14px; }
     .path .mid { display: none; }
@@ -4218,14 +4222,14 @@ function renderReview(r) {
 // (marked Known) and the next word in order joins. A wrong answer counts as SP_PENALTY in the average.
 const SKEY = "kanji-speed-v1", SP_ORD = "n4-n5-n3";
 // Adjustable in the Settings panel (saved in kanji-speed-cfg): pool size, "fast" time, fast answers to learn, wrong / cap time.
-const SP_DEF = { pool: 20, fast: 2000, need: 5, penalty: 5000 };
-const SP_LIM = { pool: [5, 100, 1], fast: [500, 10000, 100], need: [1, 20, 1], penalty: [2000, 30000, 500] };
-let SP_POOL, SP_FAST, SP_NEED, SP_PENALTY;
+const SP_DEF = { pool: 20, fast: 2000, need: 5, penalty: 5000, size: 100, sent: 0 };
+const SP_LIM = { pool: [5, 100, 1], fast: [500, 10000, 100], need: [1, 20, 1], penalty: [2000, 30000, 500], size: [40, 250, 5], sent: [0, 1, 1] };
+let SP_POOL, SP_FAST, SP_NEED, SP_PENALTY, SP_SIZE = 100, SP_SENT = false;
 function spSetCfg(c) {
   const v = Object.assign({}, SP_DEF, c || {});
   Object.keys(SP_LIM).forEach(k => { const [lo, hi] = SP_LIM[k]; v[k] = Math.min(hi, Math.max(lo, Math.round(Number(v[k]) || SP_DEF[k]))); });
   if (v.penalty < v.fast) v.penalty = v.fast;
-  SP_POOL = v.pool; SP_FAST = v.fast; SP_NEED = v.need; SP_PENALTY = v.penalty;
+  SP_POOL = v.pool; SP_FAST = v.fast; SP_NEED = v.need; SP_PENALTY = v.penalty; SP_SIZE = v.size; SP_SENT = !!v.sent;
   return v;
 }
 try { spSetCfg(JSON.parse(store.get("kanji-speed-cfg") || "null")); } catch (e) { spSetCfg(null); }
@@ -4337,7 +4341,7 @@ function spAnswer(know) {
     cancelAnimationFrame(spRaf);
   } else if (spCard.answered.know === know) return;
   else spCard.answered.know = know;
-  if (!know || spCard.answered.ms >= SP_FAST) spShowSent();
+  if (!know || spCard.answered.ms >= SP_FAST || SP_SENT) spShowSent();
   renderSpeed();
   if (first && recallAudio) playWord(spCard.wi, app.querySelector(".spans [data-say]"));
 }
@@ -4415,13 +4419,15 @@ function spApplyCfg(c) {
   if (spCard && !spCard.answered && !SP.pool.includes(spCard.wi)) spCard = null;
 }
 function spCfgHtml() {
-  const row = (k, label, val, unit, step) => '<label class="spcfgrow"><span>' + label + '</span><input type="number" id="spc-' + k + '" value="' + val + '" min="' + (k === "pool" || k === "need" ? SP_LIM[k][0] : SP_LIM[k][0] / 1000) + '" max="' + (k === "pool" || k === "need" ? SP_LIM[k][1] : SP_LIM[k][1] / 1000) + '" step="' + step + '" inputmode="decimal"><small>' + unit + '</small></label>';
+  const row = (k, label, val, unit, step) => '<label class="spcfgrow"><span>' + label + '</span><input type="number" id="spc-' + k + '" value="' + val + '" min="' + (k === "pool" || k === "need" || k === "size" ? SP_LIM[k][0] : SP_LIM[k][0] / 1000) + '" max="' + (k === "pool" || k === "need" || k === "size" ? SP_LIM[k][1] : SP_LIM[k][1] / 1000) + '" step="' + step + '" inputmode="decimal"><small>' + unit + '</small></label>';
   return '<div class="spcfg" id="spcfg">' +
     row("need", "Fast answers to learn a word", SP_NEED, "times", 1) +
     row("fast", "Fast means under", SP_FAST / 1000, "seconds", 0.1) +
     row("pool", "Words in the pool", SP_POOL, "words", 1) +
     row("penalty", "Wrong answer counts (and the time cap)", SP_PENALTY / 1000, "seconds", 0.5) +
-    '<div class="spcfgacts"><button type="button" class="btn" id="spcdef">Reset to defaults (5 · 2s · 20 · 5s)</button></div></div>';
+    row("size", "Card text size (hard mode keeps its small size)", SP_SIZE, "%", 5) +
+    '<label class="spcfgrow"><span>Show an example sentence after every answer, even fast ones</span><input type="checkbox" id="spc-sent"' + (SP_SENT ? ' checked' : '') + ' style="width:20px;height:20px;justify-self:start"><small></small></label>' +
+    '<div class="spcfgacts"><button type="button" class="btn" id="spcdef">Reset to defaults</button></div></div>';
 }
 function renderSpeed() {
   spSetMode(!!(R && R.rev));
@@ -4461,7 +4467,7 @@ function renderSpeed() {
     res = '<div class="dans spans"><span class="awrow">' + sayBtn(wi) + '<span class="aw" lang="ja">' + toRuby(w.jp) + '</span></span>' + (spRev ? '' : '<span class="ag">' + esc(w.gloss) + '</span>') +
       '<div class="meta">' + verdict + '<a href="#w/' + wi + '">word page ↗</a></div>' + sent + '</div>';
   }
-  app.innerHTML = '<div class="wrap"><div class="dpage sppage' + (spHard ? ' hard' : '') + (spFuri ? ' furi' : '') + (spEn ? ' en' : '') + '">' + head +
+  app.innerHTML = '<div class="wrap"><div class="dpage sppage' + (spHard ? ' hard' : '') + (spFuri ? ' furi' : '') + (spEn ? ' en' : '') + (SP_SIZE !== 100 ? ' sized" style="--sps:' + SP_SIZE / 100 : '') + '">' + head +
     '<div class="rvpips sppool" title="The pool, in order: each bar fills as a word gets fast answers (5 to learn it)">' + pool + '</div>' +
     '<div class="dcard">' +
       '<div class="dkind"><span class="label">' + (spRev ? 'Reverse · English → Japanese' : 'Timed recall · know it?') + '</span><span class="sppips" title="Fast answers for this word: ' + st.fast + ' of ' + SP_NEED + '">' + pips + '</span></div>' +
@@ -4484,8 +4490,8 @@ function renderSpeed() {
   $("sphard").addEventListener("click", toggleSpHard);
   $("spcfgbtn").addEventListener("click", () => { spCfgOpen = !spCfgOpen; renderSpeed(); if (spCfgOpen) { const el = $("spcfg"); if (el) el.scrollIntoView({ block: "nearest" }); } });
   if (spCfgOpen) {
-    const read = () => ({ need: $("spc-need").value, pool: $("spc-pool").value, fast: Number($("spc-fast").value) * 1000, penalty: Number($("spc-penalty").value) * 1000 });
-    ["need", "fast", "pool", "penalty"].forEach(k => $("spc-" + k).addEventListener("change", () => {
+    const read = () => ({ need: $("spc-need").value, pool: $("spc-pool").value, fast: Number($("spc-fast").value) * 1000, penalty: Number($("spc-penalty").value) * 1000, size: $("spc-size").value, sent: $("spc-sent").checked ? 1 : 0 });
+    ["need", "fast", "pool", "penalty", "size", "sent"].forEach(k => $("spc-" + k).addEventListener("change", () => {
       spApplyCfg(read()); renderSpeed(); paintStatus(); const el = $("spc-" + k); if (el) { el.focus({ preventScroll: true }); }
     }));
     $("spcdef").addEventListener("click", () => { spApplyCfg(SP_DEF); renderSpeed(); paintStatus(); });

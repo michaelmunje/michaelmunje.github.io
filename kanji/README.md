@@ -22,7 +22,8 @@ It is a plain static site: no server, no accounts, no build step.
   or English; the あ (`f`) and EN (`l`) buttons under its loop button turn them on. Five
   answers under 2 s mark a word Known and the next word joins the pool. Hard mode (`h`) shows the word
   at sentence size. ⚙ Settings changes the number of fast answers needed (5), what counts as fast
-  (2 s), the pool size (20) and the wrong-answer time / cap (5 s), saved as `kanji-speed-cfg`. Saved in
+  (2 s), the pool size (20), the wrong-answer time / cap (5 s), the card text size, and whether every
+  answer shows an example sentence (off: only slow or wrong ones), saved as `kanji-speed-cfg`. Saved in
   the browser (`kanji-speed-v1`).
   `#speed/rev` is the reverse game: the English is shown and you recall the Japanese word. It keeps its
   own pool and scores (`kanji-speed-rev-v1`) and doesn't change Known marks.
