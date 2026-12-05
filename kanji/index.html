@@ -2697,6 +2697,7 @@ function parseHash() {
   if (parts[0] === "speed") return parts[1] === "drill" ? { type: "speed", drill: true, rev: parts[2] === "rev" } : { type: "speed", rev: parts[1] === "rev" };
   if (parts[0] === "grammar") return { type: "grammar", lv: GLEVELS[parts[1]] ? parts[1] : "n4", key: parts[2] || null };
   if (parts[0] === "known") return { type: "known", rev: parts[1] === "rev" };
+  if (parts[0] === "pass") return { type: "known", src: parts[1] === "n5" ? "n5" : "n4" };
   if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
   if (parts[0] === "drill") return { type: "drill" };
   if (parts[0] === "progress") return { type: "progress" };
@@ -2724,7 +2725,7 @@ function parentHash(r) {
   if (r.type === "set") return "#";
   if (r.type === "drill") return drillFrom || "#";
   if (r.type === "speed") return "#";
-  if (r.type === "known") return "#progress";
+  if (r.type === "known") return r.src ? "#" : "#progress";
   if (r.type === "grammar") return r.key ? gramHash(r.lv) : "#";
   return "#";
 }
@@ -2811,6 +2812,7 @@ function paintPath() {
     const L = GLEVELS[r.lv];
     html += s + (r.key ? a(gramHash(r.lv), L.toLowerCase() + " grammar") + s + '<span class="cur">point</span>' : '<span class="cur">' + L.toLowerCase() + ' grammar</span>');
     title = L + " grammar · " + SITE;
+  } else if (r.type === "known" && r.src) { html += s + '<span class="cur">simple ' + r.src + ' pass</span>'; title = "Simple " + r.src.toUpperCase() + " pass · " + SITE;
   } else if (r.type === "known") { html += s + a("#progress", "progress") + s + (r.rev ? a("#known", "known words") + s + '<span class="cur">reverse</span>' : '<span class="cur">known words</span>'); title = (r.rev ? "Reverse known words · " : "Known words · ") + SITE;
   } else if (r.type === "review") {
     html += s + a("#words", "words") + s + a(wordsHash(r.f), esc(wordsTitle(r.f).toLowerCase()), "mid") + s + '<span class="cur">review</span>';
@@ -2837,6 +2839,7 @@ const LEGEND = {
   speed: [[["space"], "answer / next"], [["n"], "got it wrong"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
   grammar: [[["j", "k"], "move"], [["↵"], "open / english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "point"], [["esc"], "back"]],
   knownrev: [[["space"], "show / next"], [["k"], "back"], [["n"], "forgot"], [["w"], "say word"], [["esc"], "back"]],
+  pass: [[["space", "j"], "next"], [["k"], "back"], [["e"], "another sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["y"], "known"], [["n"], "drill me"], [["esc"], "back"]],
   known: [[["space", "j"], "next"], [["k"], "back"], [["e"], "another sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["n"], "forgot"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
@@ -2845,6 +2848,7 @@ const LEGEND = {
 };
 function legendKey() {
   if (R.type === "known" && R.rev) return "knownrev";
+  if (R.type === "known" && R.src) return "pass";
   if (R.type === "speed" && R.drill) return "speeddrill";
   if (R.type !== "drill") return R.type;
   if (!S || S.loading) return "drillstart";
@@ -2852,7 +2856,7 @@ function legendKey() {
 }
 function paintStatus() {
   const lk = legendKey();
-  const mode = R.type === "set" ? document.body.dataset.mode : R.type;
+  const mode = R.type === "set" ? document.body.dataset.mode : R.type === "known" && R.src ? "pass" : R.type;
   let where = "";
   if (R.type === "home") where = LEVELS.map(l => l.name + " " + l.count).join(" · ");
   else if (R.type === "level") where = R.lv.name + " · " + R.lv.chunks.length + " ranges";
@@ -2862,7 +2866,7 @@ function paintStatus() {
   else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
   else if (R.type === "words") where = wordsTitle(R.f) + " · " + plural(wordsOf(R.f).length, "word");
   else if (R.type === "grammar") where = GLEVELS[R.lv] + " grammar";
-  else if (R.type === "known") where = KW && KW.list.length ? (KW.i + 1) + " / " + KW.list.length + " known" : "no known words";
+  else if (R.type === "known") where = KW && KW.list.length ? (KW.i + 1) + " / " + KW.list.length + (KW.src ? " · " + KW.src.toUpperCase() + " pass" : " known") : "no known words";
   else if (R.type === "speed") where = (spDrill ? "drill me " : "pool ") + SP.pool.length + (spRun && spRun.n ? " · avg " + fmtS(spRun.sum / spRun.n) : "");
   else if (R.type === "review") { const rs = reviewFor(R.f); where = wordsTitle(R.f) + (rs ? " · " + rs.known + " / " + rs.total + " known" + (rs.cur ? " · " + rs.active.length + " in the set" : " · done") : ""); }
   else where = R.f ? wordsTitle(R.f) : R.key;
@@ -2888,7 +2892,7 @@ function renderHome() {
       '<div class="total"><b>' + (WORDLIST.length * 10).toLocaleString("en") + '</b><span>sentences</span></div>' +
       '<a class="total ok" href="#progress"><b>' + c.known + '</b><span>known</span></a>' +
       '<a class="total dr" href="#drill"><b>' + c.drill + '</b><span>drill me</span></a>' +
-    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a><a class="btn" href="#known">✓ Known words</a><a class="btn" href="#grammar/n5">N5 grammar</a><a class="btn" href="#grammar/n4">N4 grammar</a></div></section>' +
+    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a><a class="btn" href="#known">✓ Known words</a><a class="btn" href="#pass/n5">Simple N5 pass</a><a class="btn" href="#pass/n4">Simple N4 pass</a><a class="btn" href="#grammar/n5">N5 grammar</a><a class="btn" href="#grammar/n4">N4 grammar</a></div></section>' +
     '<div class="sechead"><span class="label">Levels</span><span class="legendmarks"><span><i class="dot known"></i>tile tint = share of words known</span><span class="ktip"><i class="dot drill"></i>dot = has Drill me words</span></span></div>' +
     '<div class="levels">' + LEVELS.map(lv => {
       const lc = countMarks(visW(lv.words));
@@ -4559,8 +4563,29 @@ document.addEventListener("visibilitychange", () => {
 /* ---------- known words: go through each Known word with an example sentence ---------- */
 const KWKEY = "kanji-known-at";   // id of the word last shown, to carry on from there
 let KW = null;                    // {list, i, sent}
-function kwList() { return wordsMarked("known"); }
-const kwKey = () => KWKEY + (KW && KW.rev ? "-rev" : "");
+// Simple pass (#pass/n4, #pass/n5): the same page over every word under that level's kanji, in kanji order.
+function kwList(src) {
+  if (!src) return wordsMarked("known");
+  const lv = LEVELS.find(l => l.slug === src);
+  return lv ? visW(lv.words) : [];
+}
+const kwKeyOf = (rev, src) => KWKEY + (src ? "-pass-" + src : rev ? "-rev" : "");
+const kwKey = () => kwKeyOf(KW && KW.rev, KW && KW.src);
+// A pass goes in a shuffled order, saved so you can carry on; Shuffle makes a new one.
+function kwPassOrder(src, list, fresh) {
+  const k = "kanji-pass-order-" + src;
+  if (!fresh) try {
+    const ids = JSON.parse(store.get(k) || "null");
+    if (Array.isArray(ids)) {
+      const have = new Set(list), out = ids.map(id => ID_AT.get(id)).filter(wi => have.has(wi));
+      const got = new Set(out);
+      if (out.length >= list.length * 0.5) return out.concat(shuffled(list.filter(wi => !got.has(wi))));
+    }
+  } catch (e) {}
+  const out = shuffled(list);
+  store.set(k, JSON.stringify(out.map(wi => WORDLIST[wi].id)));
+  return out;
+}
 function kwSent() {
   const c = KW;
   if (!c || !c.list.length) return;
@@ -4589,8 +4614,18 @@ function kwMove(d) {
   renderKnown();
 }
 // Forgot it? Move the word from Known to Drill me (press again to undo).
+// Simple pass: y / n set Known / Drill me (again clears).
+function kwSetMark(m) {
+  if (!KW || !KW.list.length) return;
+  const wi = KW.list[KW.i], now = markOf(wi) === m ? "" : m;
+  putMark(wi, now); saveP(); paintMarks();
+  ["known", "drill"].forEach(k => { const b = $("kw" + k); if (b) b.setAttribute("aria-pressed", String(now === k)); });
+  toast(WORDLIST[wi].plain + (now ? " marked " + (now === "known" ? "Known" : "Drill me") : " unmarked"));
+  paintStatus();
+}
 function kwToggleDrill() {
   if (!KW || !KW.list.length) return;
+  if (KW.src) { kwSetMark("drill"); return; }
   const wi = KW.list[KW.i];
   putMark(wi, markOf(wi) === "drill" ? "known" : "drill");
   saveP();
@@ -4600,21 +4635,21 @@ function kwToggleDrill() {
 }
 function kwShuffle() {
   if (!KW || !KW.list.length) return;
-  KW.list = shuffled(KW.list); KW.i = 0; KW.shuffled = true;
+  KW.list = KW.src ? kwPassOrder(KW.src, KW.list, true) : shuffled(KW.list); KW.i = 0; KW.shuffled = true;
   kwMove(0);
 }
 function renderKnown() {
   window.scrollTo(0, 0);
-  const rev = !!R.rev;
-  if (KW && KW.rev !== rev) KW = null;
+  const rev = !!R.rev, src = R.src || null;
+  if (KW && (KW.rev !== rev || KW.src !== src)) KW = null;
   if (!KW) {
-    const list = kwList(), at = store.get(KWKEY + (rev ? "-rev" : ""));
+    const list = src ? kwPassOrder(src, kwList(src)) : kwList(src), at = store.get(kwKeyOf(rev, src));
     const i = Math.max(0, list.findIndex(wi => WORDLIST[wi].id === at));
-    KW = { list, i, sent: null, rev, shown: false };
+    KW = { list, i, sent: null, rev, src, shown: false, shuffled: !!src };
     if (list.length && !rev) kwSent();
   }
   if (!KW.list.length) {
-    app.innerHTML = '<div class="wrap"><div class="dpage kwpage"><p class="empty">No words are marked Known yet. Mark words Known on their pages, or learn them in Timed recall or Reset &amp; review.</p></div></div>';
+    app.innerHTML = '<div class="wrap"><div class="dpage kwpage"><p class="empty">' + (src ? 'No words in this list.' : 'No words are marked Known yet. Mark words Known on their pages, or learn them in Timed recall or Reset &amp; review.') + '</p></div></div>';
     return;
   }
   if (rev) { renderKnownRev(); return; }
@@ -4626,17 +4661,22 @@ function renderKnown() {
       '<button type="button" class="loop furi-btn" id="spfuri" aria-pressed="' + spFuri + '" aria-label="Show furigana" title="Furigana (f)">あ</button>' +
       '<button type="button" class="loop en-btn" id="spen" aria-pressed="' + spEn + '" aria-label="Show the English and grammar note" title="English (l)">EN</button></span>' +
       '<div><span class="sjp" lang="ja">' + toRuby(sv.jp) + '</span><span class="sen">' + esc(sv.en) + '</span>' + (sv.gr ? '<span class="sgr"><b>grammar</b>' + esc(sv.gr) + '</span>' : '') + '</div></div>';
-  const drill = markOf(wi) === "drill";
+  const drill = markOf(wi) === "drill", mk = markOf(wi);
+  const acts = KW.src
+    ? '<button type="button" class="btn" id="kwknown" aria-pressed="' + (mk === "known") + '" title="Mark Known (press again to clear)">' + MK.known + ' Known<kbd>y</kbd></button>' +
+      '<button type="button" class="btn" id="kwdrill" aria-pressed="' + drill + '" title="Mark Drill me (press again to clear)">' + MK.drill + ' Drill me<kbd>n</kbd></button>' +
+      '<button type="button" class="btn" id="kwshuf">Shuffle</button>' +
+      '<a class="btn" href="#pass/' + (KW.src === "n4" ? "n5" : "n4") + '">Simple ' + (KW.src === "n4" ? "N5" : "N4") + ' pass</a>'
+    : '<button type="button" class="btn" id="kwdrill" aria-pressed="' + drill + '" title="Forgot it? Moves the word from Known to Drill me">✗ Forgot · drill me<kbd>n</kbd></button>' +
+      '<button type="button" class="btn" id="kwshuf">Shuffle</button><a class="btn" href="#known/rev">⇄ Reverse (English → Japanese)</a>';
   app.innerHTML = '<div class="wrap"><div class="dpage kwpage' + (spFuri ? ' furi' : '') + (spEn ? ' en' : '') + '">' +
     '<div class="dcard">' +
-      '<div class="dkind"><span class="label">Known words · ' + (KW.i + 1) + ' / ' + KW.list.length + (KW.shuffled ? ' · shuffled' : '') + '</span><a class="label" href="#w/' + wi + '" style="text-decoration:none">word page ↗</a></div>' +
+      '<div class="dkind"><span class="label">' + (KW.src ? 'Simple ' + KW.src.toUpperCase() + ' pass' : 'Known words') + ' · ' + (KW.i + 1) + ' / ' + KW.list.length + (KW.shuffled ? ' · shuffled' : '') + '</span><a class="label" href="#w/' + wi + '" style="text-decoration:none">word page ↗</a></div>' +
       '<div class="kwword">' + sayBtn(wi) + '<span class="big" lang="ja">' + toRuby(w.jp) + '</span></div>' +
       '<p class="kwgloss">' + esc(w.gloss) + '</p>' + sent +
     '</div>' +
     '<div class="spacts sp2"><button type="button" class="btn" id="kwprev">← Back<kbd>k</kbd></button><button type="button" class="btn primary" id="kwnext">Next<kbd>space</kbd></button></div>' +
-    '<div class="dacts"><button type="button" class="btn" id="kwmore">Another sentence<kbd>e</kbd></button>' +
-      '<button type="button" class="btn" id="kwdrill" aria-pressed="' + drill + '" title="Forgot it? Moves the word from Known to Drill me">✗ Forgot · drill me<kbd>n</kbd></button>' +
-      '<button type="button" class="btn" id="kwshuf">Shuffle</button><a class="btn" href="#known/rev">⇄ Reverse (English → Japanese)</a></div>' +
+    '<div class="dacts"><button type="button" class="btn" id="kwmore">Another sentence<kbd>e</kbd></button>' + acts + '</div>' +
     '<div class="dfoot"><span>あ furigana (f) · EN english (l) · stay as you set them</span><span class="spacer"></span>' +
       (sv && sv.jp ? speedBtn() : '') + '</div>' +
     '</div></div>';
@@ -4644,6 +4684,7 @@ function renderKnown() {
   $("kwprev").addEventListener("click", () => kwMove(-1));
   $("kwmore").addEventListener("click", () => { kwSent(); renderKnown(); });
   $("kwdrill").addEventListener("click", kwToggleDrill);
+  if ($("kwknown")) $("kwknown").addEventListener("click", () => kwSetMark("known"));
   $("kwshuf").addEventListener("click", kwShuffle);
   $("kwnext").focus({ preventScroll: true });
   if (sv && sv.jp) {
@@ -4683,7 +4724,7 @@ function renderKnownRev() {
   else { $("kwshow").addEventListener("click", kwReveal); $("kwshow").focus({ preventScroll: true }); }
   paintStatus();
 }
-window.addEventListener("hashchange", () => { if (!/^#known\b/.test(location.hash)) KW = null; });
+window.addEventListener("hashchange", () => { if (!/^#(known|pass)\b/.test(location.hash)) KW = null; });
 
 /* ---------- progress page ---------- */
 function renderProgress() {
@@ -4781,6 +4822,8 @@ const COMMANDS = [
   { kind: "CMD", label: "N4 grammar", sub: "every N4 grammar point: explanation + 20 examples", meta: "", href: "#grammar/n4", rank: 0 },
   { kind: "CMD", label: "N5 grammar", sub: "every N5 grammar point: explanation + an example", meta: "", href: "#grammar/n5", rank: 0 },
   { kind: "CMD", label: "Reverse known words", sub: "see the English, recall the Japanese", meta: "", href: "#known/rev", rank: 0 },
+  { kind: "CMD", label: "Simple N4 pass", sub: "every word under the N4 kanji, with a Japanese example sentence", meta: "", href: "#pass/n4", rank: 0 },
+  { kind: "CMD", label: "Simple N5 pass", sub: "every word under the N5 kanji, with a Japanese example sentence", meta: "", href: "#pass/n5", rank: 0 },
   { kind: "CMD", label: "Known words", sub: "go through each Known word with an example sentence", meta: "", href: "#known", rank: 0 },
   { kind: "CMD", label: "Timed recall", sub: "game: know it fast, score = average reaction time", meta: "", href: "#speed", rank: 0 },
   { kind: "CMD", label: "Reset & review all", sub: "clear marks, recall every word: right first try or 3 times = known", meta: "", href: "#review", rank: 0 },
@@ -5087,6 +5130,7 @@ document.addEventListener("keydown", e => {
     if (key === "f") { handled(); toggleSpFuri(); return; }
     if (key === "l") { handled(); toggleSpEn(); return; }
     if (key === "n") { handled(); kwToggleDrill(); return; }
+    if (key === "y" && KW.src) { handled(); kwSetMark("known"); return; }
     if (key === "p" && current) { handled(); playSentence(0); return; }
     if (key === "w") { handled(); playWord(KW.list[KW.i], app.querySelector(".kwword [data-say]")); return; }
     if (key === "x" && current) { handled(); nextSpeed(); return; }
