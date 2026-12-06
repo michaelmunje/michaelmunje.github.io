@@ -3505,7 +3505,7 @@ async function renderGrammar(r) {
     '<div class="vhead"><div style="flex:1;min-width:0"><p class="vword" style="font-size:34px">' + GLEVELS[lv] + ' grammar</p>' +
     '<p class="vgloss">' + plural(pts.length, "grammar point") + ' · ' + (lv === "n4" ? "an explanation and about 20 example sentences each" : "an explanation and one example each") + '</p>' +
     '<div class="gtabs"><a class="btn" href="' + gramHash(other) + '">' + GLEVELS[other] + ' grammar →</a>' +
-      (lv === "n4" ? '<a class="btn" href="pdf/n4-grammar.pdf" target="_blank" rel="noopener" title="All 20 sentences per point, 254 pages">⤓ PDF</a><a class="btn" href="pdf/n4-grammar-short.pdf" target="_blank" rel="noopener" title="5 sentences per point, 96 pages">⤓ PDF (short)</a>' : '<a class="btn" href="pdf/n5-grammar.pdf" target="_blank" rel="noopener" title="27 pages">⤓ PDF</a>') +
+      (lv === "n4" ? '<a class="btn" href="pdf/n4-grammar.pdf" target="_blank" rel="noopener" title="5 sentences per point, 96 pages">⤓ PDF</a>' : '<a class="btn" href="pdf/n5-grammar.pdf" target="_blank" rel="noopener" title="27 pages">⤓ PDF</a>') +
       '</div></div></div>' +
     '<ol class="glist">' + pts.map((p, j) => '<li><a class="nav" href="' + gramHash(lv, p.key) + '"><span class="gn">' + pad(j + 1, 3) + '</span><span class="gp" lang="ja">' + esc(p.pattern) + '</span><span class="gm">' + esc(p.meaning) + '</span></a></li>').join("") + '</ol>' +
     '</div></div>';

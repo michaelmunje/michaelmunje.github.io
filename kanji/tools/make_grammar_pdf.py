@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Make printable PDFs of the grammar points (g/n4.json, g/n5.json) with headless Chrome.
 
-  python3 tools/make_grammar_pdf.py            # writes pdf/n4-grammar.pdf, pdf/n4-grammar-short.pdf, pdf/n5-grammar.pdf
+  python3 tools/make_grammar_pdf.py            # writes pdf/n4-grammar.pdf and pdf/n5-grammar.pdf
 
-Each point: pattern, meaning, explanation, how to make it, then the example sentences with furigana and
-English (the per-sentence grammar notes are left out to keep it short). The short N4 version keeps the
-first five sentences of each point.
+A short printable version: each point's pattern, meaning, explanation and how to make it, then the first
+five example sentences (N4) with English. The per-sentence grammar notes are left out, and furigana show
+only on kanji outside the site's N5 / N4 kanji, as on the test.
 """
 import html, json, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -15,8 +15,12 @@ OUT = ROOT / "pdf"
 CHROME = next((c for c in ("google-chrome", "chromium", "chromium-browser") if subprocess.run(["which", c], capture_output=True).returncode == 0), None)
 RUBY = re.compile(r"([一-鿿々A-Z0-9○×]+)\[([^\]]+)\]")
 
+# The N5 / N4 kanji: the first character of each kanji row in index.html's GROUPS.
+SRC = (ROOT / "index.html").read_text(encoding="utf-8")
+JKANJI = set(re.findall(r'^"([一-鿿々])\|', SRC[SRC.index("const GROUPS = ["):SRC.index("const KANJI = [")], re.M))
+
 def esc(s): return html.escape(s, quote=False)
-def ruby(s): return RUBY.sub(r"<ruby>\1<rt>\2</rt></ruby>", esc(s))
+def ruby(s): return RUBY.sub(lambda m: f"<ruby>{m[1]}<rt>{m[2]}</rt></ruby>" if any(c not in JKANJI for c in m[1]) else m[1], esc(s))
 
 CSS = """
 @page { size: A4; margin: 14mm 14mm 16mm; @bottom-center { content: counter(page); font: 9pt sans-serif; color: #888; } }
@@ -73,6 +77,6 @@ def build(lv, keep, name, title, sub):
 
 if __name__ == "__main__":
     if not CHROME: sys.exit("needs Chrome or Chromium")
-    build("n4", 0, "n4-grammar.pdf", "N4 grammar", "126 grammar points, 20 example sentences each")
-    build("n4", 5, "n4-grammar-short.pdf", "N4 grammar (short)", "126 grammar points, 5 example sentences each")
-    build("n5", 0, "n5-grammar.pdf", "N5 grammar", "68 grammar points, one example each")
+    print(len(JKANJI), "N5 / N4 kanji")
+    build("n4", 5, "n4-grammar.pdf", "N4 grammar", "126 grammar points, 5 example sentences each. Furigana only on kanji above N4.")
+    build("n5", 0, "n5-grammar.pdf", "N5 grammar", "68 grammar points, one example each. Furigana only on kanji above N4.")
