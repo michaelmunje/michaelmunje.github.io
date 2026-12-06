@@ -623,7 +623,7 @@
   .glist .gn { font: 400 12px/1 var(--font-mono); color: var(--muted); }
   .glist .gp { font: 500 17px/1.4 var(--font-jp); }
   .glist .gm { color: var(--ink2); font-size: 14px; }
-  .gtabs { display: flex; gap: 8px; margin-top: 10px; }
+  .gtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   @media (max-width: 640px) { .glist a { grid-template-columns: 34px minmax(0, 1fr); } .glist .gm { grid-column: 2; } }
   .vtools { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 6px; }
   .status { margin: 12px 0 0; color: var(--muted); font-size: 13px; min-height: 1.3em; }
@@ -3504,7 +3504,9 @@ async function renderGrammar(r) {
   app.innerHTML = '<div class="wrap"><div class="gmain">' +
     '<div class="vhead"><div style="flex:1;min-width:0"><p class="vword" style="font-size:34px">' + GLEVELS[lv] + ' grammar</p>' +
     '<p class="vgloss">' + plural(pts.length, "grammar point") + ' · ' + (lv === "n4" ? "an explanation and about 20 example sentences each" : "an explanation and one example each") + '</p>' +
-    '<div class="gtabs"><a class="btn" href="' + gramHash(other) + '">' + GLEVELS[other] + ' grammar →</a></div></div></div>' +
+    '<div class="gtabs"><a class="btn" href="' + gramHash(other) + '">' + GLEVELS[other] + ' grammar →</a>' +
+      (lv === "n4" ? '<a class="btn" href="pdf/n4-grammar.pdf" target="_blank" rel="noopener" title="All 20 sentences per point, 254 pages">⤓ PDF</a><a class="btn" href="pdf/n4-grammar-short.pdf" target="_blank" rel="noopener" title="5 sentences per point, 96 pages">⤓ PDF (short)</a>' : '<a class="btn" href="pdf/n5-grammar.pdf" target="_blank" rel="noopener" title="27 pages">⤓ PDF</a>') +
+      '</div></div></div>' +
     '<ol class="glist">' + pts.map((p, j) => '<li><a class="nav" href="' + gramHash(lv, p.key) + '"><span class="gn">' + pad(j + 1, 3) + '</span><span class="gp" lang="ja">' + esc(p.pattern) + '</span><span class="gm">' + esc(p.meaning) + '</span></a></li>').join("") + '</ol>' +
     '</div></div>';
   window.scrollTo(0, 0);

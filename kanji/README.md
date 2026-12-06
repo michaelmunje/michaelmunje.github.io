@@ -45,6 +45,9 @@ It is a plain static site: no server, no accounts, no build step.
   English, a grammar note and audio: 20 per N4 point, one per N5 point. The data is `g/n4.json` and
   `g/n5.json`; the audio is `audio/g/<level>/<key>-NN.mp3`, with `audio/g/manifest.json` listing the
   points that have all their clips (`tools/make_grammar_audio.py` records them).
+  The grammar pages link printable PDFs (`pdf/n4-grammar.pdf` 254 pages, `pdf/n4-grammar-short.pdf` with five
+  sentences per point, 96 pages, `pdf/n5-grammar.pdf` 27 pages): explanation, how to make it, and the
+  sentences with furigana and English. `tools/make_grammar_pdf.py` rebuilds them with headless Chrome.
 - **N4 other vocab:** `#pass/other` is the same pass over the 366 N4 words that aren't written with
   N5 / N4 kanji (kana words, loanwords, words with harder kanji), shuffled.
 - **N4 JLPT practice:** `#jlpt` has 301 original questions in the style of the test: vocabulary
@@ -69,7 +72,9 @@ It is a plain static site: no server, no accounts, no build step.
 | `tools/make_audio.py` | Records the sentence clips with Kokoro |
 | `g/n4.json`, `g/n5.json` | The grammar points: explanation, form and example sentences |
 | `jlpt/n4.json` | The N4 JLPT practice questions |
+| `pdf/` | Printable grammar PDFs |
 | `tools/make_grammar_audio.py` | Records the grammar example sentences |
+| `tools/make_grammar_pdf.py` | Builds the grammar PDFs |
 | `tools/make_word_audio.py` | Records each word on its own ("word, です.") |
 | `tools/words.json` | The word order the file names are based on |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
