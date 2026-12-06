@@ -521,6 +521,50 @@
 
   .pager { display: flex; justify-content: space-between; gap: 10px; margin: 26px 0 8px; }
 
+  /* ---------- N4 JLPT practice ---------- */
+  .jpage .lede { color: var(--ink2); }
+  .jlist .gp { font: 500 15px/1.4 var(--font-ui); }
+  .jins { margin: 14px 0 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); font: 400 14px/1.7 var(--font-jp); color: var(--ink2); }
+  .jpage ruby rt { font-size: 0.5em; }
+  .jpass { margin: 0 0 14px; padding: 16px 18px; border: 1px solid var(--line2); border-radius: 12px; background: var(--bg2); font: 400 17px/2.1 var(--font-jp); }
+  .jpass p, .jq p { margin: 0; }
+  .jintro { color: var(--ink2); font-size: 15px; margin-bottom: 8px; }
+  .jtitle { text-align: center; font-weight: 600; margin: 4px 0 8px !important; }
+  .jtab { overflow-x: auto; margin: 6px 0; }
+  .jtab table { border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+  .jtab th, .jtab td { border: 1px solid var(--line2); padding: 4px 10px; text-align: left; white-space: nowrap; }
+  .jtab th { background: var(--bg3); }
+  .jpasstr { margin: -6px 0 14px; padding: 10px 14px; border-left: 3px solid var(--line2); color: var(--ink2); font-size: 14px; }
+  .jpasstr p { margin: 4px 0 0; }
+  .jqbox { margin: 0 0 18px; }
+  .jq { font: 400 19px/2.1 var(--font-jp); margin: 0 0 10px; }
+  .jq.jword { font-size: 24px; font-weight: 500; }
+  .jnum { display: inline-block; min-width: 26px; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line2); border-radius: 4px; font: 500 13px/22px var(--font-mono); text-align: center; vertical-align: middle; }
+  .jbl { display: inline-block; min-width: 30px; padding: 0 6px; border: 1.5px solid var(--ink2); font: 600 14px/22px var(--font-mono); text-align: center; vertical-align: middle; margin: 0 3px; }
+  .jsl { display: inline-block; width: 3.2em; border-bottom: 1.5px solid var(--ink); margin: 0 4px; height: 1.2em; vertical-align: baseline; }
+  .jsl.star { width: 2.2em; text-align: center; border-bottom-color: var(--accent); color: var(--accent); }
+  .jpage u { text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+  .jopts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .jopts.long { grid-template-columns: 1fr; }
+  .jopt { display: flex; align-items: baseline; gap: 10px; text-align: left; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 10px; background: var(--bg2); color: var(--ink); font: 400 17px/1.9 var(--font-jp); cursor: pointer; }
+  .jopt:hover:not(:disabled) { border-color: var(--accent); }
+  .jopt:disabled { cursor: default; }
+  .jon { flex: none; font: 600 13px/1 var(--font-mono); color: var(--muted); }
+  .jopt.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--bg2)); }
+  .jopt.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--bg2)); }
+  .jopt.dim { opacity: 0.6; }
+  .jexp { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 15px; line-height: 1.6; }
+  .jexp p { margin: 0 0 8px; }
+  .jverdict { font-weight: 600; }
+  .jverdict.g1 { color: var(--ok); } .jverdict.m1 { color: var(--bad); }
+  .jfull { font: 400 17px/2 var(--font-jp); }
+  .jtr { color: var(--ink2); font-style: italic; }
+  .jno { margin: 0 0 8px; padding-left: 18px; }
+  .jno li { margin: 3px 0; }
+  .jno li.you { color: var(--bad); }
+  .jtip { color: var(--ink2); font-size: 14px; }
+  .jtip b { font: 600 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; }
+  @media (max-width: 640px) { .jopts { grid-template-columns: 1fr; } .jq { font-size: 17px; } .jpass { padding: 12px; font-size: 16px; } }
   /* ---------- word page (layout) ---------- */
   .wlayout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; }
   .wside { position: sticky; top: 52px; max-height: calc(100vh - 52px); overflow-y: auto; padding: 24px 0 40px; scrollbar-width: thin; }
@@ -2695,9 +2739,10 @@ function parseHash() {
   if (parts[0] === "r" && parts[1] === "words") return { type: "recall", key: "words", f: parseWords(parts.slice(2)) };
   if (parts[0] === "words") return { type: "words", f: parseWords(parts.slice(1)) };
   if (parts[0] === "speed") return parts[1] === "drill" ? { type: "speed", drill: true, rev: parts[2] === "rev" } : { type: "speed", rev: parts[1] === "rev" };
+  if (parts[0] === "jlpt") return { type: "jlpt", mode: JSEC[parts[1]] || parts[1] === "mix" || parts[1] === "missed" ? parts[1] : null };
   if (parts[0] === "grammar") return { type: "grammar", lv: GLEVELS[parts[1]] ? parts[1] : "n4", key: parts[2] || null };
   if (parts[0] === "known") return { type: "known", rev: parts[1] === "rev" };
-  if (parts[0] === "pass") return { type: "known", src: parts[1] === "n5" ? "n5" : "n4" };
+  if (parts[0] === "pass") return { type: "known", src: ["n5", "other"].includes(parts[1]) ? parts[1] : "n4" };
   if (parts[0] === "review") return { type: "review", f: parseWords(parts.slice(1)) };
   if (parts[0] === "drill") return { type: "drill" };
   if (parts[0] === "progress") return { type: "progress" };
@@ -2727,6 +2772,7 @@ function parentHash(r) {
   if (r.type === "speed") return "#";
   if (r.type === "known") return r.src ? "#" : "#progress";
   if (r.type === "grammar") return r.key ? gramHash(r.lv) : "#";
+  if (r.type === "jlpt") return r.mode ? "#jlpt" : "#";
   return "#";
 }
 const pageOf = h => h.replace(/^#/, "").split("/").slice(0, 2).join("/");
@@ -2765,6 +2811,7 @@ function render() {
   else if (R.type === "speed") renderSpeed();
   else if (R.type === "known") renderKnown();
   else if (R.type === "grammar") renderGrammar(R);
+  else if (R.type === "jlpt") renderJlpt(R);
   else renderRecall(R);
   $("progbtn").setAttribute("aria-current", R.type === "progress" ? "page" : "false");
   paintMarks();
@@ -2808,11 +2855,15 @@ function paintPath() {
     if (r.drill) html += s + (r.rev ? a(base, "drill me") : '<span class="cur">drill me</span>');
     if (r.rev) html += s + '<span class="cur">reverse</span>';
     title = (r.rev ? "Reverse timed recall" : "Timed recall") + (r.drill ? " · Drill me" : "") + " · " + SITE;
+  } else if (r.type === "jlpt") {
+    const nm = r.mode === "mix" ? "mixed" : r.mode === "missed" ? "missed" : r.mode ? JSEC[r.mode].n : "";
+    html += s + (r.mode ? a("#jlpt", "n4 jlpt practice") + s + '<span class="cur jp">' + nm + '</span>' : '<span class="cur">n4 jlpt practice</span>');
+    title = "N4 JLPT practice · " + SITE;
   } else if (r.type === "grammar") {
     const L = GLEVELS[r.lv];
     html += s + (r.key ? a(gramHash(r.lv), L.toLowerCase() + " grammar") + s + '<span class="cur">point</span>' : '<span class="cur">' + L.toLowerCase() + ' grammar</span>');
     title = L + " grammar · " + SITE;
-  } else if (r.type === "known" && r.src) { html += s + '<span class="cur">simple ' + r.src + ' pass</span>'; title = "Simple " + r.src.toUpperCase() + " pass · " + SITE;
+  } else if (r.type === "known" && r.src) { html += s + '<span class="cur">' + passName(r.src).toLowerCase() + '</span>'; title = passName(r.src) + " · " + SITE;
   } else if (r.type === "known") { html += s + a("#progress", "progress") + s + (r.rev ? a("#known", "known words") + s + '<span class="cur">reverse</span>' : '<span class="cur">known words</span>'); title = (r.rev ? "Reverse known words · " : "Known words · ") + SITE;
   } else if (r.type === "review") {
     html += s + a("#words", "words") + s + a(wordsHash(r.f), esc(wordsTitle(r.f).toLowerCase()), "mid") + s + '<span class="cur">review</span>';
@@ -2837,6 +2888,7 @@ const LEGEND = {
   review: [[["space"], "reveal"], [["y"], "got it"], [["n"], "missed"], [["w"], "word"], [["s"], "word audio"], [["esc"], "back"]],
   speeddrill: [[["space"], "answer / next"], [["n"], "got it wrong"], [["y"], "mark known"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
   speed: [[["space"], "answer / next"], [["n"], "got it wrong"], [["e"], "sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["h"], "hard mode"], [["s"], "word audio"], [["esc"], "back"]],
+  jlpt: [[["1-4"], "answer"], [["space"], "next"], [["k"], "back"], [["f"], "all furigana"], [["l"], "passage english"], [["esc"], "sections"]],
   grammar: [[["j", "k"], "move"], [["↵"], "open / english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "point"], [["esc"], "back"]],
   knownrev: [[["space"], "show / next"], [["k"], "back"], [["n"], "forgot"], [["w"], "say word"], [["esc"], "back"]],
   pass: [[["space", "j"], "next"], [["k"], "back"], [["e"], "another sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["y"], "known"], [["n"], "drill me"], [["esc"], "back"]],
@@ -2866,7 +2918,8 @@ function paintStatus() {
   else if (R.type === "progress") where = wordsMarked("known").length + " known · " + wordsMarked("drill").length + " drill me";
   else if (R.type === "words") where = wordsTitle(R.f) + " · " + plural(wordsOf(R.f).length, "word");
   else if (R.type === "grammar") where = GLEVELS[R.lv] + " grammar";
-  else if (R.type === "known") where = KW && KW.list.length ? (KW.i + 1) + " / " + KW.list.length + (KW.src ? " · " + KW.src.toUpperCase() + " pass" : " known") : "no known words";
+  else if (R.type === "jlpt") where = JP && JP.list.length ? (JP.done ? "done · " : (JP.i + 1) + " / " + JP.list.length + " · ") + JP.right + " right" : "N4 JLPT practice";
+  else if (R.type === "known") where = KW && KW.list.length ? (KW.i + 1) + " / " + KW.list.length + (KW.src ? " · " + passName(KW.src) : " known") : "no known words";
   else if (R.type === "speed") where = (spDrill ? "drill me " : "pool ") + SP.pool.length + (spRun && spRun.n ? " · avg " + fmtS(spRun.sum / spRun.n) : "");
   else if (R.type === "review") { const rs = reviewFor(R.f); where = wordsTitle(R.f) + (rs ? " · " + rs.known + " / " + rs.total + " known" + (rs.cur ? " · " + rs.active.length + " in the set" : " · done") : ""); }
   else where = R.f ? wordsTitle(R.f) : R.key;
@@ -2892,7 +2945,7 @@ function renderHome() {
       '<div class="total"><b>' + (WORDLIST.length * 10).toLocaleString("en") + '</b><span>sentences</span></div>' +
       '<a class="total ok" href="#progress"><b>' + c.known + '</b><span>known</span></a>' +
       '<a class="total dr" href="#drill"><b>' + c.drill + '</b><span>drill me</span></a>' +
-    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a><a class="btn" href="#known">✓ Known words</a><a class="btn" href="#pass/n5">Simple N5 pass</a><a class="btn" href="#pass/n4">Simple N4 pass</a><a class="btn" href="#grammar/n5">N5 grammar</a><a class="btn" href="#grammar/n4">N4 grammar</a></div></section>' +
+    '</div><div class="herobtns"><a class="btn" href="#review" title="Clear the marks, then recall every word ' + REVIEW_SET + ' at a time until each is right ' + REVIEW_NEED + ' times">' + (reviewFor({}) && reviewFor({}).cur ? reviewLabel({}) : '↻ Reset &amp; review all') + '</a><a class="btn primary" href="#speed">⏱ Timed recall</a><a class="btn" href="#known">✓ Known words</a><a class="btn" href="#pass/n5">Simple N5 pass</a><a class="btn" href="#pass/n4">Simple N4 pass</a><a class="btn" href="#pass/other">N4 other vocab</a><a class="btn" href="#grammar/n5">N5 grammar</a><a class="btn" href="#grammar/n4">N4 grammar</a><a class="btn primary" href="#jlpt">N4 JLPT practice</a></div></section>' +
     '<div class="sechead"><span class="label">Levels</span><span class="legendmarks"><span><i class="dot known"></i>tile tint = share of words known</span><span class="ktip"><i class="dot drill"></i>dot = has Drill me words</span></span></div>' +
     '<div class="levels">' + LEVELS.map(lv => {
       const lc = countMarks(visW(lv.words));
@@ -3501,6 +3554,220 @@ function stepGram(d) {
     if (n) go(gramHash(R.lv, n.key), true);
   });
 }
+
+/* ---------- N4 JLPT practice: test-style questions with explanations ---------- */
+// Data: jlpt/n4.json {items: [...]} (single questions, or passages with qs). Results per question id
+// (passage questions: "<id>.<n>") in kanji-jlpt-v1: {id: {n, c, last}}.
+const JSECS = [
+  { k: "v3", part: "もじ・ごい", n: "もんだい3", en: "Vocabulary · choose the word", ins: "（　　　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。" },
+  { k: "v4", part: "もじ・ごい", n: "もんだい4", en: "Vocabulary · same meaning", ins: "＿＿＿の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。" },
+  { k: "v5", part: "もじ・ごい", n: "もんだい5", en: "Vocabulary · usage", ins: "つぎの　ことばの　つかいかたで　いちばん　いい　ものを　１・２・３・４から　ひとつ　えらんで　ください。" },
+  { k: "g1", part: "文法", n: "もんだい1", en: "Grammar · choose the form", ins: "（　　　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。" },
+  { k: "g2", part: "文法", n: "もんだい2", en: "Grammar · sentence composition (★)", ins: "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。" },
+  { k: "g3", part: "文法", n: "もんだい3", en: "Grammar · text grammar", ins: "［１］から［４］に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。" },
+  { k: "r4", part: "読解", n: "もんだい4", en: "Reading · short passages", ins: "つぎの文章を読んで、質問に答えてください。答えは、１・２・３・４から、いちばんいいものを一つえらんでください。" },
+  { k: "r5", part: "読解", n: "もんだい5", en: "Reading · mid-size passages", ins: "つぎの文章を読んで、質問に答えてください。答えは、１・２・３・４から、いちばんいいものを一つえらんでください。" },
+  { k: "r6", part: "読解", n: "もんだい6", en: "Reading · information retrieval", ins: "お知らせを見て、下の質問に答えてください。答えは、１・２・３・４から、いちばんいいものを一つえらんでください。" }
+];
+const JSEC = Object.fromEntries(JSECS.map(s => [s.k, s]));
+const JKEY = "kanji-jlpt-v1", JMIX = 20;
+let jlptData = null;
+function loadJlpt() {
+  if (!jlptData) jlptData = fetch("jlpt/n4.json").then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => { if (!d) jlptData = null; return d; });
+  return jlptData;
+}
+let JST = {};
+try { JST = JSON.parse(store.get(JKEY) || "{}") || {}; } catch (e) { JST = {}; }
+const saveJst = () => store.set(JKEY, JSON.stringify(JST));
+let jFuri = store.get("kanji-jlpt-furi") === "all";   // all furigana, or the test's (only kanji above N4)
+let jEn = false;                                       // passage translation shown
+let JKANJI = null;
+const jQs = it => it.qs ? it.qs.map((q, n) => ({ q, qid: it.id + "." + (n + 1) })) : [{ q: it, qid: it.id }];
+// Japanese with the test's furigana: readings only on kanji above N4, unless jFuri.
+function jRuby(s) {
+  if (!JKANJI) JKANJI = new Set(LEVELS.filter(l => l.name === "N5" || l.name === "N4").flatMap(l => l.kis.map(ki => KANJI[ki].k)));
+  return esc(s).replace(/([一-鿿々〆]+)\[([^\]]+)\]/g, (m, k, r) => (jFuri || Array.from(k).some(c => !JKANJI.has(c))) ? "<ruby>" + k + "<rt>" + r + "</rt></ruby>" : k);
+}
+function jInline(s) {
+  return jRuby(s).replace(/__(.+?)__/g, "<u>$1</u>").replace(/\{(\d)\}/g, '<span class="jbl">$1</span>')
+    .replace(/＿＿＿/g, '<span class="jsl"></span>').replace(/★/g, '<span class="jsl star">★</span>');
+}
+function jText(s) {
+  const lines = String(s || "").split("\n"), out = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (/^\s*\|/.test(lines[i])) {
+      const rows = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++].trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+      i--;
+      out.push('<div class="jtab"><table>' + rows.map((r, j) => '<tr>' + r.map(c => (j ? '<td>' : '<th>') + jInline(c) + (j ? '</td>' : '</th>')).join("") + '</tr>').join("") + '</table></div>');
+    } else out.push('<p>' + (lines[i].trim() ? jInline(lines[i]) : '&nbsp;') + '</p>');
+  }
+  return out.join("");
+}
+let JP = null;   // session: {mode, title, list: [item], i, picked: {qid: n}, right, done}
+function jlptStat(items) {
+  let seen = 0, right = 0, total = 0;
+  items.forEach(it => jQs(it).forEach(({ qid }) => { total++; const s = JST[qid]; if (s) { seen++; if (s.last) right++; } }));
+  return { seen, right, total };
+}
+const jMissed = items => items.filter(it => jQs(it).some(({ qid }) => JST[qid] && !JST[qid].last));
+// Questions never answered come first, each group shuffled.
+const jOrder = items => shuffled(items.filter(it => !jQs(it).some(({ qid }) => JST[qid]))).concat(shuffled(items.filter(it => jQs(it).some(({ qid }) => JST[qid]))));
+function jStart(mode, items) {
+  const title = mode === "mix" ? "Mixed practice" : mode === "missed" ? "Missed questions" : JSEC[mode].n + " · " + JSEC[mode].en;
+  JP = { mode, title, list: items, i: 0, picked: {}, right: 0, done: false };
+}
+async function renderJlpt(r) {
+  const token = viewToken;
+  window.scrollTo(0, 0);
+  app.innerHTML = '<div class="wrap"><div class="dpage jpage"><p class="status">Loading…</p></div></div>';
+  const d = await loadJlpt();
+  if (token !== viewToken) return;
+  if (!d) {
+    app.innerHTML = '<div class="wrap"><div class="dpage jpage"><p class="status">The questions didn\'t load. <button type="button" class="btn" id="jretry">Try again</button></p></div></div>';
+    $("jretry").addEventListener("click", () => render());
+    return;
+  }
+  const items = d.items;
+  if (!r.mode) { JP = null; renderJlptHome(items); paintStatus(); return; }
+  if (!JP || JP.mode !== r.mode) {
+    let list;
+    if (r.mode === "mix") {
+      const single = items.filter(it => !it.qs), pass = items.filter(it => it.qs);
+      list = shuffled(jOrder(single).slice(0, Math.max(JMIX * 3, 60))).slice(0, JMIX - 2).concat(jOrder(pass).slice(0, 2));
+    } else if (r.mode === "missed") list = shuffled(jMissed(items));
+    else list = jOrder(items.filter(it => it.sec === r.mode));
+    jStart(r.mode, list);
+  }
+  renderJlptItem();
+}
+function renderJlptHome(items) {
+  const row = s => {
+    const its = items.filter(it => it.sec === s.k), st = jlptStat(its);
+    return '<li><a class="nav" href="#jlpt/' + s.k + '"><span class="gn">' + s.n + '</span><span class="gp" lang="ja">' + s.en.split(" · ")[1] + '</span>' +
+      '<span class="gm">' + plural(st.total, "question") + (st.seen ? ' · ' + st.seen + ' done · ' + Math.round(st.right / st.seen * 100) + '% right' : '') + '</span></a></li>';
+  };
+  const groups = [["げんごちしき（もじ・ごい）", "Vocabulary", ["v3", "v4", "v5"]], ["言語知識（文法）", "Grammar", ["g1", "g2", "g3"]], ["読解", "Reading", ["r4", "r5", "r6"]]];
+  const all = jlptStat(items), missed = jMissed(items).length;
+  app.innerHTML = '<div class="wrap"><div class="dpage jpage">' +
+    '<span class="label">JLPT N4</span><h1 style="margin:4px 0 6px">N4 JLPT practice</h1>' +
+    '<p class="lede">Original questions in the style of the test, with the reason for every answer. They lean on everyday N4 / N5 words written in kana (adverbs, conjunctions, set phrases, katakana words). ' +
+    'Furigana are shown as on the test (only on kanji above N4); <kbd>f</kbd> shows them all.</p>' +
+    '<div class="herobtns" style="margin:12px 0 6px"><a class="btn primary" href="#jlpt/mix">Mixed practice (' + JMIX + ')</a>' +
+      (missed ? '<a class="btn" href="#jlpt/missed">Missed questions (' + missed + ')</a>' : '') +
+      '<span class="note" style="align-self:center">' + all.seen + ' / ' + all.total + ' answered' + (all.seen ? ' · ' + Math.round(all.right / all.seen * 100) + '% right' : '') + '</span></div>' +
+    groups.map(([ja, en, ks]) => '<div class="sechead" style="margin-top:18px"><span class="label">' + en + ' · <span lang="ja">' + ja + '</span></span></div>' +
+      '<ol class="glist jlist">' + ks.map(k => row(JSEC[k])).join("") + '</ol>').join("") +
+    '</div></div>';
+}
+function jAnswerHtml(q, qid, picked, it) {
+  const a = q.ans, ok = picked === a;
+  const opts = q.opts.map((o, j) => '<span lang="ja">' + jInline(o) + '</span>');
+  return '<div class="jexp">' +
+    '<p class="jverdict ' + (ok ? 'g1' : 'm1') + '">' + (ok ? '✓ Right: ' : '✗ The answer is ') + a + '. ' + '<span lang="ja">' + jInline(q.opts[a - 1]) + '</span></p>' +
+    (it && it.sec === "g2" && it.full ? '<p class="jfull" lang="ja">' + jInline(it.full) + '</p>' : '') +
+    (q.tr ? '<p class="jtr">' + esc(q.tr) + '</p>' : '') +
+    '<p>' + esc(q.why) + '</p>' +
+    (q.no && q.no.some((x, j) => j !== a - 1 && x) ? '<ul class="jno">' + q.no.map((x, j) => j === a - 1 || !x ? '' : '<li' + (j + 1 === picked ? ' class="you"' : '') + '><b>' + (j + 1) + '.</b> ' + opts[j] + ' — ' + esc(x) + '</li>').join("") + '</ul>' : '') +
+    (q.tip ? '<p class="jtip"><b>Tip</b> ' + esc(q.tip) + '</p>' : '') + '</div>';
+}
+function renderJlptItem() {
+  if (!JP) return;
+  window.scrollTo(0, 0);
+  if (!JP.list.length) {
+    app.innerHTML = '<div class="wrap"><div class="dpage jpage"><p class="empty">' + (JP.mode === "missed" ? 'No missed questions. Nice.' : 'No questions here yet.') + ' <a href="#jlpt">Back to the sections</a></p></div></div>';
+    paintStatus(); return;
+  }
+  if (JP.done) {
+    const total = Object.keys(JP.picked).length;
+    app.innerHTML = '<div class="wrap"><div class="dpage dsum jpage"><span class="label">N4 JLPT practice · ' + esc(JP.title) + '</span><h1>Done</h1>' +
+      '<div class="bigscore"><b>' + JP.right + ' / ' + total + '</b><span>' + (total ? Math.round(JP.right / total * 100) : 0) + '% right</span></div>' +
+      '<div class="sumacts"><button type="button" class="btn primary" id="jagain">Again (new order)<kbd>r</kbd></button><a class="btn" href="#jlpt/missed">Missed questions</a><a class="btn" href="#jlpt">All sections</a></div></div></div>';
+    $("jagain").addEventListener("click", () => { const m = JP.mode; JP = null; renderJlpt({ mode: m }); });
+    paintStatus(); return;
+  }
+  const it = JP.list[JP.i], sec = JSEC[it.sec], qs = jQs(it);
+  const qHtml = ({ q, qid }, n) => {
+    const picked = JP.picked[qid];
+    const long = q.opts.some(o => plainOf(o).length > 14);
+    const head = it.sec === "g3" ? '<p class="jq"><span class="jbl">' + (n + 1) + '</span></p>'
+      : it.sec === "v5" ? '<p class="jq jword" lang="ja">' + jInline(q.q) + '</p>'
+      : '<div class="jq" lang="ja">' + (qs.length > 1 ? '<span class="jnum">' + (n + 1) + '</span>' : '') + jText(q.q) + '</div>';
+    return '<div class="jqbox" data-qid="' + qid + '">' + head +
+      '<div class="jopts' + (long ? ' long' : '') + '">' + q.opts.map((o, j) => {
+        const cls = picked ? (j + 1 === q.ans ? ' ok' : j + 1 === picked ? ' bad' : ' dim') : '';
+        return '<button type="button" class="jopt' + cls + '" data-qid="' + qid + '" data-o="' + (j + 1) + '"' + (picked ? ' disabled' : '') + '><span class="jon">' + (j + 1) + '</span><span lang="ja">' + jInline(o) + '</span></button>';
+      }).join("") + '</div>' +
+      (picked ? jAnswerHtml(q, qid, picked, it) : '') + '</div>';
+  };
+  const all = qs.every(x => JP.picked[x.qid]);
+  const passage = it.qs ? '<div class="jpass" lang="ja">' + (it.intro ? '<div class="jintro">' + jText(it.intro) + '</div>' : '') +
+      (it.title ? '<p class="jtitle">' + jInline(it.title) + '</p>' : '') + jText(it.passage) + '</div>' +
+      (it.tr ? '<div class="jpasstr"' + (jEn ? '' : ' hidden') + '><span class="label">Translation</span><p>' + esc(it.tr).replace(/\n/g, "<br>") + '</p></div>' : '') : '';
+  app.innerHTML = '<div class="wrap"><div class="dpage jpage' + (jFuri ? ' jall' : '') + '">' +
+    '<div class="dtop"><span class="label">' + esc(sec.part) + ' · ' + sec.n + '</span><span>' + esc(sec.en.split(" · ")[1]) + '</span>' +
+      '<span class="score"><span>' + (JP.i + 1) + ' / ' + JP.list.length + '</span><span class="g1"><b>' + JP.right + '</b> right</span><span class="m1"><b>' + (Object.keys(JP.picked).length - JP.right) + '</b> missed</span></span></div>' +
+    '<p class="jins" lang="ja">' + esc(sec.ins) + '</p>' +
+    passage + qs.map(qHtml).join("") +
+    '<div class="spacts sp2"><button type="button" class="btn" id="jprev"' + (JP.i ? '' : ' disabled') + '>← Back<kbd>k</kbd></button>' +
+      '<button type="button" class="btn primary" id="jnext"' + (all ? '' : ' disabled') + '>' + (JP.i + 1 < JP.list.length ? 'Next' : 'Finish') + '<kbd>space</kbd></button></div>' +
+    '<div class="dfoot"><span>Choose with <kbd>1</kbd>–<kbd>4</kbd></span><span class="spacer"></span>' +
+      '<button type="button" class="btn" id="jfuri" aria-pressed="' + jFuri + '" title="Furigana on every kanji, or only above N4 as on the test">All furigana<kbd>f</kbd></button>' +
+      (it.tr && it.qs ? '<button type="button" class="btn" id="jen" aria-pressed="' + jEn + '">Passage English<kbd>l</kbd></button>' : '') +
+      '<a class="btn" href="#jlpt">Sections</a></div>' +
+    '</div></div>';
+  app.querySelectorAll(".jopt").forEach(b => b.addEventListener("click", () => jPick(b.dataset.qid, Number(b.dataset.o))));
+  $("jprev").addEventListener("click", () => jMove(-1));
+  $("jnext").addEventListener("click", () => jMove(1));
+  $("jfuri").addEventListener("click", jToggleFuri);
+  if ($("jen")) $("jen").addEventListener("click", jToggleEn);
+  paintStatus();
+}
+function jPick(qid, o) {
+  if (!JP || JP.done || JP.picked[qid]) return;
+  const it = JP.list[JP.i], x = jQs(it).find(y => y.qid === qid);
+  if (!x) return;
+  JP.picked[qid] = o;
+  const ok = o === x.q.ans;
+  if (ok) JP.right++;
+  const s = JST[qid] || { n: 0, c: 0, last: 0 };
+  s.n++; if (ok) s.c++; s.last = ok ? 1 : 0;
+  JST[qid] = s; saveJst();
+  const y = window.scrollY;
+  renderJlptItem();
+  window.scrollTo(0, y);
+  const box = app.querySelector('.jqbox[data-qid="' + qid + '"] .jexp');
+  if (box) box.scrollIntoView({ block: "nearest" });
+  if (jQs(it).every(z => JP.picked[z.qid])) $("jnext").focus({ preventScroll: true });
+}
+// 1-4 answers the first open question of the item.
+function jKeyPick(o) {
+  if (!JP || JP.done || !JP.list.length) return;
+  const x = jQs(JP.list[JP.i]).find(y => !JP.picked[y.qid]);
+  if (x) jPick(x.qid, o);
+}
+function jMove(d) {
+  if (!JP || !JP.list.length) return;
+  if (d > 0) {
+    if (!jQs(JP.list[JP.i]).every(y => JP.picked[y.qid])) return;
+    if (JP.i + 1 >= JP.list.length) { JP.done = true; renderJlptItem(); return; }
+  } else if (JP.done) { JP.done = false; renderJlptItem(); return; }
+  JP.i = Math.max(0, JP.i + d);
+  renderJlptItem();
+}
+function jToggleFuri() {
+  jFuri = !jFuri; store.set("kanji-jlpt-furi", jFuri ? "all" : "test");
+  const y = window.scrollY;
+  if (JP && R.mode) renderJlptItem(); else render();
+  window.scrollTo(0, y);
+}
+function jToggleEn() {
+  jEn = !jEn;
+  const el = app.querySelector(".jpasstr"), b = $("jen");
+  if (el) el.hidden = !jEn;
+  if (b) b.setAttribute("aria-pressed", String(jEn));
+}
+window.addEventListener("hashchange", () => { if (!/^#jlpt\//.test(location.hash) || (JP && location.hash !== "#jlpt/" + JP.mode)) JP = null; });
 
 /* ---------- word page ---------- */
 function sideKanjiFor(r) {
@@ -4563,9 +4830,11 @@ document.addEventListener("visibilitychange", () => {
 /* ---------- known words: go through each Known word with an example sentence ---------- */
 const KWKEY = "kanji-known-at";   // id of the word last shown, to carry on from there
 let KW = null;                    // {list, i, sent}
-// Simple pass (#pass/n4, #pass/n5): the same page over every word under that level's kanji, in kanji order.
+const passName = src => src === "other" ? "N4 other vocab" : "Simple " + src.toUpperCase() + " pass";
+// Simple pass (#pass/n4, #pass/n5; #pass/other = the N4 words without N5 / N4 kanji): the same page over every word under that level's kanji, in kanji order.
 function kwList(src) {
   if (!src) return wordsMarked("known");
+  if (src === "other") return visW(EXTRA_WIS.filter(wi => wordLv(wi) === "n4"));
   const lv = LEVELS.find(l => l.slug === src);
   return lv ? visW(lv.words) : [];
 }
@@ -4666,12 +4935,12 @@ function renderKnown() {
     ? '<button type="button" class="btn" id="kwknown" aria-pressed="' + (mk === "known") + '" title="Mark Known (press again to clear)">' + MK.known + ' Known<kbd>y</kbd></button>' +
       '<button type="button" class="btn" id="kwdrill" aria-pressed="' + drill + '" title="Mark Drill me (press again to clear)">' + MK.drill + ' Drill me<kbd>n</kbd></button>' +
       '<button type="button" class="btn" id="kwshuf">Shuffle</button>' +
-      '<a class="btn" href="#pass/' + (KW.src === "n4" ? "n5" : "n4") + '">Simple ' + (KW.src === "n4" ? "N5" : "N4") + ' pass</a>'
+      ["n4", "n5", "other"].filter(x => x !== KW.src).map(x => '<a class="btn" href="#pass/' + x + '">' + passName(x) + '</a>').join("")
     : '<button type="button" class="btn" id="kwdrill" aria-pressed="' + drill + '" title="Forgot it? Moves the word from Known to Drill me">✗ Forgot · drill me<kbd>n</kbd></button>' +
       '<button type="button" class="btn" id="kwshuf">Shuffle</button><a class="btn" href="#known/rev">⇄ Reverse (English → Japanese)</a>';
   app.innerHTML = '<div class="wrap"><div class="dpage kwpage' + (spFuri ? ' furi' : '') + (spEn ? ' en' : '') + '">' +
     '<div class="dcard">' +
-      '<div class="dkind"><span class="label">' + (KW.src ? 'Simple ' + KW.src.toUpperCase() + ' pass' : 'Known words') + ' · ' + (KW.i + 1) + ' / ' + KW.list.length + (KW.shuffled ? ' · shuffled' : '') + '</span><a class="label" href="#w/' + wi + '" style="text-decoration:none">word page ↗</a></div>' +
+      '<div class="dkind"><span class="label">' + (KW.src ? passName(KW.src) : 'Known words') + ' · ' + (KW.i + 1) + ' / ' + KW.list.length + (KW.shuffled ? ' · shuffled' : '') + '</span><a class="label" href="#w/' + wi + '" style="text-decoration:none">word page ↗</a></div>' +
       '<div class="kwword">' + sayBtn(wi) + '<span class="big" lang="ja">' + toRuby(w.jp) + '</span></div>' +
       '<p class="kwgloss">' + esc(w.gloss) + '</p>' + sent +
     '</div>' +
@@ -4819,10 +5088,12 @@ const COMMANDS = [
   { kind: "CMD", label: "Reverse timed recall", sub: "game: see the English, recall the Japanese fast", meta: "", href: "#speed/rev", rank: 0 },
   { kind: "CMD", label: "Timed recall: Drill me words", sub: "game on your Drill me words; you mark Known yourself", meta: "", href: "#speed/drill", rank: 0 },
   { kind: "CMD", label: "Reverse timed recall: Drill me words", sub: "see the English of a Drill me word, recall the Japanese fast", meta: "", href: "#speed/drill/rev", rank: 0 },
+  { kind: "CMD", label: "N4 JLPT practice", sub: "test-style questions: vocabulary, grammar, reading, with explanations", meta: "", href: "#jlpt", rank: 0 },
   { kind: "CMD", label: "N4 grammar", sub: "every N4 grammar point: explanation + 20 examples", meta: "", href: "#grammar/n4", rank: 0 },
   { kind: "CMD", label: "N5 grammar", sub: "every N5 grammar point: explanation + an example", meta: "", href: "#grammar/n5", rank: 0 },
   { kind: "CMD", label: "Reverse known words", sub: "see the English, recall the Japanese", meta: "", href: "#known/rev", rank: 0 },
   { kind: "CMD", label: "Simple N4 pass", sub: "every word under the N4 kanji, with a Japanese example sentence", meta: "", href: "#pass/n4", rank: 0 },
+  { kind: "CMD", label: "N4 other vocab", sub: "random N4 words without N5 / N4 kanji, each with an example sentence", meta: "", href: "#pass/other", rank: 0 },
   { kind: "CMD", label: "Simple N5 pass", sub: "every word under the N5 kanji, with a Japanese example sentence", meta: "", href: "#pass/n5", rank: 0 },
   { kind: "CMD", label: "Known words", sub: "go through each Known word with an example sentence", meta: "", href: "#known", rank: 0 },
   { kind: "CMD", label: "Timed recall", sub: "game: know it fast, score = average reaction time", meta: "", href: "#speed", rank: 0 },
@@ -5135,6 +5406,15 @@ document.addEventListener("keydown", e => {
     if (key === "w") { handled(); playWord(KW.list[KW.i], app.querySelector(".kwword [data-say]")); return; }
     if (key === "x" && current) { handled(); nextSpeed(); return; }
   }
+  if (page === "jlpt" && JP && R.mode) {
+    if (/^[1-4]$/.test(key)) { handled(); jKeyPick(Number(key)); return; }
+    if (key === " " || key === "Enter" || key === "ArrowRight" || key === "j") { if (t && t.closest && t.closest(".jopt")) return; handled(); jMove(1); return; }
+    if (key === "ArrowLeft" || key === "k") { handled(); jMove(-1); return; }
+    if (key === "f") { handled(); jToggleFuri(); return; }
+    if (key === "l") { handled(); jToggleEn(); return; }
+    if (key === "r" && JP.done) { handled(); $("jagain").click(); return; }
+  }
+  if (page === "jlpt" && !R.mode && key === "f") { handled(); jToggleFuri(); return; }
   if (page === "speed" && spCard) {
     if (key === " " || key === "Enter" || key === "ArrowRight") { handled(); if (spCard.answered) spGo(); else spReveal(); return; }
     if (spCard.answered && (key === "n" || key === "ArrowLeft")) { handled(); spToggleWrong(); return; }

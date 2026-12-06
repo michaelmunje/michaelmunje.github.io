@@ -45,6 +45,15 @@ It is a plain static site: no server, no accounts, no build step.
   English, a grammar note and audio: 20 per N4 point, one per N5 point. The data is `g/n4.json` and
   `g/n5.json`; the audio is `audio/g/<level>/<key>-NN.mp3`, with `audio/g/manifest.json` listing the
   points that have all their clips (`tools/make_grammar_audio.py` records them).
+- **N4 other vocab:** `#pass/other` is the same pass over the 366 N4 words that aren't written with
+  N5 / N4 kanji (kana words, loanwords, words with harder kanji), shuffled.
+- **N4 JLPT practice:** `#jlpt` has 301 original questions in the style of the test: vocabulary
+  (もんだい3 choose the word, 4 same meaning, 5 usage), grammar (もんだい1 form, 2 ★ order, 3 text
+  grammar) and reading (もんだい4–6, with passages and notices). They lean on everyday N4 / N5 words
+  written in kana. Every question has a translation, the reason for the answer and why each other
+  option is wrong. Furigana show as on the test (only on kanji above N4), `f` shows them all. Practice
+  by section, mixed (20), or the questions you last got wrong; results are saved as `kanji-jlpt-v1`.
+  The data is `jlpt/n4.json` (written by Claude Sonnet, every question reviewed by Claude Opus).
 - **Reset & review:** `#review` (all words) or `#review/<list>` (e.g. `#review/verb`) clears the marks on
   those words, then recalls them in a set of 20 (N5 first). A word right on the first try, or after
   three right answers once missed, is marked Known and the next word joins the set; misses are marked Drill me. Each list's session is saved in
@@ -59,6 +68,7 @@ It is a plain static site: no server, no accounts, no build step.
 | `audio/` | Sentence clips `audio/BB/WWWW-NN.mp3`, `manifest.json` listing words with all ten, and single-word clips `audio/w/WWWW.mp3` |
 | `tools/make_audio.py` | Records the sentence clips with Kokoro |
 | `g/n4.json`, `g/n5.json` | The grammar points: explanation, form and example sentences |
+| `jlpt/n4.json` | The N4 JLPT practice questions |
 | `tools/make_grammar_audio.py` | Records the grammar example sentences |
 | `tools/make_word_audio.py` | Records each word on its own ("word, です.") |
 | `tools/words.json` | The word order the file names are based on |
