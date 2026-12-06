@@ -847,6 +847,10 @@
   .kwpage .kwgloss { text-align: center; font-weight: 600; margin: 0 0 6px; }
   .kwpage:not(.en) .kwgloss { visibility: hidden; }
   .kwpage:not(.furi) rt { display: none; }
+  .kwpage .kwlist .asent { grid-template-columns: 96px minmax(0, 1fr); padding-top: 10px; margin-top: 6px; }
+  .kwpage .kwlist .pcol { display: flex; flex-direction: row; align-items: center; gap: 6px; }
+  .kwpage .kwlist .asent .sn { margin: 0; width: 18px; }
+  .kwpage .asent .sn { display: block; font: 400 11px/1 var(--font-mono); color: var(--muted); text-align: center; margin: 2px 0 6px; }
   .kwpage .asent { margin-top: 8px; border-top: 1px dashed var(--line2); padding-top: 14px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
   .kwpage:not(.has-tts) .pcol { display: flex; }
   .kwpage .asent .sjp { font-size: 22px; }
@@ -2891,7 +2895,7 @@ const LEGEND = {
   jlpt: [[["1-4"], "answer"], [["space"], "next"], [["k"], "back"], [["f"], "all furigana"], [["l"], "passage english"], [["esc"], "sections"]],
   grammar: [[["j", "k"], "move"], [["↵"], "open / english"], [["p"], "play"], [["a"], "play all"], [["f"], "furigana"], [["e"], "all english"], [["x"], "speed"], [["[", "]"], "point"], [["esc"], "back"]],
   knownrev: [[["space"], "show / next"], [["k"], "back"], [["n"], "forgot"], [["w"], "say word"], [["esc"], "back"]],
-  pass: [[["space", "j"], "next"], [["k"], "back"], [["e"], "another sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["y"], "known"], [["n"], "drill me"], [["esc"], "back"]],
+  pass: [[["space", "j"], "next"], [["k"], "back"], [["a"], "play all"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["y"], "known"], [["n"], "drill me"], [["esc"], "back"]],
   known: [[["space", "j"], "next"], [["k"], "back"], [["e"], "another sentence"], [["f"], "furigana"], [["l"], "english"], [["p"], "play"], [["w"], "word"], [["n"], "forgot"], [["esc"], "back"]],
   drillstart: [[["j", "k"], "move"], [["↵"], "start"], [["1", "2", "3"], "10 / 20 / 40 cards"], [["esc"], "back"]],
   drillsum: [[["r"], "drill missed again"], [["d"], "new drill"], [["g", "p"], "progress"], [["esc"], "back"]],
@@ -4864,7 +4868,11 @@ function kwSent() {
     if (KW !== c || c.list[c.i] !== wi) return;
     const rows = data && data[w.id];
     if (!Array.isArray(rows) || !rows.length) c.sent = "none";
-    else {
+    else if (c.src) {
+      // Simple passes show every sentence of the word.
+      const list = rows.map((r, j) => ({ jp: String(r[0]), en: String(r[1]), gr: String(r[2] || ""), clip: j + 1 }));
+      c.sent = Object.assign({ list }, list[0]);
+    } else {
       let n = Math.floor(Math.random() * rows.length);
       if (c.lastN != null && rows.length > 1 && n === c.lastN && c.lastWi === wi) n = (n + 1) % rows.length;
       c.lastN = n; c.lastWi = wi;
@@ -4926,6 +4934,8 @@ function renderKnown() {
   let sent = "";
   if (sv === "loading" || !sv) sent = '<p class="ask">Getting an example sentence…</p>';
   else if (sv === "none") sent = '<p class="ask">No example sentence for this word.</p>';
+  else if (sv.list) sent = '<div class="kwlist">' + sv.list.map((x, j) => '<div class="asent"><span class="pcol"><span class="sn">' + pad(j + 1, 2) + '</span><button type="button" class="play audio" data-play="' + j + '" aria-label="Play sentence ' + (j + 1) + '" aria-pressed="false">▶</button>' + loopBtn(j) + '</span>' +
+      '<div><span class="sjp" lang="ja">' + toRuby(x.jp) + '</span><span class="sen">' + esc(x.en) + '</span>' + (x.gr ? '<span class="sgr"><b>grammar</b>' + esc(x.gr) + '</span>' : '') + '</div></div>').join("") + '</div>';
   else sent = '<div class="asent"><span class="pcol"><button type="button" class="play audio" data-play="0" aria-label="Play the sentence" aria-pressed="false">▶</button>' + loopBtn(0) +
       '<button type="button" class="loop furi-btn" id="spfuri" aria-pressed="' + spFuri + '" aria-label="Show furigana" title="Furigana (f)">あ</button>' +
       '<button type="button" class="loop en-btn" id="spen" aria-pressed="' + spEn + '" aria-label="Show the English and grammar note" title="English (l)">EN</button></span>' +
@@ -4945,13 +4955,15 @@ function renderKnown() {
       '<p class="kwgloss">' + esc(w.gloss) + '</p>' + sent +
     '</div>' +
     '<div class="spacts sp2"><button type="button" class="btn" id="kwprev">← Back<kbd>k</kbd></button><button type="button" class="btn primary" id="kwnext">Next<kbd>space</kbd></button></div>' +
-    '<div class="dacts"><button type="button" class="btn" id="kwmore">Another sentence<kbd>e</kbd></button>' + acts + '</div>' +
+    '<div class="dacts">' + (KW.src ? '' : '<button type="button" class="btn" id="kwmore">Another sentence<kbd>e</kbd></button>') + acts + '</div>' +
     '<div class="dfoot"><span>あ furigana (f) · EN english (l) · stay as you set them</span><span class="spacer"></span>' +
+      (sv && sv.list ? '<button type="button" class="btn" id="spfuri" aria-pressed="' + spFuri + '" title="Furigana (f)">あ Furigana<kbd>f</kbd></button><button type="button" class="btn" id="spen" aria-pressed="' + spEn + '" title="English (l)">EN English<kbd>l</kbd></button>' +
+        '<button type="button" class="btn audio" id="playall" aria-pressed="false">▶ Play all<kbd>a</kbd></button>' : '') +
       (sv && sv.jp ? speedBtn() : '') + '</div>' +
     '</div></div>';
   $("kwnext").addEventListener("click", () => kwMove(1));
   $("kwprev").addEventListener("click", () => kwMove(-1));
-  $("kwmore").addEventListener("click", () => { kwSent(); renderKnown(); });
+  if ($("kwmore")) $("kwmore").addEventListener("click", () => { kwSent(); renderKnown(); });
   $("kwdrill").addEventListener("click", kwToggleDrill);
   if ($("kwknown")) $("kwknown").addEventListener("click", () => kwSetMark("known"));
   $("kwshuf").addEventListener("click", kwShuffle);
@@ -4959,10 +4971,12 @@ function renderKnown() {
   if (sv && sv.jp) {
     $("spfuri").addEventListener("click", toggleSpFuri);
     $("spen").addEventListener("click", toggleSpEn);
-    current = { word: w, items: [sv], clip: [sv.clip] };
+    const its = sv.list || [sv];
+    current = { word: w, items: its, clip: its.map(x => x.clip) };
     refreshAudio();
     $("speed").addEventListener("click", nextSpeed);
-    wpage().addEventListener("click", e => { if (e.target.closest(".play")) playSentence(0); });
+    if ($("playall")) $("playall").addEventListener("click", playAll);
+    wpage().addEventListener("click", e => { const b = e.target.closest(".play"); if (b) playSentence(Number(b.dataset.play) || 0); });
     const token = viewToken;
     Promise.all([loadRecorded(), readyTts()]).then(() => { if (token === viewToken) refreshAudio(); });
   } else current = null;
@@ -5397,7 +5411,8 @@ document.addEventListener("keydown", e => {
   if (page === "known" && KW && KW.list.length) {
     if (key === " " || key === "Enter" || key === "ArrowRight" || key === "j") { handled(); kwMove(1); return; }
     if (key === "ArrowLeft" || key === "k") { handled(); kwMove(-1); return; }
-    if (key === "e") { handled(); kwSent(); renderKnown(); return; }
+    if (key === "e" && !KW.src) { handled(); kwSent(); renderKnown(); return; }
+    if (key === "a" && KW.src && current) { handled(); playAll(); return; }
     if (key === "f") { handled(); toggleSpFuri(); return; }
     if (key === "l") { handled(); toggleSpEn(); return; }
     if (key === "n") { handled(); kwToggleDrill(); return; }

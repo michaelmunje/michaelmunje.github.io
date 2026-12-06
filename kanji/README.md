@@ -36,8 +36,8 @@ It is a plain static site: no server, no accounts, no build step.
   setting as Timed recall). `e` picks another sentence, `n` moves a forgotten word to Drill me, and
   the page carries on from the last word shown.
   `#known/rev` is the reverse: it shows the English meaning, and space shows the Japanese word.
-- **Simple pass:** `#pass/n4` and `#pass/n5` go through every word under that level's kanji, the same
-  way as Known words (the word, a Japanese example sentence, あ and EN toggles), in a shuffled order
+- **Simple pass:** `#pass/n4` and `#pass/n5` go through every word under that level's kanji, showing the
+  word and all ten of its Japanese example sentences (あ and EN toggles, play all), in a shuffled order
   that is saved (`kanji-pass-order-n4`) so you can carry on; Shuffle makes a new order. `y` / `n` mark
   the word Known / Drill me.
 - **Grammar:** `#grammar/n4` lists 126 N4 grammar points and `#grammar/n5` 68 N5 points. Each point
